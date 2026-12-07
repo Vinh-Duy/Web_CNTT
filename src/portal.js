@@ -22,6 +22,9 @@ export async function initPortal(criteria) {
   let filter = { query: '', criterion: 'all', status: 'all' };
   let busy = false;
   const legacyKey = 'ufoligo-evidence-v1';
+  const guestKey = 'ufoligo-guest-v2';
+  const guestItems = () => { try { return JSON.parse(localStorage.getItem(guestKey) || '[]'); } catch { return []; } };
+  const saveGuest = () => localStorage.setItem(guestKey, JSON.stringify(items));
   const legacyEntries = () => { try { const list = JSON.parse(localStorage.getItem(legacyKey) || '[]'); return Array.isArray(list) ? list.filter(x => x && ['A1','A2','A3','A4'].includes(x.group) && String(x.title || '').trim()) : []; } catch { return []; } };
 
   portal.innerHTML = '<p class="portal-loading">Đang mở không gian hồ sơ…</p>';
@@ -29,7 +32,7 @@ export async function initPortal(criteria) {
     const [settings, session] = await Promise.all([api('/api/config'), api('/api/me')]);
     config = settings;
     user = session.user;
-    if (user) items = (await api('/api/evidence')).items;
+    items = user ? (await api('/api/evidence')).items : guestItems();
     render();
   } catch {
     portal.innerHTML = '<div class="portal-unavailable"><h3>Chưa kết nối được máy chủ hồ sơ.</h3><p>Vui lòng chạy ứng dụng bằng <code>npm run dev</code> để đăng ký và lưu tiến trình.</p></div>';
@@ -37,7 +40,7 @@ export async function initPortal(criteria) {
   }
 
   function notice(message, kind = 'info') {
-    const el = portal.querySelector('#portal-notice');
+    const el = portal.querySelector(user ? '#portal-notice' : '.guest-auth #portal-notice') || portal.querySelector('#portal-notice');
     if (!el) return;
     el.textContent = message;
     el.dataset.kind = kind;
@@ -71,7 +74,7 @@ export async function initPortal(criteria) {
       busy = true;
       await api('/api/auth/logout', { method: 'POST' });
       user = null;
-      items = [];
+      items = guestItems();
       filter = { query: '', criterion: 'all', status: 'all' };
       authMode = 'login';
       renderAuth();
@@ -121,6 +124,10 @@ export async function initPortal(criteria) {
           </form><p id="portal-notice" class="portal-notice" role="status" hidden></p>
         </div>
       </div>`;
+    const authHtml = portal.innerHTML;
+    renderDashboard();
+    portal.insertAdjacentHTML('beforeend', `<div class="guest-auth" id="account-form"><div class="guest-auth-heading"><span class="workspace-kicker">LƯU LẠI ĐỂ TIẾP TỤC</span><h3>Hồ sơ này đi cùng bạn.</h3><p>Tạo tài khoản hoặc đăng nhập, rồi chuyển các mục dùng thử vào hồ sơ của bạn.</p></div>${authHtml}</div>`);
+    if (location.hash === '#dang-ky' || location.hash === '#dang-nhap') requestAnimationFrame(() => portal.querySelector('#account-form')?.scrollIntoView({ block: 'start' }));
   }
 
   function progressCounts() {
@@ -145,12 +152,12 @@ export async function initPortal(criteria) {
     syncHeader();
     const counts = progressCounts();
     const missing = criteria.filter(c => counts[c.id] < c.target);
-    const oldCount = legacyEntries().length;
+    const oldCount = user ? legacyEntries().length + guestItems().length : 0;
     portal.innerHTML = `
-      <div class="account-bar"><div><span class="workspace-kicker">HỒ SƠ CÁ NHÂN</span><strong>${escapeHtml(user.name)}</strong><small>${escapeHtml(user.studentId)} · ${escapeHtml(user.faculty)}</small></div></div>
-      ${oldCount ? `<div class="legacy-banner"><p>Có ${oldCount} mục từ bản trải nghiệm cũ trên trình duyệt này.</p><button type="button" data-action="import-legacy">Nhập vào tài khoản</button></div>` : ''}
-      <div class="workspace"><div class="workspace-head"><div><span class="workspace-kicker">TIẾN ĐỘ A1–A4</span><h3>Hồ sơ của bạn</h3></div><span class="account-badge">Đã lưu theo tài khoản</span></div><div class="progress-grid">${progressMarkup(counts)}</div><div class="workspace-bottom"><p>${counts.A4 === 0 ? 'A4 là điều kiện tiên quyết. Hãy lên kế hoạch thực tập từ sớm.' : missing.length ? `Còn cần bổ sung ${missing.map(c => c.id).join(', ')}.` : 'Đã đạt số lượng cơ bản A1–A4 theo tài liệu dự án.'}</p><button class="small-button" type="button" data-action="add">Thêm minh chứng</button></div></div>
-      <div class="portal-content"><div class="records-area"><div class="records-title"><div><span class="workspace-kicker">TỦ MINH CHỨNG</span><h3>Những gì bạn đã tích lũy <small>${items.length}</small></h3></div><a href="/api/evidence/export.csv" class="export-link">Xuất danh sách CSV</a></div><div class="record-controls"><label class="search-label"><span class="sr-only">Tìm minh chứng</span><input id="record-search" type="search" placeholder="Tìm theo tên hoặc đơn vị" value="${escapeHtml(filter.query)}"></label><label><span class="sr-only">Lọc tiêu chí</span><select id="criterion-filter"><option value="all">Tất cả A1–A4</option>${criteria.map(c => `<option value="${c.id}" ${filter.criterion === c.id ? 'selected' : ''}>${c.id} · ${c.short}</option>`).join('')}</select></label><label><span class="sr-only">Lọc trạng thái</span><select id="status-filter"><option value="all">Mọi trạng thái</option><option value="todo" ${filter.status === 'todo' ? 'selected' : ''}>Cần hoàn thành</option><option value="done" ${filter.status === 'done' ? 'selected' : ''}>Đã hoàn thành</option><option value="soon" ${filter.status === 'soon' ? 'selected' : ''}>Sắp đến hạn</option></select></label></div><div id="records-list" class="records-list"></div></div>
+      <div class="account-bar"><div><span class="workspace-kicker">${user ? 'HỒ SƠ CÁ NHÂN' : 'DÙNG THỬ KHÔNG CẦN ĐĂNG NHẬP'}</span><strong>${user ? escapeHtml(user.name) : 'Hồ sơ của bạn, bắt đầu từ đây'}</strong><small>${user ? `${escapeHtml(user.studentId)} · ${escapeHtml(user.faculty)}` : 'Các mục dùng thử chỉ nằm trong trình duyệt này. Đăng nhập để lưu vào tài khoản.'}</small></div></div>
+      ${oldCount ? `<div class="legacy-banner"><p>Có ${oldCount} mục dùng thử trên trình duyệt này.</p><button type="button" data-action="import-legacy">Nhập vào tài khoản</button></div>` : ''}
+      <div class="workspace"><div class="workspace-head"><div><span class="workspace-kicker">TIẾN ĐỘ A1–A4</span><h3>Hồ sơ của bạn</h3></div><span class="account-badge">${user ? 'Đã lưu theo tài khoản' : 'Bản dùng thử'}</span></div><div class="progress-grid">${progressMarkup(counts)}</div><div class="workspace-bottom"><p>${counts.A4 === 0 ? 'A4 là điều kiện tiên quyết. Hãy lên kế hoạch thực tập từ sớm.' : missing.length ? `Còn cần bổ sung ${missing.map(c => c.id).join(', ')}.` : 'Đã đạt số lượng cơ bản A1–A4 theo tài liệu dự án.'}</p><button class="small-button" type="button" data-action="add">Thêm minh chứng</button></div></div>
+      <div class="portal-content"><div class="records-area"><div class="records-title"><div><span class="workspace-kicker">TỦ MINH CHỨNG</span><h3>Những gì bạn đã tích lũy <small>${items.length}</small></h3></div>${user ? '<a href="/api/evidence/export.csv" class="export-link">Xuất danh sách CSV</a>' : '<span class="export-link">Đăng nhập để xuất CSV</span>'}</div><div class="record-controls"><label class="search-label"><span class="sr-only">Tìm minh chứng</span><input id="record-search" type="search" placeholder="Tìm theo tên hoặc đơn vị" value="${escapeHtml(filter.query)}"></label><label><span class="sr-only">Lọc tiêu chí</span><select id="criterion-filter"><option value="all">Tất cả A1–A4</option>${criteria.map(c => `<option value="${c.id}" ${filter.criterion === c.id ? 'selected' : ''}>${c.id} · ${c.short}</option>`).join('')}</select></label><label><span class="sr-only">Lọc trạng thái</span><select id="status-filter"><option value="all">Mọi trạng thái</option><option value="todo" ${filter.status === 'todo' ? 'selected' : ''}>Cần hoàn thành</option><option value="done" ${filter.status === 'done' ? 'selected' : ''}>Đã hoàn thành</option><option value="soon" ${filter.status === 'soon' ? 'selected' : ''}>Sắp đến hạn</option></select></label></div><div id="records-list" class="records-list"></div></div>
         <aside class="portal-aside"><div class="aside-block"><span class="workspace-kicker">NHẮC VIỆC</span><h3>Hạn gần nhất</h3>${reminderMarkup()}</div><div class="aside-block"><span class="workspace-kicker">BỨC TRANH CÒN THIẾU</span><h3>Bước tiếp theo</h3>${missing.length ? missing.map(c => `<p class="missing-row"><strong>${c.id}</strong><span>Cần thêm ${c.target - counts[c.id]} ${c.id === 'A4' ? 'ngày thực tập' : 'minh chứng'}</span></p>`).join('') : '<p class="aside-empty">Bạn đã đạt mức cơ bản của cả bốn nhóm.</p>'}</div></aside></div>
       <p class="portal-footnote">Tiến độ tính từ các mục bạn tự đánh dấu đã hoàn thành; đây không phải kết quả xét duyệt chính thức. OCR và gợi ý cơ hội bằng AI vẫn thuộc kế hoạch dự án.</p><p id="portal-notice" class="portal-notice" role="status" hidden></p>`;
     renderRecords();
@@ -172,7 +179,7 @@ export async function initPortal(criteria) {
       (!query || `${item.title} ${item.organization}`.toLocaleLowerCase('vi').includes(query))
     );
     target.innerHTML = visible.length ? visible.map(item => `
-      <article class="record-row"><label class="record-check"><input type="checkbox" data-action="toggle" data-id="${item.id}" ${item.completed ? 'checked' : ''} aria-label="Đánh dấu hoàn thành: ${escapeHtml(item.title)}"><span></span></label><div class="record-main"><div class="record-title-line"><span class="record-code">${item.criterion}</span><h4>${escapeHtml(item.title)}</h4>${recordStatus(item)}</div><p>${item.organization ? `${escapeHtml(item.organization)} · ` : ''}${item.occurredOn ? `Tham gia ${displayDate(item.occurredOn)}` : 'Chưa ghi ngày tham gia'}${item.criterion === 'A4' ? ` · ${item.days} ngày` : ''}${item.dueOn ? ` · Hạn ${displayDate(item.dueOn)}` : ''}</p><div class="record-actions">${item.fileName ? `<a href="/api/evidence/${item.id}/file">${escapeHtml(item.fileName)}</a>` : ''}<button type="button" data-action="attach" data-id="${item.id}">${item.fileName ? 'Thay tệp' : 'Gắn tệp'}</button><button type="button" data-action="edit" data-id="${item.id}">Sửa</button><button type="button" data-action="delete" data-id="${item.id}">Xóa</button></div></div></article>`).join('') : `<p class="records-empty">${items.length ? 'Không có minh chứng nào khớp bộ lọc.' : 'Hồ sơ còn trống. Hãy thêm hoạt động đầu tiên của bạn.'}</p>`;
+      <article class="record-row"><label class="record-check"><input type="checkbox" data-action="toggle" data-id="${item.id}" ${item.completed ? 'checked' : ''} aria-label="Đánh dấu hoàn thành: ${escapeHtml(item.title)}"><span></span></label><div class="record-main"><div class="record-title-line"><span class="record-code">${item.criterion}</span><h4>${escapeHtml(item.title)}</h4>${recordStatus(item)}</div><p>${item.organization ? `${escapeHtml(item.organization)} · ` : ''}${item.occurredOn ? `Tham gia ${displayDate(item.occurredOn)}` : 'Chưa ghi ngày tham gia'}${item.criterion === 'A4' ? ` · ${item.days} ngày` : ''}${item.dueOn ? ` · Hạn ${displayDate(item.dueOn)}` : ''}</p><div class="record-actions">${user && item.fileName ? `<a href="/api/evidence/${item.id}/file">${escapeHtml(item.fileName)}</a>` : ''}${user ? `<button type="button" data-action="attach" data-id="${item.id}">${item.fileName ? 'Thay tệp' : 'Gắn tệp'}</button>` : ''}<button type="button" data-action="edit" data-id="${item.id}">Sửa</button><button type="button" data-action="delete" data-id="${item.id}">Xóa</button></div></div></article>`).join('') : `<p class="records-empty">${items.length ? 'Không có minh chứng nào khớp bộ lọc.' : 'Hồ sơ còn trống. Hãy thêm hoạt động đầu tiên của bạn.'}</p>`;
   }
 
   function openEvidence(item = null) {
@@ -181,7 +188,7 @@ export async function initPortal(criteria) {
       <div class="form-row"><label>Nhóm tiêu chí<select name="criterion" required>${criteria.map(c => `<option value="${c.id}" ${item?.criterion === c.id ? 'selected' : ''}>${c.id} · ${c.short}</option>`).join('')}</select></label><label>Đơn vị tổ chức<input name="organization" type="text" maxlength="120" value="${escapeHtml(item?.organization || '')}" placeholder="Không bắt buộc"></label></div>
       <div class="form-row"><label>Ngày tham gia<input name="occurredOn" type="date" value="${item?.occurredOn || ''}"></label><label>Hạn cần hoàn thành<input name="dueOn" type="date" value="${item?.dueOn || ''}"></label></div>
       <label class="days-field" ${item?.criterion === 'A4' ? '' : 'hidden'}>Số ngày làm việc thực tập<input name="days" type="number" min="1" max="365" value="${item?.days || 1}" ${item?.criterion === 'A4' ? 'required' : ''}></label>
-      <label>Tệp minh chứng <span class="field-hint">PDF, JPG, PNG hoặc WebP · tối đa 10 MB</span><input name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></label>
+      ${user ? '<label>Tệp minh chứng <span class="field-hint">PDF, JPG, PNG hoặc WebP · tối đa 10 MB</span><input name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></label>' : '<p class="form-note">Đăng nhập để gắn tệp minh chứng và lưu trên máy chủ.</p>'}
       <label class="completion-label"><input name="completed" type="checkbox" ${item?.completed ? 'checked' : ''}><span>Đã hoàn thành và có thể tính vào tiến độ</span></label>
       <p class="form-note">Chỉ đánh dấu hoàn thành khi minh chứng đã sẵn sàng. Việc phân loại và xét duyệt cuối cùng vẫn theo quy định của trường.</p><button class="button button-dark submit-button" type="submit">${item ? 'Lưu thay đổi' : 'Lưu minh chứng'}</button><p id="dialog-notice" class="portal-notice" role="status" hidden></p></form>`;
     dialog.dataset.editId = item?.id || '';
@@ -207,7 +214,7 @@ export async function initPortal(criteria) {
     if (action === 'import-legacy') {
       try {
         busy = true;
-        const pending = legacyEntries();
+        const pending = [...legacyEntries(), ...guestItems().map(x => ({...x, group:x.criterion, date:x.occurredOn}))];
         for (let index = 0; index < pending.length; index += 1) {
           const old = pending[index];
           await api('/api/evidence', {
@@ -221,7 +228,9 @@ export async function initPortal(criteria) {
               completed: true
             })
           });
-          localStorage.setItem(legacyKey, JSON.stringify(pending.slice(index + 1)));
+          const remaining = pending.slice(index + 1);
+          localStorage.setItem(legacyKey, JSON.stringify(remaining.filter(x => !x.criterion)));
+          localStorage.setItem(guestKey, JSON.stringify(remaining.filter(x => x.criterion).map(({group,date,...x}) => x)));
         }
         items = (await api('/api/evidence')).items;
         renderDashboard();
@@ -235,7 +244,7 @@ export async function initPortal(criteria) {
     }
     if (action === 'attach' && item) { const input = document.createElement('input'); input.type='file'; input.accept='.pdf,.jpg,.jpeg,.png,.webp'; input.addEventListener('change', async () => { if (!input.files[0]) return; try { busy=true; await uploadFile(item.id, input.files[0]); items=(await api('/api/evidence')).items; renderDashboard(); notice('Tệp minh chứng đã được lưu.','success'); } catch(error) { notice(error.message,'error'); } finally { busy=false; } }); input.click(); return; }
     if (action === 'logout') { await logout(); return; }
-    if (action === 'delete' && item) { if (!confirm(`Xóa “${item.title}” khỏi hồ sơ?`)) return; try { busy=true; await api(`/api/evidence/${item.id}`,{method:'DELETE'}); items=items.filter(x => x.id !== item.id); renderDashboard(); notice('Đã xóa minh chứng.','success'); } catch(error) { notice(error.message,'error'); } finally { busy=false; } }
+    if (action === 'delete' && item) { if (!confirm(`Xóa “${item.title}” khỏi hồ sơ?`)) return; try { busy=true; if (user) await api(`/api/evidence/${item.id}`,{method:'DELETE'}); items=items.filter(x => x.id !== item.id); if (!user) saveGuest(); user ? renderDashboard() : renderAuth(); notice('Đã xóa minh chứng.','success'); } catch(error) { notice(error.message,'error'); } finally { busy=false; } }
   });
 
   portal.addEventListener('submit', async event => {
@@ -266,7 +275,7 @@ export async function initPortal(criteria) {
     if (event.target.dataset.action !== 'toggle' || busy) return;
     const item = items.find(x => x.id === event.target.dataset.id);
     if (!item) return;
-    try { busy=true; const result=await api(`/api/evidence/${item.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({completed:event.target.checked})}); items=items.map(x => x.id === item.id ? result.item : x); renderDashboard(); }
+    try { busy=true; if (user) { const result=await api(`/api/evidence/${item.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({completed:event.target.checked})}); items=items.map(x => x.id === item.id ? result.item : x); renderDashboard(); } else { items=items.map(x => x.id === item.id ? {...x, completed:event.target.checked} : x); saveGuest(); renderAuth(); } }
     catch(error) { event.target.checked = item.completed; notice(error.message,'error'); }
     finally { busy=false; }
   });
@@ -288,14 +297,15 @@ export async function initPortal(criteria) {
     try {
       busy = true;
       form.querySelector('[type="submit"]').disabled = true;
-      const result = await api(id ? `/api/evidence/${id}` : '/api/evidence', { method:id ? 'PATCH' : 'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+      const result = user ? await api(id ? `/api/evidence/${id}` : '/api/evidence', { method:id ? 'PATCH' : 'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }) : { item: { ...payload, id: id || crypto.randomUUID(), createdAt: new Date().toISOString() } };
       let item = result.item;
       let uploadError = '';
-      if (file?.size) { try { item = await uploadFile(item.id, file); } catch(error) { uploadError = error.message; } }
-      items = (await api('/api/evidence')).items;
+      if (user && file?.size) { try { item = await uploadFile(item.id, file); } catch(error) { uploadError = error.message; } }
+      items = user ? (await api('/api/evidence')).items : id ? items.map(x => x.id === id ? item : x) : [item, ...items];
+      if (!user) saveGuest();
       dialog.close();
-      renderDashboard();
-      notice(uploadError ? `Thông tin đã lưu, nhưng tệp chưa tải lên: ${uploadError}` : 'Minh chứng đã được lưu vào tài khoản.', uploadError ? 'error' : 'success');
+      user ? renderDashboard() : renderAuth();
+      notice(uploadError ? `Thông tin đã lưu, nhưng tệp chưa tải lên: ${uploadError}` : user ? 'Minh chứng đã được lưu vào tài khoản.' : 'Minh chứng đã được thêm vào bản dùng thử.', uploadError ? 'error' : 'success');
     } catch(error) { warning.textContent=error.message; warning.dataset.kind='error'; warning.hidden=false; form.querySelector('[type="submit"]').disabled=false; }
     finally { busy=false; }
   });
