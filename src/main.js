@@ -112,17 +112,6 @@ initPortal(criteria);
 const teamTrack = document.querySelector('.team-track');
 document.querySelectorAll('[data-scroll-team]').forEach(button => button.addEventListener('click', () => teamTrack.scrollBy({ left: Number(button.dataset.scrollTeam) * Math.min(teamTrack.clientWidth * .8, 740), behavior: 'smooth' })));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reducedMotion) {
-  const heroPattern = document.querySelector('.hero-pattern');
-  let parallaxFrame = 0;
-  window.addEventListener('scroll', () => {
-    if (parallaxFrame) return;
-    parallaxFrame = requestAnimationFrame(() => {
-      heroPattern.style.setProperty('--hero-parallax', `${-Math.min(72, window.scrollY * .12)}px`);
-      parallaxFrame = 0;
-    });
-  }, { passive: true });
-}
 const surveyNumbers = [...document.querySelectorAll('.survey-facts strong')];
 if (!reducedMotion && 'IntersectionObserver' in window) {
   surveyNumbers.forEach(el => { el.dataset.target = el.textContent.replace('%', '').trim().replace(',', '.'); el.innerHTML = '0<span>%</span>'; });
