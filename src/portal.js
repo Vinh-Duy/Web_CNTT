@@ -223,9 +223,11 @@ export async function initPortal(criteria) {
             body: JSON.stringify({
               title: String(old.title).trim().slice(0, 120),
               criterion: old.group,
+              organization: String(old.organization || '').slice(0, 120),
               occurredOn: /^\d{4}-\d{2}-\d{2}$/.test(old.date || '') ? old.date : '',
+              dueOn: /^\d{4}-\d{2}-\d{2}$/.test(old.dueOn || '') ? old.dueOn : '',
               days: old.group === 'A4' ? Math.max(1, Math.min(365, Number(old.days) || 1)) : 1,
-              completed: true
+              completed: old.criterion ? !!old.completed : true
             })
           });
           const remaining = pending.slice(index + 1);
