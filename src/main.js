@@ -25,12 +25,12 @@ document.querySelector('#app').innerHTML = `
     <div class="shell nav-wrap">
       <a class="brand" href="#top" aria-label="UfoliGo, về đầu trang"><img src="/assets/ufoligo-logo.png" alt="UfoliGo"></a>
       <nav class="desktop-nav" aria-label="Điều hướng chính">
-        <a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a>
+        <a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#ve-chung-toi">Về chúng tôi</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a>
       </nav>
       <div class="header-account"><a class="header-login" href="#dang-nhap">Đăng nhập</a><a class="header-cta" href="#dang-ky">Đăng ký</a></div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu"><span></span><span></span></button>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động" hidden><a href="#dang-ky">Đăng ký</a><a href="#dang-nhap">Đăng nhập</a><a href="#trai-nghiem">Hồ sơ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động" hidden><a href="#dang-ky">Đăng ký</a><a href="#dang-nhap">Đăng nhập</a><a href="#trai-nghiem">Hồ sơ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#ve-chung-toi">Về chúng tôi</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a></nav>
   </header>
   <main id="main">
     <section class="hero shell" id="gioi-thieu" aria-labelledby="hero-heading">
@@ -61,6 +61,25 @@ document.querySelector('#app').innerHTML = `
           <li><span class="benefit-number">02</span><div><h3>Biết mình còn thiếu gì</h3><p>Xem tiến độ A1–A4 và những hạn gần để chủ động bổ sung trước kỳ nộp.</p></div></li>
           <li><span class="benefit-number">03</span><div><h3>Rà soát nhẹ hơn</h3><p>Có danh sách rõ ràng để đối chiếu minh chứng với yêu cầu chính thức.</p></div></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="about section-pad" id="ve-chung-toi" aria-labelledby="about-heading">
+      <div class="shell about-grid">
+        <div class="about-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Dự án của Nhóm 127 · ULIS</p>
+          <h2 id="about-heading">Về <em>chúng tôi.</em></h2>
+          <p class="about-lead">UfoliGo là dự án của Nhóm 127 trong học phần Công nghệ thông tin và truyền thông. Tụi mình muốn sinh viên ULIS có một nơi dễ dùng để ghi lại hoạt động và theo dõi hồ sơ năng lực ngay từ năm nhất.</p>
+          <div class="about-points">
+            <article><span aria-hidden="true">01</span><div><h3>Sứ mệnh</h3><p>Giữ những trải nghiệm và minh chứng của sinh viên ở đúng chỗ, để công sức trong suốt thời gian học không bị thất lạc.</p></div></article>
+            <article><span aria-hidden="true">02</span><div><h3>Mục tiêu</h3><p>Biến các tiêu chí A1–A4 thành một lộ trình dễ theo dõi: đã có gì, còn thiếu gì và khi nào cần bổ sung.</p></div></article>
+            <article><span aria-hidden="true">03</span><div><h3>Đội ngũ</h3><p>Bảy thành viên cùng nghiên cứu, thiết kế và xây dựng UfoliGo. <a href="#thanh-vien">Xem nhóm thực hiện ↗</a></p></div></article>
+          </div>
+        </div>
+        <figure class="about-photo">
+          <img src="/assets/about-students.jpg" alt="Nhóm sinh viên cùng trao đổi và làm việc tại bàn trong thư viện" width="1122" height="1402" loading="lazy" decoding="async">
+          <figcaption>Ảnh minh họa cho tinh thần làm việc nhóm.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -147,5 +166,5 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     entry.target.classList.add('is-visible');
     observer.unobserve(entry.target);
   }), { threshold: .12 });
-  document.querySelectorAll('.section-intro, .criterion, .features-list article, .survey-bars > div, .benefits-list li, .team-card, .voice-grid article').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+  document.querySelectorAll('.section-intro, .criterion, .features-list article, .survey-bars > div, .benefits-list li, .about-points article, .about-photo, .team-card, .voice-grid article').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
 }
