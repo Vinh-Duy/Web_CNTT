@@ -28,7 +28,7 @@ document.querySelector('#app').innerHTML = `
   </header>
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-heading">
-      <div class="hero-scene" aria-hidden="true"><div class="hero-halo"></div><svg class="hero-wave wave-back" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 95 C190 123 345 55 540 93 C760 135 890 72 1080 103 C1230 126 1350 119 1440 95 L1440 320 L0 320 Z" /></svg><svg class="hero-wave wave-cream" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 132 C200 159 355 101 545 131 C760 164 905 111 1090 143 C1250 165 1360 151 1440 131 L1440 320 L0 320 Z" /></svg><svg class="hero-wave wave-middle" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 164 C205 195 355 139 555 168 C765 202 920 151 1100 183 C1260 205 1365 191 1440 165 L1440 320 L0 320 Z" /></svg><svg class="hero-wave wave-front" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 223 C220 201 365 263 565 226 C780 190 910 260 1110 221 C1265 191 1375 244 1440 222 L1440 320 L0 320 Z" /></svg></div>
+      <div class="hero-scene" aria-hidden="true"><div class="hero-pattern"></div><div class="hero-halo"></div></div>
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> Dự án số hóa hồ sơ năng lực · ULIS</p>
         <h1 id="hero-heading">Gom từng dấu ấn.<br><em>Đi xa hơn.</em></h1>
