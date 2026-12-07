@@ -38,7 +38,7 @@ document.querySelector('#app').innerHTML = `
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> UfoliGo · Hồ sơ sinh viên ULIS</p>
         <h1 id="hero-heading">Đi học, đi xa.<br><em>Giữ lại dấu ấn.</em></h1>
-        <p class="hero-lead">UfoliGo giúp sinh viên ULIS ghi lại hoạt động, xếp minh chứng <span class="nowrap">A1–A4</span> và theo dõi hồ sơ ngay từ năm nhất.</p>
+        <p class="hero-lead">UfoliGo là nơi sinh viên ULIS ghi lại những hoạt động đã tham gia trong những năm đại học — từ hội thảo, câu lạc bộ đến cuộc thi và kỳ thực tập. Mỗi hoạt động được xếp vào nhóm <span class="nowrap">A1–A4</span>, kèm minh chứng để bạn biết hồ sơ đã có gì và còn thiếu gì. Nếu ghi lại ngay sau khi tham gia, đến lúc tổng hợp bạn sẽ đỡ phải lục tìm ảnh và giấy chứng nhận cũ.</p>
         <div class="hero-actions"><a class="button button-dark" href="#trai-nghiem">Dùng thử ngay</a><a class="text-link" href="#dang-ky">Tạo tài khoản để lưu</a></div>
         <p class="hero-note">Đề xuất học phần Công nghệ thông tin và truyền thông · Nhóm 127</p>
       </div>
