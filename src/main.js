@@ -15,9 +15,9 @@ const bonuses = [
 ];
 
 const heroPhotos = [
-  { src: '/assets/hero-study.jpg', alt: 'Sinh viên ghi chép trên bàn học', label: 'Ghi lại' },
-  { src: '/assets/hero-library.jpg', alt: 'Nhóm sinh viên cùng đọc sách trong thư viện', label: 'Cùng học' },
-  { src: '/assets/hero-desk.jpg', alt: 'Sinh viên chuẩn bị tài liệu ở bàn học', label: 'Tích lũy' }
+  { src: '/assets/hero-study.jpg', alt: 'Sinh viên ghi chép trên bàn học' },
+  { src: '/assets/hero-library.jpg', alt: 'Nhóm sinh viên cùng đọc sách trong thư viện' },
+  { src: '/assets/hero-desk.jpg', alt: 'Sinh viên chuẩn bị tài liệu ở bàn học' }
 ];
 
 document.querySelector('#app').innerHTML = `
@@ -25,29 +25,27 @@ document.querySelector('#app').innerHTML = `
     <div class="shell nav-wrap">
       <a class="brand" href="#top" aria-label="UfoliGo, về đầu trang"><img src="/assets/ufoligo-logo.png" alt="UfoliGo"></a>
       <nav class="desktop-nav" aria-label="Điều hướng chính">
-        <a href="#van-de">Vấn đề</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a>
+        <a href="#gioi-thieu">Giới thiệu</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a>
       </nav>
       <div class="header-account"><a class="header-login" href="#dang-nhap">Đăng nhập</a><a class="header-cta" href="#dang-ky">Đăng ký</a></div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu"><span></span><span></span></button>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động" hidden><a href="#dang-ky">Đăng ký</a><a href="#dang-nhap">Đăng nhập</a><a href="#trai-nghiem">Hồ sơ</a><a href="#van-de">Vấn đề</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#loi-ich">Lợi ích</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động" hidden><a href="#dang-ky">Đăng ký</a><a href="#dang-nhap">Đăng nhập</a><a href="#trai-nghiem">Hồ sơ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#loi-ich">Lợi ích</a><a href="#hoi-dap">Hỏi đáp</a></nav>
   </header>
   <main id="main">
-    <section class="hero shell" aria-labelledby="hero-heading">
+    <section class="hero shell" id="gioi-thieu" aria-labelledby="hero-heading">
       <div class="hero-scene" aria-hidden="true"><div class="hero-pattern"></div><div class="hero-halo"></div></div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Dự án số hóa hồ sơ năng lực · ULIS</p>
-        <h1 id="hero-heading">Gom từng dấu ấn.<br><em>Đi xa hơn.</em></h1>
-        <p class="hero-lead">Minh chứng, hoạt động và tiến độ A1–A4 ở cùng một nơi. Bắt đầu từ hôm nay, nhẹ đầu lúc cần nộp.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> UfoliGo · Hồ sơ sinh viên ULIS</p>
+        <h1 id="hero-heading">Đi học, đi xa.<br><em>Giữ lại dấu ấn.</em></h1>
+        <p class="hero-lead">UfoliGo giúp sinh viên ULIS ghi lại hoạt động, xếp minh chứng <span class="nowrap">A1–A4</span> và theo dõi hồ sơ ngay từ năm nhất.</p>
         <div class="hero-actions"><a class="button button-dark" href="#trai-nghiem">Dùng thử ngay</a><a class="text-link" href="#dang-ky">Tạo tài khoản để lưu</a></div>
         <p class="hero-note">Đề xuất học phần Công nghệ thông tin và truyền thông · Nhóm 127</p>
       </div>
       <div class="hero-gallery">
-        <div class="gallery-meta"><span>MỘT HÀNH TRÌNH / BỐN CỘT MỐC</span><span>UFOLIGO · 2026</span></div>
         <div class="gallery-window"><div class="gallery-track">
-          ${[...heroPhotos, ...heroPhotos].map((photo, i) => `<figure class="gallery-photo" ${i >= heroPhotos.length ? 'aria-hidden="true"' : ''}><img src="${photo.src}" alt="${i >= heroPhotos.length ? '' : photo.alt}" width="700" height="900" ${i === 0 ? 'fetchpriority="high"' : ''}><figcaption>${photo.label}</figcaption></figure>`).join('')}
+          ${[...heroPhotos, ...heroPhotos].map((photo, i) => `<figure class="gallery-photo" ${i >= heroPhotos.length ? 'aria-hidden="true"' : ''}><img src="${photo.src}" alt="${i >= heroPhotos.length ? '' : photo.alt}" width="700" height="900" ${i === 0 ? 'fetchpriority="high"' : ''}></figure>`).join('')}
         </div></div>
-        <div class="gallery-foot"><span>ẢNH MINH HỌA / NHỊP HỌC TẬP</span><span>A1 — A4</span></div>
       </div>
     </section>
 

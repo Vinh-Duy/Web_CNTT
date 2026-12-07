@@ -31,16 +31,12 @@ body{background:var(--paper)}em{color:#6866c4}.site-header{background:rgba(254,2
 .hero-scene{position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;background:#fefdf9}
 .hero-pattern{position:absolute;left:-5%;bottom:-10px;width:110%;height:305px;background:url('/assets/ufoligo-hero-ribbons.png') center / cover no-repeat;opacity:.62;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000);will-change:transform}
 .hero-halo{position:absolute;top:0;right:-7%;width:min(48vw,650px);aspect-ratio:1;border-radius:50%;background:#b8aee3;opacity:.18;filter:blur(105px)}
-.hero-gallery{width:100%;min-width:0;align-self:center;overflow:hidden;padding:20px 0 18px;border:1px solid rgba(161,165,207,.4);border-radius:25px;background:rgba(254,253,249,.88);box-shadow:0 23px 58px rgba(44,46,107,.12);backdrop-filter:blur(14px)}
-.gallery-meta,.gallery-foot{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-inline:24px;font-size:10px;font-weight:800;letter-spacing:.13em;color:#575c96}
-.gallery-meta span:last-child,.gallery-foot span:last-child{white-space:nowrap}
-.gallery-window{overflow:hidden;margin-top:17px}
+.hero-gallery{width:100%;min-width:0;align-self:center;overflow:hidden;padding:13px 0;border:1px solid rgba(161,165,207,.4);border-radius:25px;background:rgba(254,253,249,.88);box-shadow:0 23px 58px rgba(44,46,107,.12);backdrop-filter:blur(14px)}
+.gallery-window{overflow:hidden}
 .gallery-track{--loop-width:672px;display:flex;gap:14px;width:max-content;padding-left:18px;will-change:transform}
 .gallery-photo{position:relative;flex:0 0 210px;width:210px;height:315px;overflow:hidden;border-radius:14px;margin:0;background:#dcdff0}
 .gallery-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.04);transition:transform .6s ease}
 .gallery-photo:hover img{transform:scale(1.045)}
-.gallery-photo figcaption{position:absolute;bottom:12px;left:12px;background:rgba(254,253,249,.93);color:#353a79;padding:8px 11px;font-size:11px;font-weight:800;letter-spacing:.04em}
-.gallery-foot{margin-top:18px;color:#777baa}
 @media(prefers-reduced-motion:no-preference){
   .hero-pattern{animation:patternDrift 15s ease-in-out infinite alternate}
   .hero-halo{animation:heroHaloFloat 12s ease-in-out infinite alternate}
@@ -51,5 +47,15 @@ body{background:var(--paper)}em{color:#6866c4}.site-header{background:rgba(254,2
   @keyframes galleryLoop{to{transform:translateX(calc(0px - var(--loop-width)))}}
 }
 @media(min-width:761px) and (max-width:1050px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:48px;padding-top:72px}.hero-copy{align-self:stretch}.hero-gallery{width:min(100%,680px);align-self:center}.hero-pattern{height:340px}.gallery-track{--loop-width:576px;gap:12px}.gallery-photo{flex-basis:180px;width:180px;height:285px}}
-@media(max-width:760px){.hero{min-height:0;padding-bottom:90px}.hero-pattern{left:-68%;width:236%;height:300px;background-size:auto 440px;background-position:center bottom;opacity:.55}.hero-halo{width:90vw;right:-35%;top:8%;filter:blur(65px)}.hero-gallery{border-radius:18px;padding:16px 0;margin-bottom:4px}.gallery-meta,.gallery-foot{padding-inline:18px;font-size:8px}.gallery-track{--loop-width:510px;gap:10px;padding-left:14px}.gallery-photo{flex-basis:160px;width:160px;height:230px;border-radius:11px}.gallery-photo figcaption{font-size:10px}}
+@media(max-width:760px){.hero{min-height:0;padding-bottom:90px}.hero-pattern{left:-68%;width:236%;height:300px;background-size:auto 440px;background-position:center bottom;opacity:.55}.hero-halo{width:90vw;right:-35%;top:8%;filter:blur(65px)}.hero-gallery{border-radius:18px;padding:10px 0;margin-bottom:4px}.gallery-track{--loop-width:510px;gap:10px;padding-left:14px}.gallery-photo{flex-basis:160px;width:160px;height:230px;border-radius:11px}}
 @media(prefers-reduced-motion:reduce){.hero-pattern,.hero-halo,.gallery-track{animation:none!important;will-change:auto}}
+
+/* Calm body text with a more expressive editorial display face. */
+:root{font-family:"DM Sans",Arial,sans-serif}
+.nowrap{white-space:nowrap}
+.hero h1,.signal h2,.section-intro h2,.faq h2,.team h2,.closing h2,.bonus h3,.guest-auth-heading h3{font-family:"DM Sans",Arial,sans-serif;font-weight:700;letter-spacing:-.065em}
+.hero h1{font-size:clamp(3.8rem,5.4vw,6rem);line-height:1.12;letter-spacing:-.072em}
+.hero h1 em,.signal h2 em,.section-intro h2 em,.faq h2 em,.team h2 em,.closing h2 em{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.065em}
+.hero-lead{font-size:17px;line-height:1.7;max-width:510px}
+@media(max-width:760px){.hero h1{font-size:clamp(3.1rem,10.2vw,5.2rem);line-height:1.12;white-space:normal}.hero-lead{font-size:15px;line-height:1.72}}
+@media(max-width:380px){.hero h1{font-size:2.95rem}}
