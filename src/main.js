@@ -28,6 +28,7 @@ document.querySelector('#app').innerHTML = `
   </header>
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-heading">
+      <div class="hero-scene" aria-hidden="true"><div class="hero-halo"></div><svg class="hero-wave wave-back" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0 102 C170 18 300 225 520 108 S865 50 1050 135 S1305 18 1440 80 L1440 240 L0 240 Z" /></svg><svg class="hero-wave wave-middle" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0 155 C205 55 345 200 555 119 S860 182 1050 97 S1280 174 1440 122 L1440 240 L0 240 Z" /></svg><svg class="hero-wave wave-front" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0 176 C215 105 365 228 575 150 S905 110 1105 175 S1320 95 1440 157 L1440 240 L0 240 Z" /></svg></div>
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> Dự án số hóa hồ sơ năng lực · ULIS</p>
         <h1 id="hero-heading">Gom từng dấu ấn.<br><em>Đi xa hơn.</em></h1>
