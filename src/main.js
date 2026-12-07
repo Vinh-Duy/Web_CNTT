@@ -25,12 +25,12 @@ document.querySelector('#app').innerHTML = `
     <div class="shell nav-wrap">
       <a class="brand" href="#top" aria-label="UfoliGo, về đầu trang"><img src="/assets/ufoligo-logo.png" alt="UfoliGo"></a>
       <nav class="desktop-nav" aria-label="Điều hướng chính">
-        <a href="#gioi-thieu">Giới thiệu</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a>
+        <a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a>
       </nav>
       <div class="header-account"><a class="header-login" href="#dang-nhap">Đăng nhập</a><a class="header-cta" href="#dang-ky">Đăng ký</a></div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu"><span></span><span></span></button>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động" hidden><a href="#dang-ky">Đăng ký</a><a href="#dang-nhap">Đăng nhập</a><a href="#trai-nghiem">Hồ sơ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#loi-ich">Lợi ích</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động" hidden><a href="#dang-ky">Đăng ký</a><a href="#dang-nhap">Đăng nhập</a><a href="#trai-nghiem">Hồ sơ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a></nav>
   </header>
   <main id="main">
     <section class="hero shell" id="gioi-thieu" aria-labelledby="hero-heading">
@@ -46,6 +46,21 @@ document.querySelector('#app').innerHTML = `
         <div class="gallery-window"><div class="gallery-track">
           ${[...heroPhotos, ...heroPhotos].map((photo, i) => `<figure class="gallery-photo" ${i >= heroPhotos.length ? 'aria-hidden="true"' : ''}><img src="${photo.src}" alt="${i >= heroPhotos.length ? '' : photo.alt}" width="700" height="900" ${i === 0 ? 'fetchpriority="high"' : ''}></figure>`).join('')}
         </div></div>
+      </div>
+    </section>
+
+    <section class="benefits section-pad" id="loi-ich" aria-labelledby="benefits-heading">
+      <div class="shell benefits-grid">
+        <div class="benefits-intro">
+          <p class="eyebrow light"><span class="eyebrow-line"></span> Dành cho sinh viên ULIS</p>
+          <h2 id="benefits-heading">UfoliGo<br>mang lại<br><em>những gì?</em></h2>
+          <p class="benefits-lead">Ghi lại khi vừa tham gia. Mở ra là thấy mình đã có gì.</p>
+        </div>
+        <ol class="benefits-list">
+          <li><span class="benefit-number">01</span><div><h3>Mọi thứ ở cùng một nơi</h3><p>Thông tin hoạt động và minh chứng được sắp trong hồ sơ cá nhân, không còn rải rác nhiều thư mục.</p></div></li>
+          <li><span class="benefit-number">02</span><div><h3>Biết mình còn thiếu gì</h3><p>Xem tiến độ A1–A4 và những hạn gần để chủ động bổ sung trước kỳ nộp.</p></div></li>
+          <li><span class="benefit-number">03</span><div><h3>Rà soát nhẹ hơn</h3><p>Có danh sách rõ ràng để đối chiếu minh chứng với yêu cầu chính thức.</p></div></li>
+        </ol>
       </div>
     </section>
 
@@ -76,8 +91,6 @@ document.querySelector('#app').innerHTML = `
     </section>
 
     <section class="features section-pad" id="tinh-nang" aria-labelledby="features-heading"><div class="shell"><div class="section-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> Tính năng đang dùng được</p><h2 id="features-heading">Gọn trong một nơi.<br><em>Rõ từng bước tiếp.</em></h2></div><p>Dùng thử ngay trên trình duyệt. Đăng nhập để lưu hồ sơ vào tài khoản.</p></div><div class="features-list"><article><span>01 / LƯU TRỮ</span><h3>Gắn tệp minh chứng</h3><p>Ghi hoạt động ngay; đăng nhập để gắn PDF hoặc ảnh.</p></article><article><span>02 / TIẾN ĐỘ</span><h3>Theo dõi A1–A4</h3><p>Đánh dấu mục đã hoàn thành và xem mức tích lũy theo từng tiêu chí.</p></article><article><span>03 / THỜI HẠN</span><h3>Nhìn thấy hạn gần</h3><p>Xem mục sắp đến hạn ngay trong hồ sơ.</p></article><article><span>04 / TRA CỨU</span><h3>Tìm lại thật nhanh</h3><p>Tìm theo tên hoặc đơn vị, lọc theo tiêu chí và trạng thái.</p></article><article><span>05 / BỔ SUNG</span><h3>Biết mình còn thiếu gì</h3><p>Đối chiếu số mục còn cần thêm ở A1–A3 và số ngày thực tập A4.</p></article><article><span>06 / MANG THEO</span><h3>Xuất danh sách CSV</h3><p>Tải danh sách để rà soát và đối chiếu trước khi nộp chính thức.</p></article></div><a class="features-link" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a></div></section>
-
-    <section class="benefits section-pad" id="loi-ich" aria-labelledby="benefits-heading"><div class="shell benefits-grid"><div><p class="eyebrow light"><span class="eyebrow-line"></span> Lợi ích cho sinh viên</p><h2 id="benefits-heading">Một thói quen nhỏ.<br><em>Bớt việc về sau.</em></h2></div><div class="benefits-list"><p><span>01</span><strong>Gom lại</strong><small>Minh chứng và thông tin hoạt động ở cùng một hồ sơ cá nhân.</small></p><p><span>02</span><strong>Chủ động</strong><small>Thấy hạn gần và phần còn thiếu trước khi đến kỳ nộp.</small></p><p><span>03</span><strong>Rà soát dễ hơn</strong><small>Có danh sách rõ ràng để đối chiếu với yêu cầu chính thức.</small></p></div></div></section>
 
     <section class="journey section-pad" id="cach-dung" aria-labelledby="journey-heading"><div class="shell journey-grid"><div class="journey-intro"><p class="eyebrow"><span class="eyebrow-line"></span> Cách dùng</p><h2 id="journey-heading">Từ một tệp rời<br><em>đến hồ sơ rõ ràng.</em></h2><p>Bắt đầu từ những gì bạn đã có. UfoliGo giúp biến việc gom minh chứng cuối khóa thành một thói quen gọn gàng theo từng năm học.</p></div><div class="journey-list"><article><span>01</span><div><h3>Dùng thử trước</h3><p>Ghi hoạt động và xem tiến độ ngay, không cần tài khoản.</p></div></article><article><span>02</span><div><h3>Lưu lại khi sẵn sàng</h3><p>Tạo tài khoản để giữ hồ sơ và gắn ảnh hoặc PDF minh chứng.</p></div></article><article><span>03</span><div><h3>Nhìn phần còn thiếu</h3><p>Tìm kiếm, lọc trạng thái, xem nhắc hạn và theo dõi mức hoàn thành từng tiêu chí.</p></div></article><article><span>04</span><div><h3>Mang danh sách theo bạn</h3><p>Xuất danh sách CSV để rà soát; đối chiếu minh chứng và quy định chính thức trước khi nộp.</p></div></article></div></div></section>
 
@@ -134,5 +147,5 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     entry.target.classList.add('is-visible');
     observer.unobserve(entry.target);
   }), { threshold: .12 });
-  document.querySelectorAll('.section-intro, .criterion, .features-list article, .survey-bars > div, .team-card, .voice-grid article').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+  document.querySelectorAll('.section-intro, .criterion, .features-list article, .survey-bars > div, .benefits-list li, .team-card, .voice-grid article').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
 }
