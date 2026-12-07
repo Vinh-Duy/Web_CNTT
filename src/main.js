@@ -14,6 +14,12 @@ const bonuses = [
   ['B4', '10 điểm', 'Được đơn vị thực tập khen thưởng bằng văn bản hoặc tự khởi nghiệp.']
 ];
 
+const heroPhotos = [
+  { src: '/assets/hero-study.jpg', alt: 'Sinh viên ghi chép trên bàn học', label: 'Ghi lại' },
+  { src: '/assets/hero-library.jpg', alt: 'Nhóm sinh viên cùng đọc sách trong thư viện', label: 'Cùng học' },
+  { src: '/assets/hero-desk.jpg', alt: 'Sinh viên chuẩn bị tài liệu ở bàn học', label: 'Tích lũy' }
+];
+
 document.querySelector('#app').innerHTML = `
   <header class="site-header" id="top">
     <div class="shell nav-wrap">
@@ -36,13 +42,12 @@ document.querySelector('#app').innerHTML = `
         <div class="hero-actions"><a class="button button-dark" href="#trai-nghiem">Dùng thử ngay</a><a class="text-link" href="#dang-ky">Tạo tài khoản để lưu</a></div>
         <p class="hero-note">Đề xuất học phần Công nghệ thông tin và truyền thông · Nhóm 127</p>
       </div>
-      <div class="hero-art" aria-label="Minh họa bốn nhóm tiêu chí A1 đến A4 trong một hồ sơ năng lực" role="img">
-        <div class="art-top"><span>HỒ SƠ / 01</span><span>ULIS · 2026</span></div>
-        <div class="art-title">Một hành trình.<br><i>Bốn cột mốc.</i></div>
-        <div class="art-axis"><span>KHỞI ĐẦU</span><span>TÍCH LŨY</span><span>HOÀN THIỆN</span></div>
-        <div class="art-rows">${criteria.map((c, i) => `<div class="art-row"><span class="art-code">${c.id}</span><span class="art-track"><span style="width:${[72,48,63,22][i]}%"></span></span><span class="art-index">0${i+1}</span></div>`).join('')}</div>
-        <div class="art-bottom"><span>ĐIỂM A / A1—A4</span><span>HỒ SƠ NĂNG LỰC</span></div>
-        <span class="art-stamp" aria-hidden="true">u<br>g.</span>
+      <div class="hero-gallery">
+        <div class="gallery-meta"><span>MỘT HÀNH TRÌNH / BỐN CỘT MỐC</span><span>UFOLIGO · 2026</span></div>
+        <div class="gallery-window"><div class="gallery-track">
+          ${[...heroPhotos, ...heroPhotos].map((photo, i) => `<figure class="gallery-photo" ${i >= heroPhotos.length ? 'aria-hidden="true"' : ''}><img src="${photo.src}" alt="${i >= heroPhotos.length ? '' : photo.alt}" width="700" height="900" ${i === 0 ? 'fetchpriority="high"' : ''}><figcaption>${photo.label}</figcaption></figure>`).join('')}
+        </div></div>
+        <div class="gallery-foot"><span>ẢNH MINH HỌA / NHỊP HỌC TẬP</span><span>A1 — A4</span></div>
       </div>
     </section>
 

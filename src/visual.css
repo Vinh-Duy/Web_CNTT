@@ -25,18 +25,31 @@ body{background:var(--paper)}em{color:#6866c4}.site-header{background:rgba(254,2
 @media(max-width:800px){.closing-grid{grid-template-columns:1fr;gap:20px;padding-block:75px 45px}.closing-art{width:min(100%,390px)}.footer-top{grid-template-columns:1fr 1fr;gap:45px}.footer-identity{grid-column:1/-1}.footer-bottom{margin-top:65px}}
 @media(max-width:540px){.closing h2{font-size:clamp(2.7rem,10vw,4rem)}.closing-copy>p:not(.closing-kicker){font-size:14px}.closing-art{width:min(100%,310px)}.orbit-node{width:42px;height:42px;font-size:11px}.closing-rhythm{height:14px}.footer-top{grid-template-columns:1fr;gap:35px}.footer-identity{grid-column:auto}.footer-bottom{gap:15px}.footer-contact a:first-of-type{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.closing-orbit-outer{animation:orbitTurn 80s linear infinite}.closing-orbit-inner{animation:orbitTurn 60s linear infinite reverse}@keyframes orbitTurn{to{transform:rotate(334deg)}}}
-/* The wave artwork has real transparent channels, so the paper stays visible. */
-.hero{position:relative;isolation:isolate;padding-bottom:135px;min-height:760px}
-.hero-copy,.hero-art{position:relative;z-index:1}
+/* A photographed story sits above a translucent, flat-ink ribbon image. */
+.hero{position:relative;isolation:isolate;min-height:760px;padding-bottom:120px}
+.hero-copy,.hero-gallery{position:relative;z-index:1}
 .hero-scene{position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;background:#fefdf9}
-.hero-pattern{position:absolute;inset:21% -8% -11%;background:url('/assets/ufoligo-hero-flow.png') center 55% / cover no-repeat;opacity:.75;mask-image:linear-gradient(to bottom,transparent 0%,#000 32%,#000 100%);will-change:transform;transform:translate3d(0,0,0) scale(1.1)}
+.hero-pattern{position:absolute;left:-5%;bottom:-10px;width:110%;height:305px;background:url('/assets/ufoligo-hero-ribbons.png') center / cover no-repeat;opacity:.62;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000);will-change:transform}
 .hero-halo{position:absolute;top:0;right:-7%;width:min(48vw,650px);aspect-ratio:1;border-radius:50%;background:#b8aee3;opacity:.18;filter:blur(105px)}
-@media(min-width:761px){.hero-copy::before{content:'';position:absolute;z-index:-1;inset:-100px -105px -90px -60px;pointer-events:none;background:radial-gradient(ellipse at 42% 50%,#fefdf9 18%,rgba(254,253,249,.94) 45%,rgba(254,253,249,.78) 63%,transparent 82%)}}
+.hero-gallery{width:100%;min-width:0;align-self:center;overflow:hidden;padding:20px 0 18px;border:1px solid rgba(161,165,207,.4);border-radius:25px;background:rgba(254,253,249,.88);box-shadow:0 23px 58px rgba(44,46,107,.12);backdrop-filter:blur(14px)}
+.gallery-meta,.gallery-foot{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-inline:24px;font-size:10px;font-weight:800;letter-spacing:.13em;color:#575c96}
+.gallery-meta span:last-child,.gallery-foot span:last-child{white-space:nowrap}
+.gallery-window{overflow:hidden;margin-top:17px}
+.gallery-track{--loop-width:672px;display:flex;gap:14px;width:max-content;padding-left:18px;will-change:transform}
+.gallery-photo{position:relative;flex:0 0 210px;width:210px;height:315px;overflow:hidden;border-radius:14px;margin:0;background:#dcdff0}
+.gallery-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.04);transition:transform .6s ease}
+.gallery-photo:hover img{transform:scale(1.045)}
+.gallery-photo figcaption{position:absolute;bottom:12px;left:12px;background:rgba(254,253,249,.93);color:#353a79;padding:8px 11px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.gallery-foot{margin-top:18px;color:#777baa}
 @media(prefers-reduced-motion:no-preference){
-  .hero-pattern{animation:patternDrift 16s ease-in-out infinite alternate}
+  .hero-pattern{animation:patternDrift 15s ease-in-out infinite alternate}
   .hero-halo{animation:heroHaloFloat 12s ease-in-out infinite alternate}
-  @keyframes patternDrift{from{transform:translate3d(-3%,var(--hero-parallax,0px),0) scale(1.1)}to{transform:translate3d(3%,calc(var(--hero-parallax,0px) - 22px),0) scale(1.16)}}
+  .gallery-track{animation:galleryLoop 26s linear infinite}
+  .hero-gallery:hover .gallery-track{animation-play-state:paused}
+  @keyframes patternDrift{from{transform:translate3d(-2%,var(--hero-parallax,0px),0) scale(1.04)}to{transform:translate3d(2%,calc(var(--hero-parallax,0px) - 12px),0) scale(1.08)}}
   @keyframes heroHaloFloat{from{transform:translate3d(-5%,-4%,0) scale(.92)}to{transform:translate3d(8%,8%,0) scale(1.12)}}
+  @keyframes galleryLoop{to{transform:translateX(calc(0px - var(--loop-width)))}}
 }
-@media(max-width:760px){.hero{padding-bottom:100px;min-height:0}.hero-pattern{inset:30% -65% -5%;background-size:auto 100%;background-position:47% bottom;opacity:.67;mask-image:linear-gradient(to bottom,transparent 0%,#000 29%,#000 100%)}.hero-halo{width:90vw;right:-35%;top:8%;filter:blur(65px)}.hero-art{margin-bottom:5px}}
-@media(prefers-reduced-motion:reduce){.hero-pattern,.hero-halo{animation:none!important;will-change:auto}}
+@media(min-width:761px) and (max-width:1050px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:48px;padding-top:72px}.hero-copy{align-self:stretch}.hero-gallery{width:min(100%,680px);align-self:center}.hero-pattern{height:340px}.gallery-track{--loop-width:576px;gap:12px}.gallery-photo{flex-basis:180px;width:180px;height:285px}}
+@media(max-width:760px){.hero{min-height:0;padding-bottom:90px}.hero-pattern{left:-68%;width:236%;height:300px;background-size:auto 440px;background-position:center bottom;opacity:.55}.hero-halo{width:90vw;right:-35%;top:8%;filter:blur(65px)}.hero-gallery{border-radius:18px;padding:16px 0;margin-bottom:4px}.gallery-meta,.gallery-foot{padding-inline:18px;font-size:8px}.gallery-track{--loop-width:510px;gap:10px;padding-left:14px}.gallery-photo{flex-basis:160px;width:160px;height:230px;border-radius:11px}.gallery-photo figcaption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hero-pattern,.hero-halo,.gallery-track{animation:none!important;will-change:auto}}

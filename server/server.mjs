@@ -190,7 +190,7 @@ async function routeApi(req, res, pathname) {
   return fail(res, 405, 'Phương thức không được hỗ trợ.');
 }
 
-const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.ico':'image/x-icon' };
+const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.ico':'image/x-icon' };
 async function staticFile(req, res, pathname) {
   const target = path.resolve(publicDir, `.${pathname === '/' ? '/index.html' : pathname}`);
   if (!target.startsWith(`${publicDir}${path.sep}`)) return fail(res, 403, 'Đường dẫn không hợp lệ.');

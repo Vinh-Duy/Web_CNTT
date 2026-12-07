@@ -48,11 +48,14 @@ Render Free dùng hệ tệp tạm; SQLite và tệp tải lên sẽ mất khi s
 - `src/portal.js`: biểu mẫu tài khoản và giao diện hồ sơ.
 - `src/style.css`, `src/refine.css`, `src/portal.css`, `src/visual.css`: hệ thiết kế và responsive.
 - `assets/ufoligo-logo.png`: logo người dùng cung cấp.
+- `assets/hero-*.jpg`, `assets/ufoligo-hero-ribbons.png`: ảnh minh họa và họa tiết ở đầu trang.
 - `server/server.mjs`, `server/auth.mjs`, `server/db.mjs`: API, phiên đăng nhập và SQLite.
 - `tests/server.test.mjs`: kiểm tra xác thực, lưu tiến trình, tải tệp và cách ly tài khoản.
 - `scripts/build.mjs`: sao chép tài nguyên giao diện sang `dist/`.
 
 ## Nội dung và giới hạn
+
+Ba ảnh minh họa ở đầu trang lấy từ Pexels: [ghi chép](https://www.pexels.com/photo/student-doing-her-homework-6929275/), [học nhóm](https://www.pexels.com/photo/a-group-of-students-sitting-in-a-library-and-studying-16420457/) và [bàn học](https://www.pexels.com/photo/student-studying-on-a-wooden-table-5588404/), theo [giấy phép Pexels](https://www.pexels.com/license/). Người trong ảnh không phải thành viên hoặc người dùng UfoliGo.
 
 Các ngưỡng A1–A4, điểm thưởng B1–B4 và số liệu khảo sát lấy từ [khảo sát và nội dung dự án](https://docs.google.com/document/d/1c_dfugwYdInRedher2qWnOspKT758nPCRJIq0XkZUfA/edit) và [đề xuất dự án](https://docs.google.com/document/d/1YH4l4Dmdha00_ucZOybG9P81FWchsQh7ZB1uHnjY6y8/edit). Nội dung của file HTML tham khảo không được dùng làm nguồn quy định vì cách gán A1–A4 trong đó khác tài liệu dự án. Tiến độ chỉ là tự theo dõi; cần đối chiếu quy định và xét duyệt chính thức của ULIS.
 
