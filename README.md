@@ -34,7 +34,7 @@ Render Free dùng hệ tệp tạm; SQLite và tệp tải lên sẽ mất khi s
 
 ## Tính năng hiện có
 
-- Trang giới thiệu có các mục riêng cho vấn đề, kết quả khảo sát 81 sinh viên, tiêu chí A1–A4, tính năng, lợi ích, cách dùng, hỏi đáp, phản hồi minh họa, thành viên và liên hệ. Số liệu khảo sát trên trang lấy từ tài liệu dự án, không dùng các tỷ lệ minh họa trong HTML tham khảo.
+- Trang giới thiệu có các mục riêng cho vấn đề, kết quả khảo sát 81 sinh viên, tiêu chí A1–A4, tính năng, lợi ích, cách dùng, hỏi đáp, 5 phản hồi minh họa, thành viên và liên hệ. Số liệu khảo sát trên trang lấy từ tài liệu dự án, không dùng các tỷ lệ minh họa trong HTML tham khảo.
 - Có thể dùng thử thêm, sửa, xóa và theo dõi tiến độ ngay trên trình duyệt. Dữ liệu dùng thử nằm ở trình duyệt này; sau khi đăng nhập có thể nhập các mục vào tài khoản. Gắn tệp và xuất CSV cần tài khoản.
 - Đăng ký bằng họ tên, mã số sinh viên 8 chữ số, khoa, email và mật khẩu; đăng nhập bằng email và mật khẩu.
 - Mật khẩu được băm bằng scrypt. Phiên đăng nhập lưu ở cookie `HttpOnly`, dữ liệu minh chứng và tệp tách theo tài khoản.
