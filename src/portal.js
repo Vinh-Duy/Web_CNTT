@@ -1,3 +1,5 @@
+import { initReviews } from './reviews.js';
+
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const displayDate = value => value ? String(value).split('-').reverse().join('/') : '';
@@ -18,6 +20,7 @@ export async function initPortal(criteria) {
   const signedOutHeader = headerAccount.innerHTML;
   const heroActions = $('.hero-actions');
   const signedOutHero = heroActions.innerHTML;
+  const reviewUi = initReviews(api);
   let config, user = null, items = [], authMode = location.hash === '#dang-nhap' ? 'login' : 'register';
   let filter = { query: '', criterion: 'all', status: 'all' };
   let busy = false;
@@ -34,8 +37,10 @@ export async function initPortal(criteria) {
     user = session.user;
     items = user ? (await api('/api/evidence')).items : guestItems();
     render();
+    void reviewUi.setUser(user);
   } catch {
     portal.innerHTML = '<div class="portal-unavailable"><h3>Chưa kết nối được máy chủ hồ sơ.</h3><p>Vui lòng chạy ứng dụng bằng <code>npm run dev</code> để đăng ký và lưu tiến trình.</p></div>';
+    void reviewUi.setUser(null);
     return;
   }
 
@@ -78,6 +83,7 @@ export async function initPortal(criteria) {
       filter = { query: '', criterion: 'all', status: 'all' };
       authMode = 'login';
       renderAuth();
+      void reviewUi.setUser(null);
       location.hash = '#dang-nhap';
     } catch (error) {
       notice(error.message, 'error');
@@ -262,6 +268,7 @@ export async function initPortal(criteria) {
       user = result.user;
       items = (await api('/api/evidence')).items;
       renderDashboard();
+      void reviewUi.setUser(user);
       notice(authMode === 'register' ? 'Tài khoản đã được tạo. Hồ sơ của bạn đã sẵn sàng.' : 'Đăng nhập thành công.','success');
     } catch(error) { notice(error.message,'error'); form.querySelector('[type="submit"]').disabled = false; }
     finally { busy = false; }

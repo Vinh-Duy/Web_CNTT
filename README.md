@@ -12,7 +12,7 @@ Trên Mac, nhấp đúp `Chay-UfoliGo.command` trong thư mục dự án. Tệp 
 npm run dev
 ```
 
-Mở `http://127.0.0.1:4173`. Máy chủ sẽ tạo thư mục `data/` để lưu tài khoản, phiên đăng nhập, minh chứng và tệp; thư mục này được loại khỏi Git. Dữ liệu vẫn còn sau khi khởi động lại ứng dụng nếu giữ nguyên `data/`.
+Mở `http://127.0.0.1:4173`. Máy chủ sẽ tạo thư mục `data/` để lưu tài khoản, phiên đăng nhập, minh chứng, tệp và đánh giá; thư mục này được loại khỏi Git. Dữ liệu vẫn còn sau khi khởi động lại ứng dụng nếu giữ nguyên `data/`.
 
 ```bash
 npm test
@@ -26,7 +26,7 @@ npm start
 
 1. Đẩy mã nguồn lên GitHub. Trong Render chọn **New → Web Service**, kết nối repo này và chọn nhánh `main`. Không chọn Static Site vì đăng ký, đăng nhập và tệp minh chứng cần API Node.
 2. Chọn runtime **Node**, **Build Command** là `npm run build`, **Start Command** là `npm start`. Dự án yêu cầu Node 24; `package.json` đã cố định dải phiên bản này.
-3. Để tài khoản và minh chứng tồn tại sau lần deploy hoặc khởi động lại, chọn gói web service trả phí có **persistent disk**. Gắn disk tại `/var/data` và đặt biến môi trường `UFOLIGO_DATA_DIR=/var/data`. Chỉ dữ liệu dưới đường dẫn được gắn disk mới được giữ lại.
+3. Để tài khoản, minh chứng và đánh giá tồn tại sau lần deploy hoặc khởi động lại, chọn gói web service trả phí có **persistent disk**. Gắn disk tại `/var/data` và đặt biến môi trường `UFOLIGO_DATA_DIR=/var/data`. Chỉ dữ liệu dưới đường dẫn được gắn disk mới được giữ lại.
 4. Sau khi biết địa chỉ thật của service, đặt `PUBLIC_ORIGIN` đúng dạng `https://ten-service.onrender.com` (không có dấu `/` cuối) trong **Environment**, rồi deploy lại. Biến này dùng để kiểm tra nguồn gửi biểu mẫu và bật cookie `Secure`.
 5. Mở trang vừa deploy, thử đăng ký, đăng xuất, đăng nhập lại và kiểm tra hồ sơ còn nguyên. Sao lưu dữ liệu trên disk định kỳ.
 
@@ -37,6 +37,7 @@ Render Free dùng hệ tệp tạm; SQLite và tệp tải lên sẽ mất khi s
 - Trang giới thiệu có các mục riêng cho vấn đề, kết quả khảo sát 81 sinh viên, tiêu chí A1–A4, tính năng, lợi ích, cách dùng, hỏi đáp, 5 phản hồi minh họa, thành viên và liên hệ. Số liệu khảo sát trên trang lấy từ tài liệu dự án, không dùng các tỷ lệ minh họa trong HTML tham khảo.
 - Có thể dùng thử thêm, sửa, xóa và theo dõi tiến độ ngay trên trình duyệt. Dữ liệu dùng thử nằm ở trình duyệt này; sau khi đăng nhập có thể nhập các mục vào tài khoản. Gắn tệp và xuất CSV cần tài khoản.
 - Đăng ký bằng họ tên, mã số sinh viên 8 chữ số, khoa, email và mật khẩu; đăng nhập bằng email và mật khẩu.
+- Chỉ tài khoản đã đăng nhập mới gửi được đánh giá 1–5 sao và nhận xét. Mỗi tài khoản có một đánh giá, có thể cập nhật; nhận xét công khai không kèm tên hoặc email.
 - Mật khẩu được băm bằng scrypt. Phiên đăng nhập lưu ở cookie `HttpOnly`, dữ liệu minh chứng và tệp tách theo tài khoản.
 - Thêm, sửa, xóa, đánh dấu hoàn thành và gắn PDF/JPG/PNG/WebP (tối đa 10 MB) cho minh chứng.
 - Theo dõi tiến độ A1–A4, tính A4 theo ngày thực tập; tìm kiếm, lọc, nhắc hạn và chỉ ra tiêu chí còn thiếu.
@@ -46,11 +47,12 @@ Render Free dùng hệ tệp tạm; SQLite và tệp tải lên sẽ mất khi s
 
 - `src/main.js`: nội dung học thuật và các mục giới thiệu.
 - `src/portal.js`: biểu mẫu tài khoản và giao diện hồ sơ.
+- `src/reviews.js`: biểu mẫu đánh giá và danh sách nhận xét thật.
 - `src/style.css`, `src/refine.css`, `src/portal.css`, `src/visual.css`: hệ thiết kế và responsive.
 - `assets/ufoligo-logo.png`: logo người dùng cung cấp.
 - `assets/hero-*.jpg`, `assets/ufoligo-hero-ribbons.png`: ảnh minh họa và họa tiết ở đầu trang.
 - `server/server.mjs`, `server/auth.mjs`, `server/db.mjs`: API, phiên đăng nhập và SQLite.
-- `tests/server.test.mjs`: kiểm tra xác thực, lưu tiến trình, tải tệp và cách ly tài khoản.
+- `tests/server.test.mjs`: kiểm tra xác thực, lưu tiến trình, tải tệp, đánh giá và cách ly tài khoản.
 - `scripts/build.mjs`: sao chép tài nguyên giao diện sang `dist/`.
 
 ## Nội dung và giới hạn

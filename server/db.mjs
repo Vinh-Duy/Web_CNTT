@@ -41,6 +41,14 @@ export function openDatabase(dataDir) {
       updated_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS evidence_user_idx ON evidence(user_id, created_at DESC);
+    CREATE TABLE IF NOT EXISTS reviews (
+      user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+      comment TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS reviews_updated_idx ON reviews(updated_at DESC);
   `);
   db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(Date.now());
   return db;

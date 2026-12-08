@@ -36,6 +36,7 @@ const validDate = value => {
 };
 const publicUser = row => row && ({ id: row.id, name: row.name, studentId: row.studentId, faculty: row.faculty, email: row.email });
 const evidenceView = row => ({ id: row.id, title: row.title, criterion: row.criterion, organization: row.organization, occurredOn: row.occurred_on, dueOn: row.due_on, days: row.days, completed: !!row.completed, fileName: row.file_name, fileType: row.file_type, fileSize: row.file_size, createdAt: row.created_at });
+const reviewView = (row, userId) => ({ rating: row.rating, comment: row.comment, createdAt: row.created_at, updatedAt: row.updated_at, isMine: row.user_id === userId });
 
 function rateLimited(key) {
   const now = Date.now();
@@ -98,6 +99,12 @@ async function routeApi(req, res, pathname) {
   if (!['GET', 'HEAD'].includes(method) && !originAllowed(req)) return fail(res, 403, 'Nguồn yêu cầu không hợp lệ.');
   if (pathname === '/api/config' && method === 'GET') return json(res, 200, { googleEnabled: false, faculties });
   if (pathname === '/api/me' && method === 'GET') return json(res, 200, { user: publicUser(getUser(db, req)) });
+  if (pathname === '/api/reviews' && method === 'GET') {
+    const user = getUser(db, req);
+    const rows = db.prepare('SELECT user_id, rating, comment, created_at, updated_at FROM reviews ORDER BY updated_at DESC LIMIT 6').all();
+    const mine = user && db.prepare('SELECT user_id, rating, comment, created_at, updated_at FROM reviews WHERE user_id = ?').get(user.id);
+    return json(res, 200, { items: rows.map(row => reviewView(row, user?.id)), mine: mine ? reviewView(mine, user.id) : null });
+  }
 
   if (pathname === '/api/auth/register' && method === 'POST') {
     const input = await bodyJson(req);
@@ -130,6 +137,22 @@ async function routeApi(req, res, pathname) {
   if (pathname === '/api/auth/logout' && method === 'POST') { clearSession(db, req, res, secure); return json(res, 200, { ok: true }); }
   const user = getUser(db, req);
   if (!user) return fail(res, 401, 'Vui lòng đăng nhập để tiếp tục.');
+
+  if (pathname === '/api/reviews' && method === 'POST') {
+    const input = await bodyJson(req);
+    const rating = Number(input?.rating);
+    const comment = text(input?.comment);
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) return fail(res, 400, 'Vui lòng chọn từ 1 đến 5 sao.');
+    if (comment.length < 10 || comment.length > 600) return fail(res, 400, 'Nhận xét cần từ 10 đến 600 ký tự.');
+    if (rateLimited(`review:${user.id}`)) return fail(res, 429, 'Bạn đã gửi quá nhiều lần. Vui lòng quay lại sau.');
+    const now = new Date().toISOString();
+    const existing = db.prepare('SELECT 1 FROM reviews WHERE user_id = ?').get(user.id);
+    db.prepare(`INSERT INTO reviews (user_id,rating,comment,created_at,updated_at) VALUES (?,?,?,?,?)
+      ON CONFLICT(user_id) DO UPDATE SET rating=excluded.rating,comment=excluded.comment,updated_at=excluded.updated_at`)
+      .run(user.id,rating,comment,now,now);
+    const row = db.prepare('SELECT user_id, rating, comment, created_at, updated_at FROM reviews WHERE user_id = ?').get(user.id);
+    return json(res, existing ? 200 : 201, { review: reviewView(row, user.id) });
+  }
 
   if (pathname === '/api/evidence' && method === 'GET') {
     const rows = db.prepare('SELECT * FROM evidence WHERE user_id = ? ORDER BY created_at DESC').all(user.id);

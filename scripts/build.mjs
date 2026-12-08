@@ -10,4 +10,5 @@ await cp('src/refine.css', 'dist/src/refine.css');
 await cp('src/portal.css', 'dist/src/portal.css');
 await cp('src/visual.css', 'dist/src/visual.css');
 await cp('src/portal.js', 'dist/src/portal.js');
+await cp('src/reviews.js', 'dist/src/reviews.js');
 console.log('Built static site in dist/');
