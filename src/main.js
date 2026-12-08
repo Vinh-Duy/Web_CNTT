@@ -140,7 +140,7 @@ document.querySelector('#app').innerHTML = `
 
     <section class="survey section-pad" id="khao-sat" aria-labelledby="survey-heading">
       <div class="section-photo" aria-hidden="true">
-        <div class="survey-photo-frame">
+        <div class="section-photo-frame">
           <img src="/assets/study-desk-background.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
         </div>
       </div>
@@ -190,7 +190,9 @@ document.querySelector('#app').innerHTML = `
     <section class="voices section-pad" id="phan-hoi" aria-labelledby="voices-heading"><div class="shell"><div class="section-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> Góc sinh viên</p><h2 id="voices-heading">Nhẹ đầu hơn<br><em>mỗi kỳ nộp hồ sơ.</em></h2></div><p>Năm chia sẻ dưới đây là tình huống minh họa, chưa phải đánh giá từ người dùng thật.</p></div><div class="voice-grid"><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Trước đây mỗi lần cần tổng hợp hoạt động, mình phải tìm lại ảnh trong điện thoại rồi dò xem giấy chứng nhận nằm ở thư mục nào. Nếu ghi ngay sau khi tham gia, đến cuối kỳ chỉ cần mở hồ sơ ra kiểm tra phần còn thiếu. Cảm giác chủ động hơn nhiều.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">L</span><div><strong>Linh · sinh viên ULIS</strong></div></div></article><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Mình hay nhầm hoạt động này thuộc A1 hay A2, nên nhìn bốn nhóm tiêu chí đặt cạnh nhau khá dễ hiểu. Phần tiến độ không thay mình quyết định hồ sơ đã đạt hay chưa, nhưng giúp mình biết tuần này nên bổ sung nhóm nào trước.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">M</span><div><strong>Minh · sinh viên ULIS</strong></div></div></article><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Thứ mình cần nhất là một chỗ để ghi lại tên hoạt động, ngày tham gia và hạn nộp. Có những việc rất nhỏ, để vài tuần là quên. Nhìn danh sách theo thứ tự khiến việc chuẩn bị hồ sơ bớt rối hơn hẳn.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">A</span><div><strong>An · sinh viên ULIS</strong></div></div></article><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Mình thích việc có thể thử ghi vài minh chứng trước khi tạo tài khoản. Khi thấy cách sắp xếp hợp với mình rồi mới đăng ký để lưu lại. Cách đó thoải mái hơn, nhất là với người mới nghe tới A1–A4 lần đầu.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">H</span><div><strong>Hà · sinh viên ULIS</strong></div></div></article><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Phần thực tập thường là điều mình để sát hạn mới nghĩ tới. Thấy A4 đứng cùng các nhóm còn lại như một mốc riêng giúp mình nhớ rằng phải chuẩn bị số ngày làm việc từ sớm, thay vì chỉ chăm chăm gom giấy chứng nhận.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">P</span><div><strong>Phương · sinh viên ULIS</strong></div></div></article></div></div></section>
     <section class="review-section section-pad" id="danh-gia" aria-labelledby="review-heading">
       <div class="section-photo" aria-hidden="true">
-        <img src="/assets/review-noticeboard.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+        <div class="section-photo-frame">
+          <img src="/assets/review-noticeboard.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+        </div>
       </div>
       <div class="shell review-grid">
         <div class="review-intro"><p class="eyebrow"><span class="eyebrow-line"></span> Đánh giá của bạn</p><h2 id="review-heading">Bạn thấy UfoliGo<br><em>thế nào?</em></h2><p>Một nhận xét ngắn giúp nhóm biết phần nào hữu ích và phần nào cần sửa.</p></div>
@@ -253,11 +255,17 @@ featureTabs.forEach((tab, index) => {
 
 initPortal(criteria);
 
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const teamTrack = document.querySelector('.team-track');
-document.querySelectorAll('[data-scroll-team]').forEach(button => button.addEventListener('click', () => teamTrack.scrollBy({ left: Number(button.dataset.scrollTeam) * Math.min(teamTrack.clientWidth * .8, 740), behavior: 'smooth' })));
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-scroll-team]').forEach(button => button.addEventListener('click', () => {
+  const direction = Number(button.dataset.scrollTeam);
+  teamTrack.scrollBy({
+    left: direction * Math.min(teamTrack.clientWidth * .8, 740),
+    behavior: motionPreference.matches ? 'auto' : 'smooth',
+  });
+}));
 const surveyNumbers = [...document.querySelectorAll('.survey-facts strong')];
-if (!reducedMotion && 'IntersectionObserver' in window) {
+if (!motionPreference.matches && 'IntersectionObserver' in window) {
   surveyNumbers.forEach(el => { el.dataset.target = el.textContent.replace('%', '').trim().replace(',', '.'); el.innerHTML = '0<span>%</span>'; });
   const countObserver = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
@@ -278,5 +286,13 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     entry.target.classList.add('is-visible');
     observer.unobserve(entry.target);
   }), { threshold: .12 });
-  document.querySelectorAll('.section-intro, .criterion, .survey-bars > div, .benefits-list li, .about-points article, .about-photo, .team-card, .voice-grid article').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+  const revealTargets = [
+    '.section-intro', '.criterion', '.survey-bars > div', '.benefits-list li',
+    '.about-points article', '.about-photo', '.team-card', '.voice-grid article',
+    '.faq-heading', '.review-intro', '.team-top > div:first-child', '.closing-copy',
+  ];
+  document.querySelectorAll(revealTargets.join(', ')).forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
 }

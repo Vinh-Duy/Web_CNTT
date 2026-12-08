@@ -159,9 +159,7 @@ main section[id],footer[id]{scroll-margin-top:88px}
 .features .section-intro>p{max-width:335px;color:#656b86;font-size:15px;line-height:1.75}
 .feature-showcase{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(36px,5vw,76px);align-items:start}
 .features-list{display:block;border-top:1px solid #cdd0e2;background:transparent}
-.feature-tab{display:grid;grid-template-columns:39px minmax(0,1fr) 20px;gap:16px;align-items:center;width:100%;min-height:100px;padding:14px 13px 14px 0;border:0;border-bottom:1px solid #cdd0e2;background:#f4f3fb;color:#272953;text-align:left;transition:background .2s,padding .2s}
-.feature-tab:hover{padding-left:12px;background:#eceaf9}
-.feature-tab[aria-selected="true"]{padding-left:12px;background:#e7e6f7;box-shadow:inset 3px 0 #656ac1}
+.feature-tab{display:grid;grid-template-columns:39px minmax(0,1fr) 20px;gap:16px;align-items:center;width:100%;min-height:100px;padding:14px 13px 14px 15px;border:0;border-bottom:1px solid #cdd0e2;text-align:left;transition:background .24s ease,box-shadow .24s ease}
 .feature-tab-code{align-self:start;margin-top:6px;color:#7a7db6;font-family:"Fraunces",Georgia,serif;font-size:24px;font-style:italic;line-height:1}
 .feature-tab[aria-selected="true"] .feature-tab-code{color:#3e4499}
 .feature-tab-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -230,7 +228,6 @@ main section[id],footer[id]{scroll-margin-top:88px}
   .feature-showcase{display:block}
   .features-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-left:1px solid #cdd0e2}
   .feature-tab{display:block;min-height:147px;padding:16px;border-right:1px solid #cdd0e2}
-  .feature-tab:hover,.feature-tab[aria-selected="true"]{padding-left:16px}
   .feature-tab-code{display:block;margin:0 0 12px;font-size:20px}
   .feature-tab-copy strong{font-size:18px}
   .feature-tab-copy>span{font-size:11px}
@@ -243,7 +240,6 @@ main section[id],footer[id]{scroll-margin-top:88px}
   .features .section-intro>p{font-size:14px}
   .features-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feature-tab{min-height:109px;padding:12px 11px}
-  .feature-tab:hover,.feature-tab[aria-selected="true"]{padding-left:11px}
   .feature-tab-code{margin:0 0 8px;font-size:17px}
   .feature-tab-copy small{font-size:8px}
   .feature-tab-copy strong{font-size:15px;line-height:1.2}
@@ -283,8 +279,8 @@ main section[id],footer[id]{scroll-margin-top:88px}
 
 .section-photo {
   position: absolute;
+  inset: 0;
   z-index: -1;
-  overflow: hidden;
   pointer-events: none;
 }
 
@@ -293,15 +289,10 @@ main section[id],footer[id]{scroll-margin-top:88px}
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.045);
+  transform: scale(1.04);
 }
 
-.survey .section-photo {
-  inset: 0;
-  overflow: visible;
-}
-
-.survey-photo-frame {
+.section-photo-frame {
   position: sticky;
   top: 0;
   height: min(100vh, 100%);
@@ -312,13 +303,15 @@ main section[id],footer[id]{scroll-margin-top:88px}
 .survey .section-photo img {
   object-position: 65% center;
   filter: saturate(.86) blur(1px);
-  transform: scale(1.04);
 }
 
-.survey-photo-frame::after {
+.section-photo-frame::after {
   position: absolute;
   inset: 0;
   content: '';
+}
+
+.survey .section-photo-frame::after {
   background: linear-gradient(115deg, rgb(249 248 255 / .75), rgb(239 237 254 / .66) 45%, rgb(241 250 255 / .52));
 }
 
@@ -335,40 +328,95 @@ main section[id],footer[id]{scroll-margin-top:88px}
 }
 
 .features {
-  background: #e6f1f7;
+  overflow: clip;
+  background: #252748;
+  color: #f5f3ff;
 }
 
-.features::before {
+.features::before,
+.features::after {
   position: absolute;
-  inset: 0;
   z-index: -1;
   content: '';
   pointer-events: none;
-  background: url('/assets/ufoligo-hero-ribbons.png') 64% center / cover no-repeat;
-  mask-image: linear-gradient(120deg, transparent 12%, black 67%),
-    linear-gradient(to bottom, transparent, black 24%, black 80%, transparent);
-  mask-composite: intersect;
-  opacity: .53;
+}
+
+.features::before {
+  inset: 0;
+  background-image: linear-gradient(rgb(189 197 246 / .13) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(189 197 246 / .13) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(120deg, transparent 10%, black 70%, transparent);
+}
+
+.features::after {
+  top: -17vw;
+  right: -17vw;
+  width: clamp(420px, 62vw, 1020px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 64px, rgb(170 192 243 / .24) 65px 66px, transparent 67px 93px);
+  mask-image: linear-gradient(140deg, transparent 23%, black 67%, transparent 90%);
+}
+
+.features .eyebrow,
+.features .section-intro > p {
+  color: #c5c9e4;
+}
+
+.features .eyebrow-line {
+  background: #a4c6e9;
+}
+
+.features .section-intro h2 em,
+.features .features-link:hover {
+  color: #c7f3f6;
+}
+
+.features .features-list,
+.features .feature-tab {
+  border-color: rgb(209 210 240 / .24);
 }
 
 .features .feature-tab {
-  background: rgb(250 251 255 / .80);
+  background: rgb(30 32 66 / .64);
+  color: #f5f3ff;
 }
 
 .features .feature-tab:hover {
-  background: rgb(241 238 252 / .92);
+  background: #34375d;
 }
 
 .features .feature-tab[aria-selected="true"] {
-  background: #e8e4f8;
+  background: #40436d;
+  box-shadow: inset 3px 0 #c7f3f6;
 }
 
-.features .section-intro > p {
-  color: #41496e;
+.features .feature-tab :is(.feature-tab-code, .feature-tab-arrow),
+.features .features-link {
+  color: #c5c9ff;
 }
 
-.features .section-intro h2 em {
-  color: #514ca7;
+.features .feature-tab[aria-selected="true"] .feature-tab-code {
+  color: #c7f3f6;
+}
+
+.features .feature-tab-copy > :is(small, span) {
+  color: #c5c9e4;
+}
+
+.features .feature-tab:focus-visible {
+  outline-color: #b5e5ed;
+}
+
+.features .feature-stage {
+  border: 1px solid rgb(213 221 255 / .24);
+  background: #343661;
+  box-shadow: 0 28px 65px rgb(14 15 38 / .35);
+}
+
+.features .features-link {
+  border-color: rgb(197 201 255 / .6);
 }
 
 .faq-section {
@@ -383,20 +431,13 @@ main section[id],footer[id]{scroll-margin-top:88px}
   background: #e3f3f6;
 }
 
-.review-section .section-photo {
-  inset: 0;
-  opacity: .58;
-}
-
 .review-section .section-photo img {
   object-position: 28% center;
+  filter: saturate(.84) blur(1px);
 }
 
-.review-section .section-photo::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background: linear-gradient(110deg, rgb(227 243 246 / .34), rgb(227 243 246 / .92) 76%);
+.review-section .section-photo-frame::after {
+  background: linear-gradient(110deg, rgb(231 245 249 / .60), rgb(231 245 249 / .87) 76%);
 }
 
 .review-panel {
@@ -415,57 +456,109 @@ main section[id],footer[id]{scroll-margin-top:88px}
   background: #fdfbf6;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .reveal:focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .feature-scene :is(.mock-files, .mock-progress, .mock-deadlines, .mock-gaps, .mock-export, .mock-results) > div {
+    animation: detail-enter .34s ease .05s both;
+  }
+
+  .feature-scene :is(.mock-files, .mock-progress, .mock-deadlines, .mock-gaps, .mock-export, .mock-results) > div:nth-child(2) { animation-delay: .09s; }
+  .feature-scene :is(.mock-progress, .mock-gaps, .mock-export) > div:nth-child(3) { animation-delay: .13s; }
+  .feature-scene :is(.mock-progress, .mock-gaps, .mock-export) > div:nth-child(4) { animation-delay: .17s; }
+
+  .mock-progress b {
+    transform-origin: left;
+    animation: demo-progress-in .54s cubic-bezier(.2,.7,.2,1) .15s both;
+  }
+
+  .faq-list details[open] > p {
+    animation: detail-enter .26s ease-out both;
+  }
+
+  @keyframes detail-enter {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes demo-progress-in {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .survey {
-      view-timeline-name: --survey-scroll;
+    .survey,
+    .review-section {
+      view-timeline-name: --photo-section;
     }
 
-    .survey .section-photo img {
-      animation: survey-photo-pan linear both;
-      animation-timeline: --survey-scroll;
+    .section-photo-frame img {
+      animation: section-photo-pan linear both;
+      animation-timeline: --photo-section;
     }
 
-    @keyframes survey-photo-pan {
+    @keyframes section-photo-pan {
       from { transform: translate3d(-1.6%, -1%, 0) scale(1.06); }
       to { transform: translate3d(1.6%, 1%, 0) scale(1.09); }
     }
 
-    .review-section .section-photo img {
-      animation: section-photo-drift linear both;
+    .features::after {
+      animation: feature-orbit-drift linear both;
       animation-timeline: view();
     }
 
-    @keyframes section-photo-drift {
-      from { transform: translateY(-1.5%) scale(1.045); }
-      to { transform: translateY(1.5%) scale(1.075); }
+    @keyframes feature-orbit-drift {
+      from { transform: translate(16px, -18px); }
+      to { transform: translate(-20px, 24px); }
+    }
+
+    .site-header::after {
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      content: '';
+      pointer-events: none;
+      background: #767dcf;
+      transform-origin: left;
+      animation: page-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes page-scroll-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
     }
   }
 }
 
 @media (max-width: 760px) {
-  .review-section .section-photo {
-    inset: 0 0 auto;
-    height: min(520px, 71svh);
-  }
-
   .survey .section-photo img {
     object-position: 76% center;
   }
 
-  .survey-photo-frame::after {
+  .survey .section-photo-frame::after {
     background: rgb(247 246 255 / .69);
   }
 
   .features::before {
-    inset: 0 0 auto;
-    height: min(720px, 72%);
-    background-position: 58% center;
-    mask-image: linear-gradient(162deg, transparent 3%, black 30%, black 63%, transparent 97%);
-    opacity: .40;
+    background-size: 32px 32px;
   }
 
-  .review-section .section-photo::after {
-    background: linear-gradient(rgb(227 243 246 / .46), #e3f3f6 96%);
+  .features::after {
+    right: -52%;
+  }
+
+  .review-section .section-photo img {
+    object-position: 20% center;
+  }
+
+  .review-section .section-photo-frame::after {
+    background: rgb(231 245 249 / .72);
   }
 }
