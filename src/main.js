@@ -187,7 +187,28 @@ document.querySelector('#app').innerHTML = `
       <div class="faq shell"><div class="faq-heading"><p class="eyebrow"><span class="eyebrow-line"></span> Hỏi đáp</p><h2 id="faq-heading">Những điều cần biết<br><em>trước khi bắt đầu.</em></h2></div><div class="faq-list"><details><summary>Tiến độ A1–A4 được tính như thế nào?</summary><p>Trang đếm các minh chứng bạn đã tự đánh dấu hoàn thành. A1 và A2 cần tối thiểu 4 minh chứng mỗi nhóm, A3 cần 2 minh chứng và A4 cần 30 ngày làm việc theo tài liệu dự án. Đây là công cụ tự theo dõi, không phải kết quả xét duyệt.</p></details><details><summary>Tệp minh chứng nào được hỗ trợ?</summary><p>Bạn có thể gắn PDF, JPG, PNG hoặc WebP, tối đa 10 MB mỗi tệp. Tệp chỉ mở được khi đăng nhập đúng tài khoản sở hữu.</p></details><details><summary>Thoát ra rồi đăng nhập lại có mất hồ sơ không?</summary><p>Không, nếu máy chủ và thư mục dữ liệu của dự án còn hoạt động. Hồ sơ và tệp được lưu theo tài khoản trên máy chủ, không phụ thuộc vào bộ nhớ trình duyệt.</p></details><details><summary>Đây có phải hồ sơ đã được ULIS duyệt?</summary><p>Chưa. UfoliGo giúp bạn tự hệ thống hóa và rà soát. Bạn vẫn cần đối chiếu quy định, phiếu chấm và yêu cầu nộp hồ sơ chính thức của nhà trường.</p></details></div></div>
     </section>
 
-    <section class="voices section-pad" id="phan-hoi" aria-labelledby="voices-heading"><div class="shell"><div class="section-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> Góc sinh viên</p><h2 id="voices-heading">Nhẹ đầu hơn<br><em>mỗi kỳ nộp hồ sơ.</em></h2></div><p>Năm chia sẻ dưới đây là tình huống minh họa, chưa phải đánh giá từ người dùng thật.</p></div><div class="voice-grid"><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Trước đây mỗi lần cần tổng hợp hoạt động, mình phải tìm lại ảnh trong điện thoại rồi dò xem giấy chứng nhận nằm ở thư mục nào. Nếu ghi ngay sau khi tham gia, đến cuối kỳ chỉ cần mở hồ sơ ra kiểm tra phần còn thiếu. Cảm giác chủ động hơn nhiều.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">L</span><div><strong>Linh · sinh viên ULIS</strong></div></div></article><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Mình hay nhầm hoạt động này thuộc A1 hay A2, nên nhìn bốn nhóm tiêu chí đặt cạnh nhau khá dễ hiểu. Phần tiến độ không thay mình quyết định hồ sơ đã đạt hay chưa, nhưng giúp mình biết tuần này nên bổ sung nhóm nào trước.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">M</span><div><strong>Minh · sinh viên ULIS</strong></div></div></article><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Thứ mình cần nhất là một chỗ để ghi lại tên hoạt động, ngày tham gia và hạn nộp. Có những việc rất nhỏ, để vài tuần là quên. Nhìn danh sách theo thứ tự khiến việc chuẩn bị hồ sơ bớt rối hơn hẳn.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">A</span><div><strong>An · sinh viên ULIS</strong></div></div></article><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Mình thích việc có thể thử ghi vài minh chứng trước khi tạo tài khoản. Khi thấy cách sắp xếp hợp với mình rồi mới đăng ký để lưu lại. Cách đó thoải mái hơn, nhất là với người mới nghe tới A1–A4 lần đầu.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">H</span><div><strong>Hà · sinh viên ULIS</strong></div></div></article><article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Phần thực tập thường là điều mình để sát hạn mới nghĩ tới. Thấy A4 đứng cùng các nhóm còn lại như một mốc riêng giúp mình nhớ rằng phải chuẩn bị số ngày làm việc từ sớm, thay vì chỉ chăm chăm gom giấy chứng nhận.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">P</span><div><strong>Phương · sinh viên ULIS</strong></div></div></article></div></div></section>
+    <section class="voices section-pad" id="phan-hoi" aria-labelledby="voices-heading">
+      <div class="shell">
+        <div class="section-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> Góc sinh viên</p><h2 id="voices-heading">Nhẹ đầu hơn<br><em>mỗi kỳ nộp hồ sơ.</em></h2></div><p>Năm chia sẻ dưới đây là tình huống minh họa, chưa phải đánh giá từ người dùng thật.</p></div>
+        <div class="voice-carousel">
+          <div class="voice-controls">
+            <span class="voice-position" aria-label="Lời chia sẻ 1 trên 5">01 <span>/ 05</span></span>
+            <div class="voice-actions">
+              <button class="voice-play" type="button" aria-controls="voice-track">Tạm dừng</button>
+              <button class="voice-step" type="button" data-voice-step="-1" aria-controls="voice-track" aria-label="Lời chia sẻ trước" aria-disabled="true">←</button>
+              <button class="voice-step" type="button" data-voice-step="1" aria-controls="voice-track" aria-label="Lời chia sẻ tiếp theo">→</button>
+            </div>
+          </div>
+          <div class="voice-grid" id="voice-track" role="region" tabindex="0" aria-label="Năm lời chia sẻ của sinh viên">
+            <article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Trước đây mỗi lần cần tổng hợp hoạt động, mình phải tìm lại ảnh trong điện thoại rồi dò xem giấy chứng nhận nằm ở thư mục nào. Nếu ghi ngay sau khi tham gia, đến cuối kỳ chỉ cần mở hồ sơ ra kiểm tra phần còn thiếu. Cảm giác chủ động hơn nhiều.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">L</span><div><strong>Linh · sinh viên ULIS</strong></div></div></article>
+            <article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Mình hay nhầm hoạt động này thuộc A1 hay A2, nên nhìn bốn nhóm tiêu chí đặt cạnh nhau khá dễ hiểu. Phần tiến độ không thay mình quyết định hồ sơ đã đạt hay chưa, nhưng giúp mình biết tuần này nên bổ sung nhóm nào trước.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">M</span><div><strong>Minh · sinh viên ULIS</strong></div></div></article>
+            <article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Thứ mình cần nhất là một chỗ để ghi lại tên hoạt động, ngày tham gia và hạn nộp. Có những việc rất nhỏ, để vài tuần là quên. Nhìn danh sách theo thứ tự khiến việc chuẩn bị hồ sơ bớt rối hơn hẳn.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">A</span><div><strong>An · sinh viên ULIS</strong></div></div></article>
+            <article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Mình thích việc có thể thử ghi vài minh chứng trước khi tạo tài khoản. Khi thấy cách sắp xếp hợp với mình rồi mới đăng ký để lưu lại. Cách đó thoải mái hơn, nhất là với người mới nghe tới A1–A4 lần đầu.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">H</span><div><strong>Hà · sinh viên ULIS</strong></div></div></article>
+            <article class="voice-card"><div class="voice-stars" aria-label="5 sao">★★★★★</div><blockquote>“Phần thực tập thường là điều mình để sát hạn mới nghĩ tới. Thấy A4 đứng cùng các nhóm còn lại như một mốc riêng giúp mình nhớ rằng phải chuẩn bị số ngày làm việc từ sớm, thay vì chỉ chăm chăm gom giấy chứng nhận.”</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">P</span><div><strong>Phương · sinh viên ULIS</strong></div></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="review-section section-pad" id="danh-gia" aria-labelledby="review-heading">
       <div class="section-photo" aria-hidden="true">
         <div class="section-photo-frame">
@@ -201,7 +222,7 @@ document.querySelector('#app').innerHTML = `
       <div class="shell review-public"><div class="review-public-head"><span>NHẬN XÉT ĐÃ GỬI</span><p>Đánh giá từ các tài khoản UfoliGo.</p></div><div id="review-list" class="review-list" aria-live="polite"></div></div>
     </section>
     <section class="team section-pad" id="thanh-vien" aria-labelledby="team-heading"><div class="shell"><div class="team-top"><div><p class="eyebrow"><span class="eyebrow-line"></span> Nhóm 127</p><h2 id="team-heading">Những người<br><em>đứng sau UfoliGo.</em></h2></div><div class="team-controls"><button type="button" data-scroll-team="-1" aria-label="Xem thành viên trước">←</button><button type="button" data-scroll-team="1" aria-label="Xem thành viên tiếp">→</button></div></div><p class="team-caption">Ảnh và tên thành viên sẽ được cập nhật sau.</p><div class="team-track" tabindex="0" aria-label="Danh sách 7 thành viên">${'ABCDEFG'.split('').map((name,i)=>`<article class="team-card"><div class="team-photo" role="img" aria-label="Chưa có ảnh thành viên ${name}"><span>${name}</span></div><div class="team-card-bottom"><span>0${i+1} / NHÓM 127</span><h3>Thành viên ${name}</h3></div></article>`).join('')}</div></div></section>
-    <section class="closing" aria-labelledby="closing-heading"><div class="shell closing-grid"><div class="closing-copy"><p class="closing-kicker">UFOLIGO / BẮT ĐẦU TỪ HÔM NAY</p><h2 id="closing-heading">Để ngày cuối kỳ<br><em>nhẹ hơn một chút.</em></h2><p>Ghi lại một hoạt động nhỏ hôm nay. Khi cần nhìn lại, mọi dấu ấn đã ở đúng chỗ.</p><div class="closing-actions"><a class="closing-primary" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a><a class="closing-secondary" href="#dang-ky">Tạo tài khoản để lưu</a></div></div><div class="closing-art" aria-hidden="true"><div class="closing-orbit closing-orbit-outer"></div><div class="closing-orbit closing-orbit-inner"></div><div class="closing-core"><span>U</span><small>MỘT HỒ SƠ<br>BỐN CỘT MỐC</small></div><span class="orbit-node node-a1">A1</span><span class="orbit-node node-a2">A2</span><span class="orbit-node node-a3">A3</span><span class="orbit-node node-a4">A4</span><span class="orbit-spark spark-one">✦</span><span class="orbit-spark spark-two">✦</span></div></div><div class="closing-rhythm" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
+    <section class="closing" aria-labelledby="closing-heading"><div class="shell closing-grid"><div class="closing-copy"><p class="closing-kicker">UFOLIGO / BẮT ĐẦU TỪ HÔM NAY</p><h2 id="closing-heading">Để ngày cuối kỳ<br><em>nhẹ hơn một chút.</em></h2><p>Ghi lại một hoạt động nhỏ hôm nay. Khi cần nhìn lại, mọi dấu ấn đã ở đúng chỗ.</p><div class="closing-actions"><a class="closing-primary" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a><a class="closing-secondary" href="#dang-ky">Tạo tài khoản để lưu</a></div></div><div class="closing-art" aria-hidden="true"><div class="closing-orbit closing-orbit-outer"></div><div class="closing-orbit closing-orbit-inner"></div><div class="closing-core"><span>U</span><small>MỘT HỒ SƠ<br>BỐN CỘT MỐC</small></div><div class="closing-satellites"><span class="orbit-node node-a1">A1</span><span class="orbit-node node-a2">A2</span><span class="orbit-node node-a3">A3</span><span class="orbit-node node-a4">A4</span></div><span class="orbit-spark spark-one">✦</span><span class="orbit-spark spark-two">✦</span></div></div><div class="closing-rhythm" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
   </main>
   <footer class="footer" id="lien-he"><div class="shell footer-top"><div class="footer-identity"><img class="footer-logo" src="/assets/ufoligo-logo.png" alt="UfoliGo"><p>Một nơi gọn gàng cho hành trình của bạn.</p></div><div class="footer-contact"><span>LIÊN HỆ NHÓM</span>
     <a href="mailto:callmevtruynh@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>callmevtruynh@gmail.com</a>
@@ -256,6 +277,102 @@ featureTabs.forEach((tab, index) => {
 initPortal(criteria);
 
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const voiceTrack = document.querySelector('#voice-track');
+const voiceCards = [...voiceTrack.querySelectorAll('.voice-card')];
+const voicePosition = document.querySelector('.voice-position');
+const voicePlay = document.querySelector('.voice-play');
+const voiceSteps = [...document.querySelectorAll('[data-voice-step]')];
+let voiceIndex = 0;
+let voicePlaying = !motionPreference.matches && 'IntersectionObserver' in window;
+let voiceInView = false;
+let voiceHovered = false;
+let voiceTimer;
+let voiceScrollFrame;
+
+function renderVoicePosition(index) {
+  voiceIndex = index;
+  voicePosition.firstChild.textContent = `${String(index + 1).padStart(2, '0')} `;
+  voicePosition.setAttribute('aria-label', `Lời chia sẻ ${index + 1} trên ${voiceCards.length}`);
+  voiceSteps[0].setAttribute('aria-disabled', String(index === 0));
+  voiceSteps[1].setAttribute('aria-disabled', String(index === voiceCards.length - 1));
+}
+
+function showVoice(index, behavior = 'auto') {
+  const card = voiceCards[index];
+  voiceTrack.scrollTo({ left: card.offsetLeft - voiceCards[0].offsetLeft, behavior });
+  renderVoicePosition(index);
+}
+
+function queueVoice() {
+  clearTimeout(voiceTimer);
+  if (!voicePlaying || !voiceInView || voiceHovered || document.hidden) return;
+  voiceTimer = setTimeout(() => {
+    const next = voiceIndex + 1;
+    if (next < voiceCards.length) {
+      showVoice(next, 'smooth');
+      queueVoice();
+    } else {
+      setVoicePlaying(false);
+    }
+  }, 7200);
+}
+
+function setVoicePlaying(playing) {
+  voicePlaying = playing && !motionPreference.matches;
+  voicePlay.hidden = motionPreference.matches || !('IntersectionObserver' in window);
+  voicePlay.textContent = voicePlaying ? 'Tạm dừng' : 'Tự chạy';
+  queueVoice();
+}
+
+function stepVoice(direction) {
+  const next = Math.max(0, Math.min(voiceCards.length - 1, voiceIndex + direction));
+  if (next === voiceIndex) return;
+  setVoicePlaying(false);
+  showVoice(next, motionPreference.matches ? 'auto' : 'smooth');
+}
+
+voiceSteps.forEach(button => button.addEventListener('click', () => stepVoice(Number(button.dataset.voiceStep))));
+voicePlay.addEventListener('click', () => {
+  if (!voicePlaying && voiceIndex === voiceCards.length - 1) showVoice(0);
+  setVoicePlaying(!voicePlaying);
+});
+voiceTrack.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  stepVoice(event.key === 'ArrowRight' ? 1 : -1);
+});
+voiceTrack.addEventListener('pointerdown', () => setVoicePlaying(false));
+voiceTrack.addEventListener('focusin', () => setVoicePlaying(false));
+voiceTrack.addEventListener('pointerenter', event => {
+  if (event.pointerType !== 'mouse') return;
+  voiceHovered = true;
+  queueVoice();
+});
+voiceTrack.addEventListener('pointerleave', event => {
+  if (event.pointerType !== 'mouse') return;
+  voiceHovered = false;
+  queueVoice();
+});
+voiceTrack.addEventListener('scroll', () => {
+  if (voiceScrollFrame) return;
+  voiceScrollFrame = requestAnimationFrame(() => {
+    const stepWidth = voiceCards[1].offsetLeft - voiceCards[0].offsetLeft;
+    if (stepWidth) renderVoicePosition(Math.min(voiceCards.length - 1, Math.max(0, Math.round(voiceTrack.scrollLeft / stepWidth))));
+    voiceScrollFrame = undefined;
+  });
+}, { passive: true });
+
+if ('IntersectionObserver' in window) {
+  const voiceObserver = new IntersectionObserver(([entry]) => {
+    voiceInView = entry.isIntersecting && entry.intersectionRatio >= .36;
+    queueVoice();
+  }, { threshold: .36 });
+  voiceObserver.observe(voiceTrack);
+}
+document.addEventListener('visibilitychange', queueVoice);
+motionPreference.addEventListener('change', () => setVoicePlaying(false));
+setVoicePlaying(voicePlaying);
+
 const teamTrack = document.querySelector('.team-track');
 document.querySelectorAll('[data-scroll-team]').forEach(button => button.addEventListener('click', () => {
   const direction = Number(button.dataset.scrollTeam);
@@ -288,7 +405,7 @@ if (!motionPreference.matches && 'IntersectionObserver' in window) {
   }), { threshold: .12 });
   const revealTargets = [
     '.section-intro', '.criterion', '.survey-bars > div', '.benefits-list li',
-    '.about-points article', '.about-photo', '.team-card', '.voice-grid article',
+    '.about-points article', '.about-photo', '.team-card',
     '.faq-heading', '.review-intro', '.team-top > div:first-child', '.closing-copy',
   ];
   document.querySelectorAll(revealTargets.join(', ')).forEach(el => {
