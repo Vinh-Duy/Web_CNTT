@@ -140,7 +140,9 @@ document.querySelector('#app').innerHTML = `
 
     <section class="survey section-pad" id="khao-sat" aria-labelledby="survey-heading">
       <div class="section-photo" aria-hidden="true">
-        <img src="/assets/study-desk-background.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+        <div class="survey-photo-frame">
+          <img src="/assets/study-desk-background.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+        </div>
       </div>
       <div class="shell"><div class="section-intro survey-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> Khảo sát sinh viên ULIS · 81 phản hồi</p><h2 id="survey-heading">81 bạn đã nói gì?</h2></div><p>Từ khảo sát 81 sinh viên ULIS: tìm, phân loại và giữ minh chứng vẫn là chuyện không dễ.</p></div>
         <div class="survey-facts" aria-label="Ba khó khăn nổi bật"><div><strong>58<span>%</span></strong><p>Khó xác định hoạt động thuộc nhóm A1–A4 nào</p></div><div><strong>49,4<span>%</span></strong><p>Lưu trên Drive hoặc OneDrive nhưng chưa phân loại rõ</p></div><div><strong>44,4<span>%</span></strong><p>Từng mất hoặc không tìm thấy minh chứng khi cần</p></div></div>

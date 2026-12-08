@@ -278,7 +278,7 @@ main section[id],footer[id]{scroll-margin-top:88px}
 }
 
 .survey {
-  background: #eeebf8;
+  background: #eeedf9;
 }
 
 .section-photo {
@@ -297,20 +297,29 @@ main section[id],footer[id]{scroll-margin-top:88px}
 }
 
 .survey .section-photo {
-  inset: 0 0 0 23%;
-  opacity: .63;
-  mask-image: linear-gradient(to right, transparent 3%, black 78%);
+  inset: 0;
+  overflow: visible;
+}
+
+.survey-photo-frame {
+  position: sticky;
+  top: 0;
+  height: min(100vh, 100%);
+  height: min(100lvh, 100%);
+  overflow: hidden;
 }
 
 .survey .section-photo img {
-  object-position: 80% 35%;
+  object-position: 65% center;
+  filter: saturate(.86) blur(1px);
+  transform: scale(1.04);
 }
 
-.survey .section-photo::after {
+.survey-photo-frame::after {
   position: absolute;
   inset: 0;
   content: '';
-  background: linear-gradient(to bottom, rgb(238 235 248 / .25), #eeebf8 95%);
+  background: linear-gradient(115deg, rgb(249 248 255 / .75), rgb(239 237 254 / .66) 45%, rgb(241 250 255 / .52));
 }
 
 .survey :is(.survey-facts, .survey-facts > div, .survey-bars > div, .survey-source) {
@@ -408,7 +417,21 @@ main section[id],footer[id]{scroll-margin-top:88px}
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .section-photo img {
+    .survey {
+      view-timeline-name: --survey-scroll;
+    }
+
+    .survey .section-photo img {
+      animation: survey-photo-pan linear both;
+      animation-timeline: --survey-scroll;
+    }
+
+    @keyframes survey-photo-pan {
+      from { transform: translate3d(-1.6%, -1%, 0) scale(1.06); }
+      to { transform: translate3d(1.6%, 1%, 0) scale(1.09); }
+    }
+
+    .review-section .section-photo img {
       animation: section-photo-drift linear both;
       animation-timeline: view();
     }
@@ -421,18 +444,17 @@ main section[id],footer[id]{scroll-margin-top:88px}
 }
 
 @media (max-width: 760px) {
-  .survey .section-photo,
   .review-section .section-photo {
     inset: 0 0 auto;
     height: min(520px, 71svh);
   }
 
-  .survey .section-photo {
-    mask-image: none;
+  .survey .section-photo img {
+    object-position: 76% center;
   }
 
-  .survey .section-photo::after {
-    background: linear-gradient(rgb(238 235 248 / .47), #eeebf8 95%);
+  .survey-photo-frame::after {
+    background: rgb(247 246 255 / .69);
   }
 
   .features::before {
