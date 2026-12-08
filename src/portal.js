@@ -120,7 +120,6 @@ export async function initPortal(criteria) {
             <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="tenban@email.com"></label><label>Mật khẩu<input name="password" type="password" autocomplete="${register ? 'new-password' : 'current-password'}" ${register ? 'minlength="10"' : ''} required placeholder="${register ? 'Ít nhất 10 ký tự' : 'Nhập mật khẩu'}"></label>
             ${register ? '<label>Nhập lại mật khẩu<input name="confirmPassword" type="password" autocomplete="new-password" required placeholder="Nhập lại mật khẩu"></label>' : ''}
             <button class="button button-dark auth-submit" type="submit">${register ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
-            <p class="auth-note">Thông tin và tệp được lưu trên máy chủ đang chạy trang này. Đăng nhập Google cần cấu hình OAuth riêng của dự án.</p>
           </form><p id="portal-notice" class="portal-notice" role="status" hidden></p>
         </div>
       </div>`;

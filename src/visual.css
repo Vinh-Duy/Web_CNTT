@@ -92,11 +92,14 @@ main section[id],footer[id]{scroll-margin-top:88px}
 .about-points p{color:#636985;font-size:15px;line-height:1.7;margin:0;max-width:560px}
 .about-points a{color:#464b9e;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .about-points a:hover{color:#272953}
-.about-photo{margin:0;padding:10px 10px 15px;border:1px solid #e7e5f1;border-radius:26px;background:#fff;box-shadow:0 28px 66px rgba(56,55,117,.13)}
+.about-photo{margin:0;padding:10px;border:1px solid #e7e5f1;border-radius:26px;background:#fff;box-shadow:0 28px 66px rgba(56,55,117,.13)}
 .about-photo img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:17px}
-.about-photo figcaption{padding:13px 7px 0;color:#777b9b;font-size:11px;line-height:1.4;letter-spacing:.035em}
 .about-points article:nth-child(2).reveal{transition-delay:.07s}
 .about-points article:nth-child(3).reveal{transition-delay:.14s}
 @media(max-width:1100px){.desktop-nav{gap:13px;font-size:11px}.about-grid{gap:48px}.about h2{font-size:clamp(3.2rem,5.4vw,4.8rem)}}
 @media(max-width:800px){.about{padding-block:78px 84px}.about-grid{grid-template-columns:1fr;gap:44px}.about h2{font-size:clamp(3.3rem,8.5vw,5rem)}.about-photo{width:min(100%,570px);justify-self:center}}
 @media(max-width:760px){main section[id],footer[id]{scroll-margin-top:72px}.auth-anchor{scroll-margin-top:88px}.about{padding-block:71px 77px}.about h2{font-size:clamp(3.2rem,10.5vw,4.2rem)}.about-lead{font-size:15px;line-height:1.72}.about-points article{gap:13px;grid-template-columns:34px minmax(0,1fr);padding-block:21px}.about-points article>span{font-size:21px}.about-points h3{font-size:21px}.about-points p{font-size:14px}.about-photo img{aspect-ratio:1.08/1;object-position:center 43%}}
+
+.footer-contact a{display:inline-flex;align-items:center;gap:12px;max-width:100%}
+.footer-contact a svg{width:38px;height:38px;flex:none;padding:8px;border:1px solid #e0dff1;border-radius:11px;background:#eff0fb;color:#454b9e;transition:background .2s,color .2s,transform .2s}
+.footer-contact a:hover svg{background:#dfe4ff;color:#333775;transform:translateY(-2px)}
