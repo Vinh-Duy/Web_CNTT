@@ -20,6 +20,51 @@ const heroPhotos = [
   { src: '/assets/hero-desk.jpg', alt: 'Sinh viên chuẩn bị tài liệu ở bàn học' }
 ];
 
+const featureItems = [
+  {
+    code: '01', label: 'LƯU TRỮ', title: 'Gắn tệp minh chứng',
+    description: 'Ghi hoạt động ngay; đăng nhập để gắn PDF hoặc ảnh.',
+    previewTitle: 'Một hoạt động, đủ minh chứng.',
+    previewText: 'Ảnh và tài liệu nằm cạnh thông tin hoạt động.',
+    mock: `<div class="mock-files"><div><span class="mock-file-icon">PDF</span><span><strong>Chứng nhận hội thảo</strong><small>A1 · Kỹ năng bổ trợ</small></span><i>✓</i></div><div><span class="mock-file-icon mock-file-image">JPG</span><span><strong>Ảnh tham gia câu lạc bộ</strong><small>A2 · Hoạt động ngoại khóa</small></span><i>✓</i></div></div>`
+  },
+  {
+    code: '02', label: 'TIẾN ĐỘ', title: 'Theo dõi A1–A4',
+    description: 'Đánh dấu mục đã hoàn thành và xem mức tích lũy theo từng tiêu chí.',
+    previewTitle: 'Nhìn một lần, biết mình ở đâu.',
+    previewText: 'Bốn nhóm tiêu chí hiện rõ trong cùng một hồ sơ.',
+    mock: `<div class="mock-progress"><div><span>A1 <small>Kỹ năng</small></span><strong>03 / 04</strong><i><b style="width:75%"></b></i></div><div><span>A2 <small>Ngoại khóa</small></span><strong>02 / 04</strong><i><b style="width:50%"></b></i></div><div><span>A3 <small>Nghiên cứu</small></span><strong>01 / 02</strong><i><b style="width:50%"></b></i></div><div><span>A4 <small>Thực tập</small></span><strong>12 / 30</strong><i><b style="width:40%"></b></i></div></div>`
+  },
+  {
+    code: '03', label: 'THỜI HẠN', title: 'Nhìn thấy hạn gần',
+    description: 'Xem mục sắp đến hạn ngay trong hồ sơ.',
+    previewTitle: 'Việc gần hạn, đặt lên trước.',
+    previewText: 'Mốc thời gian giúp bạn biết việc nào cần xem lại.',
+    mock: `<div class="mock-deadlines"><div><time><strong>18</strong><small>THÁNG 9</small></time><span><strong>Bổ sung giấy chứng nhận</strong><small>A1 · Còn 5 ngày</small></span><em>GẦN HẠN</em></div><div><time><strong>24</strong><small>THÁNG 9</small></time><span><strong>Ảnh hoạt động câu lạc bộ</strong><small>A2 · Còn 11 ngày</small></span></div></div>`
+  },
+  {
+    code: '04', label: 'TRA CỨU', title: 'Tìm lại thật nhanh',
+    description: 'Tìm theo tên hoặc đơn vị, lọc theo tiêu chí và trạng thái.',
+    previewTitle: 'Không cần lục lại từ đầu.',
+    previewText: 'Tìm theo tên, đơn vị hoặc lọc đúng nhóm cần xem.',
+    mock: `<div class="mock-search"><div class="mock-search-field"><span aria-hidden="true">⌕</span> hội thảo</div><div class="mock-search-filter">A1 <span>⌄</span></div></div><div class="mock-results"><div><span>01</span><strong>Hội thảo kỹ năng học thuật</strong><small>A1</small></div><div><span>02</span><strong>Hội thảo phương pháp nghiên cứu</strong><small>A1</small></div></div>`
+  },
+  {
+    code: '05', label: 'BỔ SUNG', title: 'Biết mình còn thiếu gì',
+    description: 'Đối chiếu số mục còn cần thêm ở A1–A3 và số ngày thực tập A4.',
+    previewTitle: 'Phần còn thiếu, không phải đoán.',
+    previewText: 'Mỗi nhóm có một mốc để bạn tự đối chiếu.',
+    mock: `<div class="mock-gaps"><div><span>A1</span><strong>Còn 1 minh chứng</strong><i>↗</i></div><div><span>A2</span><strong>Còn 2 minh chứng</strong><i>↗</i></div><div><span>A3</span><strong>Còn 1 minh chứng</strong><i>↗</i></div><div><span>A4</span><strong>Còn 18 ngày làm việc</strong><i>↗</i></div></div>`
+  },
+  {
+    code: '06', label: 'MANG THEO', title: 'Xuất danh sách CSV',
+    description: 'Tải danh sách để rà soát và đối chiếu trước khi nộp chính thức.',
+    previewTitle: 'Một danh sách để rà soát.',
+    previewText: 'Xuất CSV và đối chiếu với yêu cầu nộp chính thức.',
+    mock: `<div class="mock-export"><div class="mock-export-head"><span>TIÊU CHÍ</span><span>HOẠT ĐỘNG</span><span>TRẠNG THÁI</span></div><div><span>A1</span><strong>Hội thảo kỹ năng học thuật</strong><small>Đã ghi</small></div><div><span>A2</span><strong>Hoạt động câu lạc bộ</strong><small>Đã ghi</small></div><div><span>A4</span><strong>Thực tập tại đơn vị</strong><small>Đang theo dõi</small></div></div>`
+  }
+];
+
 document.querySelector('#app').innerHTML = `
   <header class="site-header" id="top">
     <div class="shell nav-wrap">
@@ -108,7 +153,28 @@ document.querySelector('#app').innerHTML = `
       <div class="bonus"><div><p class="eyebrow"><span class="eyebrow-line"></span> Điểm B</p><h3>Đi xa hơn<br>mức yêu cầu.</h3><p>Nhóm điểm thưởng B1–B4 có tổng tối đa 30 điểm theo tài liệu dự án.</p></div><div class="bonus-list">${bonuses.map(([id,score,detail]) => `<div><span>${id}</span><p>${detail}</p><strong>${score}</strong></div>`).join('')}</div></div>
     </section>
 
-    <section class="features section-pad" id="tinh-nang" aria-labelledby="features-heading"><div class="shell"><div class="section-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> Tính năng</p><h2 id="features-heading">Gọn trong một nơi.<br><em>Rõ từng bước tiếp.</em></h2></div><p>Dùng thử ngay trên trình duyệt. Đăng nhập để lưu hồ sơ vào tài khoản.</p></div><div class="features-list"><article><span>01 / LƯU TRỮ</span><h3>Gắn tệp minh chứng</h3><p>Ghi hoạt động ngay; đăng nhập để gắn PDF hoặc ảnh.</p></article><article><span>02 / TIẾN ĐỘ</span><h3>Theo dõi A1–A4</h3><p>Đánh dấu mục đã hoàn thành và xem mức tích lũy theo từng tiêu chí.</p></article><article><span>03 / THỜI HẠN</span><h3>Nhìn thấy hạn gần</h3><p>Xem mục sắp đến hạn ngay trong hồ sơ.</p></article><article><span>04 / TRA CỨU</span><h3>Tìm lại thật nhanh</h3><p>Tìm theo tên hoặc đơn vị, lọc theo tiêu chí và trạng thái.</p></article><article><span>05 / BỔ SUNG</span><h3>Biết mình còn thiếu gì</h3><p>Đối chiếu số mục còn cần thêm ở A1–A3 và số ngày thực tập A4.</p></article><article><span>06 / MANG THEO</span><h3>Xuất danh sách CSV</h3><p>Tải danh sách để rà soát và đối chiếu trước khi nộp chính thức.</p></article></div><a class="features-link" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a></div></section>
+    <section class="features section-pad" id="tinh-nang" aria-labelledby="features-heading">
+      <div class="shell">
+        <div class="section-intro">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> Tính năng</p><h2 id="features-heading">Gọn trong một nơi.<br><em>Rõ từng bước tiếp.</em></h2></div>
+          <p>Chọn một mục để xem UfoliGo giúp bạn làm gì. Dùng thử ngay; đăng nhập khi muốn lưu hồ sơ.</p>
+        </div>
+        <div class="feature-showcase">
+          <div class="features-list" role="tablist" aria-label="Chọn tính năng xem trước">
+            ${featureItems.map((item, index) => `<button class="feature-tab" type="button" id="feature-tab-${item.code}" role="tab" aria-controls="feature-panel-${item.code}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}"><span class="feature-tab-code">${item.code}</span><span class="feature-tab-copy"><small>${item.label}</small><strong>${item.title}</strong><span>${item.description}</span></span><span class="feature-tab-arrow" aria-hidden="true">↗</span></button>`).join('')}
+          </div>
+          <div class="feature-stage">
+            <div class="feature-stage-top"><span>UFOLIGO / XEM TRƯỚC</span><span class="feature-stage-count">01 — 06</span></div>
+            <div class="feature-window">
+              <div class="feature-window-bar"><span class="feature-window-mark" aria-hidden="true">U</span><span>HỒ SƠ CỦA TÔI</span><small>DỮ LIỆU MẪU</small></div>
+              ${featureItems.map((item, index) => `<div class="feature-scene" id="feature-panel-${item.code}" role="tabpanel" aria-labelledby="feature-tab-${item.code}" ${index === 0 ? '' : 'hidden'}><div class="feature-scene-kicker"><span>${item.label}</span><span>${item.code} / 06</span></div><h3>${item.previewTitle}</h3><p>${item.previewText}</p>${item.mock}</div>`).join('')}
+            </div>
+            <div class="feature-stage-foot"><span>Chọn một tính năng để xem chi tiết</span><span aria-hidden="true">✦</span></div>
+          </div>
+        </div>
+        <a class="features-link" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
     <section class="journey section-pad" id="cach-dung" aria-labelledby="journey-heading"><div class="shell journey-grid"><div class="journey-intro"><p class="eyebrow"><span class="eyebrow-line"></span> Cách dùng</p><h2 id="journey-heading">Từ một tệp rời<br><em>đến hồ sơ rõ ràng.</em></h2><p>Thêm dần những hoạt động bạn đã tham gia. Khi cần, mở lại hồ sơ để xem mình đã có gì và còn thiếu gì.</p></div><div class="journey-list"><article><span>01</span><div><h3>Dùng thử trước</h3><p>Ghi hoạt động và xem tiến độ ngay, không cần tài khoản.</p></div></article><article><span>02</span><div><h3>Lưu lại khi sẵn sàng</h3><p>Tạo tài khoản để giữ hồ sơ và gắn ảnh hoặc PDF minh chứng.</p></div></article><article><span>03</span><div><h3>Nhìn phần còn thiếu</h3><p>Tìm kiếm, lọc trạng thái, xem nhắc hạn và theo dõi mức hoàn thành từng tiêu chí.</p></div></article><article><span>04</span><div><h3>Xuất để đối chiếu</h3><p>Xuất danh sách CSV để rà soát; đối chiếu minh chứng và quy định chính thức trước khi nộp.</p></div></article></div></div></section>
 
@@ -148,6 +214,33 @@ mobileNav.addEventListener('click', event => {
   }
 });
 
+const featureTabs = [...document.querySelectorAll('.feature-tab')];
+const featureScenes = [...document.querySelectorAll('.feature-scene')];
+const featureCount = document.querySelector('.feature-stage-count');
+function selectFeature(index, moveFocus = false) {
+  featureTabs.forEach((tab, tabIndex) => {
+    const selected = tabIndex === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    featureScenes[tabIndex].hidden = !selected;
+  });
+  featureCount.textContent = `${featureItems[index].code} — 06`;
+  if (moveFocus) featureTabs[index].focus();
+}
+featureTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectFeature(index));
+  tab.addEventListener('keydown', event => {
+    const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    let next = index;
+    if (event.key in keys) next = (index + keys[event.key] + featureTabs.length) % featureTabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = featureTabs.length - 1;
+    else return;
+    event.preventDefault();
+    selectFeature(next, true);
+  });
+});
+
 initPortal(criteria);
 
 const teamTrack = document.querySelector('.team-track');
@@ -175,5 +268,5 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
     entry.target.classList.add('is-visible');
     observer.unobserve(entry.target);
   }), { threshold: .12 });
-  document.querySelectorAll('.section-intro, .criterion, .features-list article, .survey-bars > div, .benefits-list li, .about-points article, .about-photo, .team-card, .voice-grid article').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+  document.querySelectorAll('.section-intro, .criterion, .survey-bars > div, .benefits-list li, .about-points article, .about-photo, .team-card, .voice-grid article').forEach(el => { el.classList.add('reveal'); observer.observe(el); });
 }
