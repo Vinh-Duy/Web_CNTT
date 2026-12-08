@@ -269,133 +269,181 @@ main section[id],footer[id]{scroll-margin-top:88px}
 @media(max-width:380px){.feature-tab-copy strong{font-size:14px}.feature-stage-foot span:first-child{max-width:180px}}
 @media(prefers-reduced-motion:reduce){.feature-scene{animation:none}.feature-tab,.feature-tab-arrow{transition:none}}
 
-/* A single desk photograph sits behind the lower part of the page. */
-.study-landscape {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+/* Each scene ends at its own section boundary. */
+.survey,
+.features,
+.review-section {
+  position: relative;
   isolation: isolate;
-  background: #eeedf9;
 }
 
-.study-landscape-scene,
-.study-landscape-content {
-  grid-area: 1 / 1;
-  min-width: 0;
+.survey {
+  background: #eeebf8;
 }
 
-.study-landscape-scene {
-  position: sticky;
-  top: 0;
-  align-self: start;
-  height: 100vh;
-  height: 100lvh;
+.section-photo {
+  position: absolute;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
 }
 
-.study-landscape-scene img {
+.section-photo img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 65% center;
-  filter: saturate(.86) blur(1px);
-  transform: scale(1.04);
+  transform: scale(1.045);
 }
 
-.study-landscape-scene::after {
+.survey .section-photo {
+  inset: 0 0 0 23%;
+  opacity: .63;
+  mask-image: linear-gradient(to right, transparent 3%, black 78%);
+}
+
+.survey .section-photo img {
+  object-position: 80% 35%;
+}
+
+.survey .section-photo::after {
   position: absolute;
   inset: 0;
   content: '';
-  background: linear-gradient(115deg, rgba(249, 248, 255, .75), rgba(239, 237, 254, .66) 45%, rgba(241, 250, 255, .52));
+  background: linear-gradient(to bottom, rgb(238 235 248 / .25), #eeebf8 95%);
 }
 
-.study-landscape-content {
-  position: relative;
-  z-index: 1;
+.survey :is(.survey-facts, .survey-facts > div, .survey-bars > div, .survey-source) {
+  border-color: rgb(72 73 128 / .25);
 }
 
-.study-landscape-content > :is(.features, .faq, .review-section, .team) {
-  border-top: 1px solid rgba(70, 72, 125, .16);
-}
-
-.study-landscape .survey-facts,
-.study-landscape .survey-facts > div,
-.study-landscape .survey-bars > div,
-.study-landscape .survey-source {
-  border-color: rgba(72, 73, 128, .25);
-}
-
-.study-landscape :is(.survey-facts p, .survey-demand p, .survey-demand .workspace-kicker, .survey-source, .criterion-target span, .criteria-note p, .bonus p) {
+.survey :is(.survey-facts p, .survey-demand p, .survey-demand .workspace-kicker, .survey-source, .section-intro > p) {
   color: #4c5171;
 }
 
-.study-landscape .feature-tab {
-  background: rgba(249, 248, 255, .64);
+.framework {
+  background: #fdfbf6;
 }
 
-.study-landscape .feature-tab:hover {
-  background: rgba(241, 238, 252, .88);
+.features {
+  background: #e6f1f7;
 }
 
-.study-landscape .feature-tab[aria-selected="true"] {
-  background: rgba(229, 225, 249, .94);
+.features::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  background: url('/assets/ufoligo-hero-ribbons.png') 64% center / cover no-repeat;
+  mask-image: linear-gradient(120deg, transparent 12%, black 67%),
+    linear-gradient(to bottom, transparent, black 24%, black 80%, transparent);
+  mask-composite: intersect;
+  opacity: .53;
 }
 
-.study-landscape .voice-grid article {
-  background: rgba(251, 250, 255, .76);
-  border: 1px solid rgba(102, 104, 161, .19);
+.features .feature-tab {
+  background: rgb(250 251 255 / .80);
 }
 
-.study-landscape .voice-grid article:first-child {
-  background: rgba(234, 230, 252, .83);
+.features .feature-tab:hover {
+  background: rgb(241 238 252 / .92);
 }
 
-.study-landscape .voice-grid article:nth-child(3n) {
-  background: rgba(230, 247, 249, .76);
+.features .feature-tab[aria-selected="true"] {
+  background: #e8e4f8;
 }
 
-.study-landscape .review-panel {
-  background: rgba(254, 253, 255, .82);
-  border-color: rgba(102, 104, 161, .26);
-  box-shadow: 0 16px 45px rgba(49, 48, 103, .13);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+.features .section-intro > p {
+  color: #41496e;
 }
 
-.study-landscape .closing {
-  background: rgba(43, 45, 107, .91);
+.features .section-intro h2 em {
+  color: #514ca7;
+}
+
+.faq-section {
+  background: #f0edf9;
+}
+
+.voices {
+  background: #fefdf9;
+}
+
+.review-section {
+  background: #e3f3f6;
+}
+
+.review-section .section-photo {
+  inset: 0;
+  opacity: .58;
+}
+
+.review-section .section-photo img {
+  object-position: 28% center;
+}
+
+.review-section .section-photo::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(110deg, rgb(227 243 246 / .34), rgb(227 243 246 / .92) 76%);
+}
+
+.review-panel {
+  background: rgb(253 254 255 / .88);
+  border-color: rgb(71 106 143 / .24);
+  box-shadow: 0 16px 45px rgb(49 64 103 / .13);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+
+.team {
+  background: #ece8f8;
 }
 
 .footer {
-  background: linear-gradient(rgba(246, 244, 255, .82), rgba(246, 244, 255, .91)),
-    #eeedf9 url('/assets/study-desk-background.webp') center 70% / cover;
+  background: #fdfbf6;
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .study-landscape {
-      view-timeline-name: --study-landscape-scroll;
+    .section-photo img {
+      animation: section-photo-drift linear both;
+      animation-timeline: view();
     }
 
-    .study-landscape-scene img {
-      animation: study-landscape-pan linear both;
-      animation-timeline: --study-landscape-scroll;
-    }
-
-    @keyframes study-landscape-pan {
-      from { transform: translate3d(-1.6%, -1%, 0) scale(1.06); }
-      to { transform: translate3d(1.6%, 1%, 0) scale(1.09); }
+    @keyframes section-photo-drift {
+      from { transform: translateY(-1.5%) scale(1.045); }
+      to { transform: translateY(1.5%) scale(1.075); }
     }
   }
 }
 
 @media (max-width: 760px) {
-  .study-landscape-scene img {
-    object-position: 76% center;
+  .survey .section-photo,
+  .review-section .section-photo {
+    inset: 0 0 auto;
+    height: min(520px, 71svh);
   }
 
-  .study-landscape-scene::after {
-    background: rgba(247, 246, 255, .69);
+  .survey .section-photo {
+    mask-image: none;
+  }
+
+  .survey .section-photo::after {
+    background: linear-gradient(rgb(238 235 248 / .47), #eeebf8 95%);
+  }
+
+  .features::before {
+    inset: 0 0 auto;
+    height: min(720px, 72%);
+    background-position: 58% center;
+    mask-image: linear-gradient(162deg, transparent 3%, black 30%, black 63%, transparent 97%);
+    opacity: .40;
+  }
+
+  .review-section .section-photo::after {
+    background: linear-gradient(rgb(227 243 246 / .46), #e3f3f6 96%);
   }
 }
