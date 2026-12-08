@@ -194,7 +194,6 @@ document.querySelector('#app').innerHTML = `
           <div class="voice-controls">
             <span class="voice-position" aria-label="Lời chia sẻ 1 trên 5">01 <span>/ 05</span></span>
             <div class="voice-actions">
-              <button class="voice-play" type="button" aria-controls="voice-track">Tạm dừng</button>
               <button class="voice-step" type="button" data-voice-step="-1" aria-controls="voice-track" aria-label="Lời chia sẻ trước" aria-disabled="true">←</button>
               <button class="voice-step" type="button" data-voice-step="1" aria-controls="voice-track" aria-label="Lời chia sẻ tiếp theo">→</button>
             </div>
@@ -280,13 +279,8 @@ const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const voiceTrack = document.querySelector('#voice-track');
 const voiceCards = [...voiceTrack.querySelectorAll('.voice-card')];
 const voicePosition = document.querySelector('.voice-position');
-const voicePlay = document.querySelector('.voice-play');
 const voiceSteps = [...document.querySelectorAll('[data-voice-step]')];
 let voiceIndex = 0;
-let voicePlaying = !motionPreference.matches && 'IntersectionObserver' in window;
-let voiceInView = false;
-let voiceHovered = false;
-let voiceTimer;
 let voiceScrollFrame;
 
 function renderVoicePosition(index) {
@@ -297,61 +291,21 @@ function renderVoicePosition(index) {
   voiceSteps[1].setAttribute('aria-disabled', String(index === voiceCards.length - 1));
 }
 
-function showVoice(index, behavior = 'auto') {
-  const card = voiceCards[index];
-  voiceTrack.scrollTo({ left: card.offsetLeft - voiceCards[0].offsetLeft, behavior });
-  renderVoicePosition(index);
-}
-
-function queueVoice() {
-  clearTimeout(voiceTimer);
-  if (!voicePlaying || !voiceInView || voiceHovered || document.hidden) return;
-  voiceTimer = setTimeout(() => {
-    const next = voiceIndex + 1;
-    if (next < voiceCards.length) {
-      showVoice(next, 'smooth');
-      queueVoice();
-    } else {
-      setVoicePlaying(false);
-    }
-  }, 7200);
-}
-
-function setVoicePlaying(playing) {
-  voicePlaying = playing && !motionPreference.matches;
-  voicePlay.hidden = motionPreference.matches || !('IntersectionObserver' in window);
-  voicePlay.textContent = voicePlaying ? 'Tạm dừng' : 'Tự chạy';
-  queueVoice();
-}
-
 function stepVoice(direction) {
   const next = Math.max(0, Math.min(voiceCards.length - 1, voiceIndex + direction));
   if (next === voiceIndex) return;
-  setVoicePlaying(false);
-  showVoice(next, motionPreference.matches ? 'auto' : 'smooth');
+  voiceTrack.scrollTo({
+    left: voiceCards[next].offsetLeft - voiceCards[0].offsetLeft,
+    behavior: motionPreference.matches ? 'auto' : 'smooth',
+  });
+  renderVoicePosition(next);
 }
 
 voiceSteps.forEach(button => button.addEventListener('click', () => stepVoice(Number(button.dataset.voiceStep))));
-voicePlay.addEventListener('click', () => {
-  if (!voicePlaying && voiceIndex === voiceCards.length - 1) showVoice(0);
-  setVoicePlaying(!voicePlaying);
-});
 voiceTrack.addEventListener('keydown', event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
   stepVoice(event.key === 'ArrowRight' ? 1 : -1);
-});
-voiceTrack.addEventListener('pointerdown', () => setVoicePlaying(false));
-voiceTrack.addEventListener('focusin', () => setVoicePlaying(false));
-voiceTrack.addEventListener('pointerenter', event => {
-  if (event.pointerType !== 'mouse') return;
-  voiceHovered = true;
-  queueVoice();
-});
-voiceTrack.addEventListener('pointerleave', event => {
-  if (event.pointerType !== 'mouse') return;
-  voiceHovered = false;
-  queueVoice();
 });
 voiceTrack.addEventListener('scroll', () => {
   if (voiceScrollFrame) return;
@@ -361,17 +315,6 @@ voiceTrack.addEventListener('scroll', () => {
     voiceScrollFrame = undefined;
   });
 }, { passive: true });
-
-if ('IntersectionObserver' in window) {
-  const voiceObserver = new IntersectionObserver(([entry]) => {
-    voiceInView = entry.isIntersecting && entry.intersectionRatio >= .36;
-    queueVoice();
-  }, { threshold: .36 });
-  voiceObserver.observe(voiceTrack);
-}
-document.addEventListener('visibilitychange', queueVoice);
-motionPreference.addEventListener('change', () => setVoicePlaying(false));
-setVoicePlaying(voicePlaying);
 
 const teamTrack = document.querySelector('.team-track');
 document.querySelectorAll('[data-scroll-team]').forEach(button => button.addEventListener('click', () => {

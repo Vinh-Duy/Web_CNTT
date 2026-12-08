@@ -476,12 +476,6 @@ main section[id],footer[id]{scroll-margin-top:88px}
   cursor: default;
 }
 
-.voice-play {
-  padding-inline: 13px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
 .voice-grid {
   position: relative;
   display: flex;
@@ -592,10 +586,6 @@ main section[id],footer[id]{scroll-margin-top:88px}
 .closing-satellites {
   position: absolute;
   inset: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .voice-play { display: none; }
 }
 
 @media (max-width: 760px) {
