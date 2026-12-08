@@ -70,12 +70,12 @@ document.querySelector('#app').innerHTML = `
     <div class="shell nav-wrap">
       <a class="brand" href="#top" aria-label="UfoliGo, về đầu trang"><img src="/assets/ufoligo-logo.png" alt="UfoliGo"></a>
       <nav class="desktop-nav" aria-label="Điều hướng chính">
-        <a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#ve-chung-toi">Về chúng tôi</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a>
+        <a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#ve-chung-toi">Về chúng tôi</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#hoi-dap">Hỏi đáp</a>
       </nav>
       <div class="header-account"><a class="header-login" href="#dang-nhap">Đăng nhập</a><a class="header-cta" href="#dang-ky">Đăng ký</a></div>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu"><span></span><span></span></button>
     </div>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động" hidden><a href="#dang-ky">Đăng ký</a><a href="#dang-nhap">Đăng nhập</a><a href="#trai-nghiem">Hồ sơ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#ve-chung-toi">Về chúng tôi</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#cach-dung">Cách dùng</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động" hidden><a href="#dang-ky">Đăng ký</a><a href="#dang-nhap">Đăng nhập</a><a href="#trai-nghiem">Hồ sơ</a><a href="#gioi-thieu">Giới thiệu</a><a href="#loi-ich">Lợi ích</a><a href="#ve-chung-toi">Về chúng tôi</a><a href="#khao-sat">Khảo sát</a><a href="#tieu-chi">Tiêu chí</a><a href="#tinh-nang">Tính năng</a><a href="#hoi-dap">Hỏi đáp</a></nav>
   </header>
   <main id="main">
     <section class="hero shell" id="gioi-thieu" aria-labelledby="hero-heading">
@@ -175,8 +175,6 @@ document.querySelector('#app').innerHTML = `
         <a class="features-link" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a>
       </div>
     </section>
-
-    <section class="journey section-pad" id="cach-dung" aria-labelledby="journey-heading"><div class="shell journey-grid"><div class="journey-intro"><p class="eyebrow"><span class="eyebrow-line"></span> Cách dùng</p><h2 id="journey-heading">Từ một tệp rời<br><em>đến hồ sơ rõ ràng.</em></h2><p>Thêm dần những hoạt động bạn đã tham gia. Khi cần, mở lại hồ sơ để xem mình đã có gì và còn thiếu gì.</p></div><div class="journey-list"><article><span>01</span><div><h3>Dùng thử trước</h3><p>Ghi hoạt động và xem tiến độ ngay, không cần tài khoản.</p></div></article><article><span>02</span><div><h3>Lưu lại khi sẵn sàng</h3><p>Tạo tài khoản để giữ hồ sơ và gắn ảnh hoặc PDF minh chứng.</p></div></article><article><span>03</span><div><h3>Nhìn phần còn thiếu</h3><p>Tìm kiếm, lọc trạng thái, xem nhắc hạn và theo dõi mức hoàn thành từng tiêu chí.</p></div></article><article><span>04</span><div><h3>Xuất để đối chiếu</h3><p>Xuất danh sách CSV để rà soát; đối chiếu minh chứng và quy định chính thức trước khi nộp.</p></div></article></div></div></section>
 
     <section class="faq shell section-pad" id="hoi-dap" aria-labelledby="faq-heading"><div class="faq-heading"><p class="eyebrow"><span class="eyebrow-line"></span> Hỏi đáp</p><h2 id="faq-heading">Những điều cần biết<br><em>trước khi bắt đầu.</em></h2></div><div class="faq-list"><details><summary>Tiến độ A1–A4 được tính như thế nào?</summary><p>Trang đếm các minh chứng bạn đã tự đánh dấu hoàn thành. A1 và A2 cần tối thiểu 4 minh chứng mỗi nhóm, A3 cần 2 minh chứng và A4 cần 30 ngày làm việc theo tài liệu dự án. Đây là công cụ tự theo dõi, không phải kết quả xét duyệt.</p></details><details><summary>Tệp minh chứng nào được hỗ trợ?</summary><p>Bạn có thể gắn PDF, JPG, PNG hoặc WebP, tối đa 10 MB mỗi tệp. Tệp chỉ mở được khi đăng nhập đúng tài khoản sở hữu.</p></details><details><summary>Thoát ra rồi đăng nhập lại có mất hồ sơ không?</summary><p>Không, nếu máy chủ và thư mục dữ liệu của dự án còn hoạt động. Hồ sơ và tệp được lưu theo tài khoản trên máy chủ, không phụ thuộc vào bộ nhớ trình duyệt.</p></details><details><summary>Đây có phải hồ sơ đã được ULIS duyệt?</summary><p>Chưa. UfoliGo giúp bạn tự hệ thống hóa và rà soát. Bạn vẫn cần đối chiếu quy định, phiếu chấm và yêu cầu nộp hồ sơ chính thức của nhà trường.</p></details></div></section>
 
