@@ -43,7 +43,6 @@
 .profile-actions a, .profile-actions button { display: block; width: 100%; padding: 13px 0; border: 0; border-bottom: 1px solid #c4d0c6; background: none; color: var(--ink); font-size: 13px; font-weight: 700; text-align: left; }
 .profile-actions a:hover, .profile-actions button:hover { color: var(--accent); }
 .auth-anchor { display: block; height: 0; scroll-margin-top: 20px; }
-.survey { background: #fafaf6; }
 .survey-facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #aab6ae; border-bottom: 1px solid #aab6ae; }
 .survey-facts > div { min-width: 0; padding: 29px 31px 33px 0; }
 .survey-facts > div + div { border-left: 1px solid #c9d2ca; padding-left: 31px; }
