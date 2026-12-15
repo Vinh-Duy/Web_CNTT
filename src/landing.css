@@ -93,6 +93,18 @@ main section[id], footer[id], #main { scroll-margin-top: var(--nav-height); }
   padding-block: clamp(42px, 4.6vw, 80px) clamp(64px, 5.6vw, 94px);
 }
 main { overflow: clip; }
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0 calc((100% - 100vw) / 2);
+  z-index: -2;
+  pointer-events: none;
+  background: url('/assets/paper-daylight.jpg') center / cover no-repeat;
+  filter: saturate(.48);
+  opacity: .62;
+  mask-image: linear-gradient(135deg, #0005 16%, #0003 34%, #000 82%),
+              radial-gradient(ellipse at bottom left, #000, transparent 43%);
+}
 .hero::before {
   content: '';
   background-image: linear-gradient(#817ac818 1px, transparent 1px), linear-gradient(90deg, #817ac818 1px, transparent 1px);
@@ -331,6 +343,7 @@ main { overflow: clip; }
   .header-account .header-login { border: 0; padding: 12px 0; font-size: 13px; }
   .hero { display: flex; flex-direction: column; gap: 32px; padding-block: 46px 52px; }
   .hero::before { inset: 35% -10vw 0; mask-image: radial-gradient(ellipse, #000 32%, transparent 72%); }
+  .hero::after { background-position: 95% top; mask-image: linear-gradient(145deg, #0004 7%, #000a 42%, #0003 75%); }
   .hero-copy { padding: 0; text-align: center; }
   .hero .eyebrow, .hero-actions { justify-content: center; }
   .hero h1 { font-size: min(11.9vw, 74px); }

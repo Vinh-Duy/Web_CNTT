@@ -272,7 +272,33 @@ document.querySelector('#app').innerHTML = `
         </div>
       </dialog>
     </section>
-    <section class="closing" aria-labelledby="closing-heading"><div class="shell closing-grid"><div class="closing-copy"><p class="closing-kicker">UFOLIGO / BẮT ĐẦU TỪ HÔM NAY</p><h2 id="closing-heading">Để ngày cuối kỳ<br><em>nhẹ hơn một chút.</em></h2><p>Ghi lại một hoạt động nhỏ hôm nay. Khi cần nhìn lại, mọi dấu ấn đã ở đúng chỗ.</p><div class="closing-actions"><a class="closing-primary" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a><a class="closing-secondary" href="#dang-ky">Tạo tài khoản để lưu</a></div></div><div class="closing-art" aria-hidden="true"><div class="closing-orbit closing-orbit-outer"></div><div class="closing-orbit closing-orbit-inner"></div><div class="closing-core"><span>U</span><small>MỘT HỒ SƠ<br>BỐN CỘT MỐC</small></div><div class="closing-satellites"><span class="orbit-node node-a1">A1</span><span class="orbit-node node-a2">A2</span><span class="orbit-node node-a3">A3</span><span class="orbit-node node-a4">A4</span></div><span class="orbit-spark spark-one">✦</span><span class="orbit-spark spark-two">✦</span></div></div><div class="closing-rhythm" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
+    <section class="closing" aria-labelledby="closing-heading">
+      <img class="campus-panorama" src="/assets/campus-evening.jpg" width="1774" height="887" alt="" loading="lazy" decoding="async">
+      <div class="shell closing-grid">
+        <div class="closing-copy">
+          <p class="closing-kicker">UFOLIGO / BẮT ĐẦU TỪ HÔM NAY</p>
+          <h2 id="closing-heading">Để ngày cuối kỳ<br><em>nhẹ hơn một chút.</em></h2>
+          <p>Ghi lại một hoạt động nhỏ hôm nay. Khi cần nhìn lại, mọi dấu ấn đã ở đúng chỗ.</p>
+          <div class="closing-actions">
+            <a class="closing-primary" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a>
+            <a class="closing-secondary" href="#dang-ky">Tạo tài khoản để lưu</a>
+          </div>
+        </div>
+        <div class="closing-art" aria-hidden="true">
+          <div class="closing-orbit closing-orbit-outer"></div>
+          <div class="closing-orbit closing-orbit-inner"></div>
+          <div class="closing-core"><span>U</span><small>MỘT HỒ SƠ<br>BỐN CỘT MỐC</small></div>
+          <div class="closing-satellites">
+            <span class="orbit-node node-a1">A1</span>
+            <span class="orbit-node node-a2">A2</span>
+            <span class="orbit-node node-a3">A3</span>
+            <span class="orbit-node node-a4">A4</span>
+          </div>
+          <span class="orbit-spark spark-one">✦</span>
+          <span class="orbit-spark spark-two">✦</span>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="footer" id="lien-he"><div class="shell footer-top"><div class="footer-identity"><img class="footer-logo" src="/assets/ufoligo-logo.png" alt="UfoliGo"><p>Một nơi gọn gàng cho hành trình của bạn.</p></div><div class="footer-contact"><span>LIÊN HỆ NHÓM</span>
     <a href="mailto:callmevtruynh@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>callmevtruynh@gmail.com</a>

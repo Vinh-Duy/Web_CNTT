@@ -27,10 +27,16 @@ npm start
 1. Đẩy mã nguồn lên GitHub. Trong Render chọn **New → Web Service**, kết nối repo này và chọn nhánh `main`. Không chọn Static Site vì đăng ký, đăng nhập và tệp minh chứng cần API Node.
 2. Chọn runtime **Node**, **Build Command** là `npm run build`, **Start Command** là `npm start`. Dự án yêu cầu Node 24; `package.json` đã cố định dải phiên bản này.
 3. Để tài khoản, minh chứng và đánh giá tồn tại sau lần deploy hoặc khởi động lại, chọn gói web service trả phí có **persistent disk**. Gắn disk tại `/var/data` và đặt biến môi trường `UFOLIGO_DATA_DIR=/var/data`. Chỉ dữ liệu dưới đường dẫn được gắn disk mới được giữ lại.
-4. Sau khi biết địa chỉ thật của service, đặt `PUBLIC_ORIGIN` đúng dạng `https://ten-service.onrender.com` (không có dấu `/` cuối) trong **Environment**, rồi deploy lại. Biến này dùng để kiểm tra nguồn gửi biểu mẫu và bật cookie `Secure`.
+4. Máy chủ dùng `RENDER_EXTERNAL_URL` làm địa chỉ mặc định và bật cookie `Secure` khi chạy trên Render. Nếu dùng tên miền riêng cho dịch vụ, đặt `PUBLIC_ORIGIN` thành URL đầy đủ, ví dụ `https://ten-service.onrender.com`. Máy chủ tự bỏ dấu `/` cuối khi so khớp nguồn yêu cầu.
 5. Mở trang vừa deploy, thử đăng ký, đăng xuất, đăng nhập lại và kiểm tra hồ sơ còn nguyên. Sao lưu dữ liệu trên disk định kỳ.
 
 Render Free dùng hệ tệp tạm; SQLite và tệp tải lên sẽ mất khi service ngủ, khởi động lại hoặc deploy lại. **Không dùng Free cho tài khoản thật cần lưu tiến trình.** Xem [Web Services](https://render.com/docs/web-services), [Persistent Disks](https://render.com/docs/disks) và [Free plan](https://render.com/docs/free) của Render.
+
+### Giao diện Vercel và API Render
+
+Trang `https://ufoligo.vercel.app` gọi API trên cùng tên miền. Vercel chuyển tiếp các đường dẫn `/api/*` đến dịch vụ Render và giữ nguyên đường dẫn. Cấu hình chuyển tiếp này nằm ngoài repo. Khi triển khai một bản khác, hãy cấu hình tương tự và kiểm tra `/api/config` trả về JSON có danh sách khoa.
+
+Trên Render, máy chủ chấp nhận thêm đúng nguồn `https://ufoligo.vercel.app` để xử lý biểu mẫu từ giao diện này. Đặt `UFOLIGO_WEB_ORIGIN` thành URL của giao diện khác để thay thế, hoặc thành chuỗi rỗng để tắt nguồn bổ sung. Ngoài Render, chỉ bật nguồn bổ sung khi khai báo biến này. Địa chỉ phải khớp cả giao thức, tên miền và cổng.
 
 ## Tính năng hiện có
 
@@ -52,15 +58,16 @@ Render Free dùng hệ tệp tạm; SQLite và tệp tải lên sẽ mất khi s
 - `src/reviews.js`: biểu mẫu đánh giá và danh sách nhận xét thật.
 - `src/style.css`, `src/refine.css`, `src/portal.css`, `src/visual.css`: hệ thiết kế và responsive.
 - `assets/ufoligo-logo.png`: logo người dùng cung cấp.
-- Album dùng lại các ảnh `assets/hero-*.jpg` và `assets/about-study-tools.jpg`.
+- Album dùng ảnh ghi chép, hoạt động câu lạc bộ, bàn học và thực tập. [Tài liệu hình minh họa](docs/artwork.md) ghi lại ảnh tạo bằng AI và hai nền đầu, cuối trang.
 - `server/server.mjs`, `server/auth.mjs`, `server/db.mjs`: API, phiên đăng nhập và SQLite.
 - `tests/server.test.mjs`: kiểm tra xác thực, lưu tiến trình, tải tệp, đánh giá và cách ly tài khoản.
+- `tests/origin.test.mjs` kiểm tra đăng ký, đăng nhập và cookie qua máy chủ trung gian, cùng các trường hợp từ chối nguồn lạ.
 - `tests/progress.test.mjs` kiểm tra cách đếm minh chứng và cộng ngày thực tập của các bản ghi cũ và mới.
 - `scripts/build.mjs`: sao chép tài nguyên giao diện sang `dist/`.
 
 ## Nội dung và giới hạn
 
-Ba ảnh minh họa ở đầu trang lấy từ Pexels: [ghi chép](https://www.pexels.com/photo/student-doing-her-homework-6929275/), [học nhóm](https://www.pexels.com/photo/a-group-of-students-sitting-in-a-library-and-studying-16420457/) và [bàn học](https://www.pexels.com/photo/student-studying-on-a-wooden-table-5588404/), theo [giấy phép Pexels](https://www.pexels.com/license/). Người trong ảnh không phải thành viên hoặc người dùng UfoliGo.
+Ảnh [ghi chép](https://www.pexels.com/photo/student-doing-her-homework-6929275/) ở A1 và [bàn học](https://www.pexels.com/photo/student-studying-on-a-wooden-table-5588404/) ở A3 lấy từ Pexels theo [giấy phép Pexels](https://www.pexels.com/license/). Ảnh [học nhóm](https://www.pexels.com/photo/a-group-of-students-sitting-in-a-library-and-studying-16420457/) cũ vẫn nằm trong thư mục `assets/`. Hình ảnh ở A2 và A4 do AI tạo. Người trong album chỉ minh họa hoạt động sinh viên.
 
 Các ngưỡng A1–A4, điểm thưởng B1–B4 và số liệu khảo sát lấy từ [khảo sát và nội dung dự án](https://docs.google.com/document/d/1c_dfugwYdInRedher2qWnOspKT758nPCRJIq0XkZUfA/edit) và [đề xuất dự án](https://docs.google.com/document/d/1YH4l4Dmdha00_ucZOybG9P81FWchsQh7ZB1uHnjY6y8/edit). Nội dung của file HTML tham khảo không được dùng làm nguồn quy định vì cách gán A1–A4 trong đó khác tài liệu dự án. Tiến độ chỉ là tự theo dõi; cần đối chiếu quy định và xét duyệt chính thức của ULIS.
 

@@ -9,6 +9,8 @@ import { DatabaseSync } from 'node:sqlite';
 test('accounts persist evidence and isolate private files', async () => {
   const dataDir = await mkdtemp(path.join(tmpdir(), 'ufoligo-test-'));
   process.env.UFOLIGO_DATA_DIR = dataDir;
+  // Exercise the loopback server even when CI sets its own deployment URL.
+  for (const key of ['PUBLIC_ORIGIN', 'UFOLIGO_WEB_ORIGIN', 'RENDER', 'RENDER_EXTERNAL_URL']) delete process.env[key];
   const { createServer } = await import('../server/server.mjs');
   const server = createServer();
   server.listen(0, '127.0.0.1');

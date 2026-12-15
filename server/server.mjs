@@ -12,7 +12,11 @@ const dataDir = path.resolve(process.env.UFOLIGO_DATA_DIR || path.join(projectDi
 const db = openDatabase(dataDir);
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1');
-const secure = (process.env.PUBLIC_ORIGIN || '').startsWith('https://');
+const onRender = process.env.RENDER === 'true' || Boolean(process.env.RENDER_EXTERNAL_URL);
+const publicOrigin = configuredOrigin(process.env.PUBLIC_ORIGIN || process.env.RENDER_EXTERNAL_URL);
+// Vercel proxies /api to Render. The browser keeps the site's Origin, while
+// the server receives the backend Host. Only trust this specific frontend.
+const webOrigin = configuredOrigin(process.env.UFOLIGO_WEB_ORIGIN ?? (onRender ? 'https://ufoligo.vercel.app' : ''));
 const faculties = [
   'Ngôn ngữ và Văn hóa Anh', 'Ngôn ngữ và Văn hóa Pháp', 'Ngôn ngữ và Văn hóa Đức',
   'Ngôn ngữ và Văn hóa Trung Quốc', 'Ngôn ngữ và Văn hóa Nhật Bản',
@@ -64,11 +68,29 @@ async function bodyJson(req) {
   catch (error) { if (error.status) throw error; const invalid = new Error('Dữ liệu JSON không hợp lệ.'); invalid.status = 400; throw invalid; }
 }
 
-function originAllowed(req) {
+function configuredOrigin(value) {
+  if (!value?.trim()) return null;
+  const url = new URL(value.trim());
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) {
+    throw new Error('Địa chỉ website phải bắt đầu bằng http:// hoặc https:// và không chứa thông tin đăng nhập.');
+  }
+  return url.origin;
+}
+
+function isHttps(req) {
+  return onRender || publicOrigin?.startsWith('https://') || req.socket.encrypted === true ||
+    req.headers['x-forwarded-proto']?.split(',')[0].trim() === 'https';
+}
+
+function originAllowed(req, secure) {
   const origin = req.headers.origin;
-  if (!origin) return true;
-  const expected = process.env.PUBLIC_ORIGIN || `http://${req.headers.host}`;
-  return origin === expected;
+  if (origin === undefined) return req.headers['sec-fetch-site'] !== 'cross-site';
+  if (webOrigin && origin === webOrigin) return true;
+  if (publicOrigin) return origin === publicOrigin;
+  const host = req.headers.host;
+  if (!host || /[\s\\/?#@,]/.test(host)) return false;
+  const expected = URL.parse(`${secure ? 'https' : 'http'}://${host}`);
+  return origin === expected?.origin;
 }
 
 function validateEvidence(input) {
@@ -94,9 +116,11 @@ function sniffType(buffer) {
   return null;
 }
 
-async function routeApi(req, res, pathname) {
+async function routeApi(req, res, pathname, secure) {
   const method = req.method;
-  if (!['GET', 'HEAD'].includes(method) && !originAllowed(req)) return fail(res, 403, 'Nguồn yêu cầu không hợp lệ.');
+  if (!['GET', 'HEAD'].includes(method) && !originAllowed(req, secure)) {
+    return fail(res, 403, 'Địa chỉ trang đang mở chưa được máy chủ cho phép. Hãy mở lại UfoliGo từ trang chính thức rồi thử lại.');
+  }
   if (pathname === '/api/config' && method === 'GET') return json(res, 200, { googleEnabled: false, faculties });
   if (pathname === '/api/me' && method === 'GET') return json(res, 200, { user: publicUser(getUser(db, req)) });
   if (pathname === '/api/reviews' && method === 'GET') {
@@ -227,6 +251,7 @@ async function staticFile(req, res, pathname) {
 
 export function createServer() {
   return http.createServer(async (req, res) => {
+    const secure = isHttps(req);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
@@ -234,7 +259,7 @@ export function createServer() {
     if (secure) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     try {
       const pathname = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`).pathname;
-      if (pathname.startsWith('/api/')) await routeApi(req, res, pathname);
+      if (pathname.startsWith('/api/')) await routeApi(req, res, pathname, secure);
       else if (['GET','HEAD'].includes(req.method)) await staticFile(req, res, pathname);
       else fail(res, 405, 'Phương thức không được hỗ trợ.');
     } catch (error) {

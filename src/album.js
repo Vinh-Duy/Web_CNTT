@@ -1,9 +1,9 @@
 // These examples match the figures in the feature preview, independently of a user's portfolio.
 const examples = {
   A1: { image: 'hero-study.jpg', count: 3, alt: 'Sinh viên ghi chép trong sổ' },
-  A2: { image: 'hero-library.jpg', count: 2, alt: 'Nhóm sinh viên cùng đọc sách trong thư viện' },
+  A2: { image: 'club-day.jpg', count: 2, alt: 'Minh họa nhóm sinh viên chọn ảnh cho câu lạc bộ nhiếp ảnh' },
   A3: { image: 'hero-desk.jpg', count: 1, alt: 'Sinh viên chuẩn bị tài liệu trên bàn học' },
-  A4: { image: 'about-study-tools.jpg', count: 12, alt: 'Sổ tay và dụng cụ học tập' }
+  A4: { image: 'internship.jpg', count: 12, alt: 'Minh họa sinh viên thực tập trao đổi tài liệu với người hướng dẫn' }
 };
 
 export function initAlbum(criteria) {

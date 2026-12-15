@@ -129,6 +129,36 @@
 #portal .guest-auth { margin-top: clamp(56px,7vw,90px); scroll-margin-top: 108px; }
 .auth-layout { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1fr); overflow: hidden; border: 1px solid var(--line); }
 .auth-story { padding: clamp(30px,4.5vw,72px); color: white; display: flex; flex-direction: column; justify-content: center; }
+.auth-layout .auth-story {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 95% 100%, #6557ae 0%, transparent 62%),
+    radial-gradient(ellipse at 90% 5%, #4b519e, transparent 53%),
+    #2e3168;
+}
+.auth-story::before, .auth-story::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.auth-story::before {
+  inset: 0;
+  background: radial-gradient(#ebeaff55 .9px, transparent 1px) 0 0 / 16px 16px;
+  mask-image: linear-gradient(140deg, transparent 48%, black);
+}
+.auth-story::after {
+  width: 125%;
+  aspect-ratio: 1.75;
+  bottom: -5%;
+  left: -13%;
+  border: 1px solid #b6d5ff55;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  box-shadow: 0 0 0 38px #c7f3f609, 0 0 0 39px #b6d5ff26;
+}
 #portal .auth-story .workspace-kicker, .auth-story h3 em { color: #c7f3f6; }
 .auth-story h3 { font-size: clamp(2rem,4vw,4.2rem); line-height: 1.14; letter-spacing: -.06em; margin: 23px 0 16px; }
 .auth-story h3 em { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; }
