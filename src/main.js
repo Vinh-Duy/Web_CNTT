@@ -20,6 +20,16 @@ const heroPhotos = [
   { src: '/assets/hero-desk.jpg', alt: 'Sinh viên chuẩn bị tài liệu ở bàn học' }
 ];
 
+const teamMembers = [
+  { name: 'Phạm Việt Trinh', photo: 'pink-bow' },
+  { name: 'Trần Nguyễn Bảo Trâm', photo: 'blossom' },
+  { name: 'Triệu Bảo Trâm', photo: 'mirror' },
+  { name: 'Phạm Ngọc Trâm', photo: 'red-bow' },
+  { name: 'Nguyễn Hữu Trí', photo: 'garden' },
+  { name: 'Lành Phúc Trọng', photo: 'cafe' },
+  { name: 'Nguyễn Thảo Trâm', photo: 'closeup' }
+];
+
 const featureItems = [
   {
     code: '01', label: 'LƯU TRỮ', title: 'Gắn tệp minh chứng',
@@ -220,7 +230,28 @@ document.querySelector('#app').innerHTML = `
       </div>
       <div class="shell review-public"><div class="review-public-head"><span>NHẬN XÉT ĐÃ GỬI</span><p>Đánh giá từ các tài khoản UfoliGo.</p></div><div id="review-list" class="review-list" aria-live="polite"></div></div>
     </section>
-    <section class="team section-pad" id="thanh-vien" aria-labelledby="team-heading"><div class="shell"><div class="team-top"><div><p class="eyebrow"><span class="eyebrow-line"></span> Nhóm 127</p><h2 id="team-heading">Những người<br><em>đứng sau UfoliGo.</em></h2></div><div class="team-controls"><button type="button" data-scroll-team="-1" aria-label="Xem thành viên trước">←</button><button type="button" data-scroll-team="1" aria-label="Xem thành viên tiếp">→</button></div></div><p class="team-caption">Ảnh và tên thành viên sẽ được cập nhật sau.</p><div class="team-track" tabindex="0" aria-label="Danh sách 7 thành viên">${'ABCDEFG'.split('').map((name,i)=>`<article class="team-card"><div class="team-photo" role="img" aria-label="Chưa có ảnh thành viên ${name}"><span>${name}</span></div><div class="team-card-bottom"><span>0${i+1} / NHÓM 127</span><h3>Thành viên ${name}</h3></div></article>`).join('')}</div></div></section>
+    <section class="team" id="thanh-vien" aria-labelledby="team-heading">
+      <div class="shell">
+        <div class="team-top">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Nhóm 127 <span class="eyebrow-line"></span></p>
+          <h2 id="team-heading">Những người <em>đứng sau UfoliGo.</em></h2>
+        </div>
+        <ul class="team-album" role="list">
+          ${teamMembers.map(({ name, photo }, i) => `
+            <li class="team-card" style="--index:${i}">
+              <button type="button" class="team-print" aria-haspopup="dialog" aria-label="Xem ảnh ${name}">
+                <span class="team-photo"><img class="portrait-${photo}" src="/assets/team/${photo}.webp" alt="" loading="lazy" decoding="async"></span>
+                <span class="team-name">${name}</span>
+              </button>
+            </li>`).join('')}
+        </ul>
+      </div>
+      <dialog class="team-viewer" aria-labelledby="team-viewer-name">
+        <button type="button" aria-label="Đóng ảnh" autofocus>×</button>
+        <img alt="">
+        <p id="team-viewer-name"></p>
+      </dialog>
+    </section>
     <section class="closing" aria-labelledby="closing-heading"><div class="shell closing-grid"><div class="closing-copy"><p class="closing-kicker">UFOLIGO / BẮT ĐẦU TỪ HÔM NAY</p><h2 id="closing-heading">Để ngày cuối kỳ<br><em>nhẹ hơn một chút.</em></h2><p>Ghi lại một hoạt động nhỏ hôm nay. Khi cần nhìn lại, mọi dấu ấn đã ở đúng chỗ.</p><div class="closing-actions"><a class="closing-primary" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a><a class="closing-secondary" href="#dang-ky">Tạo tài khoản để lưu</a></div></div><div class="closing-art" aria-hidden="true"><div class="closing-orbit closing-orbit-outer"></div><div class="closing-orbit closing-orbit-inner"></div><div class="closing-core"><span>U</span><small>MỘT HỒ SƠ<br>BỐN CỘT MỐC</small></div><div class="closing-satellites"><span class="orbit-node node-a1">A1</span><span class="orbit-node node-a2">A2</span><span class="orbit-node node-a3">A3</span><span class="orbit-node node-a4">A4</span></div><span class="orbit-spark spark-one">✦</span><span class="orbit-spark spark-two">✦</span></div></div><div class="closing-rhythm" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></section>
   </main>
   <footer class="footer" id="lien-he"><div class="shell footer-top"><div class="footer-identity"><img class="footer-logo" src="/assets/ufoligo-logo.png" alt="UfoliGo"><p>Một nơi gọn gàng cho hành trình của bạn.</p></div><div class="footer-contact"><span>LIÊN HỆ NHÓM</span>
@@ -316,14 +347,19 @@ voiceTrack.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-const teamTrack = document.querySelector('.team-track');
-document.querySelectorAll('[data-scroll-team]').forEach(button => button.addEventListener('click', () => {
-  const direction = Number(button.dataset.scrollTeam);
-  teamTrack.scrollBy({
-    left: direction * Math.min(teamTrack.clientWidth * .8, 740),
-    behavior: motionPreference.matches ? 'auto' : 'smooth',
+const teamViewer = document.querySelector('.team-viewer');
+document.querySelectorAll('.team-print').forEach(button => {
+  button.addEventListener('click', () => {
+    teamViewer.querySelector('img').src = button.querySelector('img').src;
+    teamViewer.querySelector('p').textContent = button.querySelector('.team-name').textContent;
+    teamViewer.showModal();
   });
-}));
+});
+teamViewer.querySelector('button').addEventListener('click', () => teamViewer.close());
+teamViewer.addEventListener('click', event => {
+  if (event.target === teamViewer) teamViewer.close();
+});
+
 const surveyNumbers = [...document.querySelectorAll('.survey-facts strong')];
 if (!motionPreference.matches && 'IntersectionObserver' in window) {
   surveyNumbers.forEach(el => { el.dataset.target = el.textContent.replace('%', '').trim().replace(',', '.'); el.innerHTML = '0<span>%</span>'; });
@@ -349,7 +385,7 @@ if (!motionPreference.matches && 'IntersectionObserver' in window) {
   const revealTargets = [
     '.section-intro', '.criterion', '.survey-bars > div', '.benefits-list li',
     '.about-points article', '.about-photo', '.team-card',
-    '.faq-heading', '.review-intro', '.team-top > div:first-child', '.closing-copy',
+    '.faq-heading', '.review-intro', '.team-top', '.closing-copy',
   ];
   document.querySelectorAll(revealTargets.join(', ')).forEach(el => {
     el.classList.add('reveal');
