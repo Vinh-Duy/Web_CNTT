@@ -11,18 +11,38 @@ export function initReviews(api) {
 
   function renderList() {
     if (!reviews.length) {
-      list.innerHTML = '<p class="review-empty">Chưa có đánh giá nào từ tài khoản. Hãy là người đầu tiên chia sẻ.</p>';
+      list.innerHTML = '<p class="review-empty">Chưa có nhận xét công khai.</p>';
       return;
     }
     list.innerHTML = reviews.map(review => {
       const date = new Date(review.updatedAt).toLocaleDateString('vi-VN');
-      return `<article class="review-entry"><div class="review-entry-head"><div><strong>${review.isMine ? 'Đánh giá của bạn' : 'Thành viên UfoliGo'}</strong><small>${escapeHtml(date)}</small></div><span class="review-entry-stars" aria-label="${review.rating} trên 5 sao">${'★'.repeat(review.rating)}</span></div><p>${escapeHtml(review.comment)}</p></article>`;
+      return `
+        <article class="review-entry">
+          <div class="review-entry-head">
+            <div><strong>${review.isMine ? 'Đánh giá của bạn' : 'Thành viên UfoliGo'}</strong><small>${escapeHtml(date)}</small></div>
+            <span class="review-entry-stars" role="img" aria-label="${review.rating} trên 5 sao">${'★'.repeat(review.rating)}</span>
+          </div>
+          <p>${escapeHtml(review.comment)}</p>
+        </article>`;
     }).join('');
   }
 
   function renderForm() {
     if (!user) {
-      panel.innerHTML = `<div class="review-locked"><span class="review-panel-kicker">CHIA SẺ CỦA BẠN</span><h3>Đăng nhập để gửi đánh giá.</h3><p>Chọn số sao và viết vài dòng sau khi đăng nhập tài khoản UfoliGo.</p><a href="#dang-nhap" class="review-action">Đăng nhập <span aria-hidden="true">↗</span></a></div>`;
+      panel.innerHTML = `
+        <div class="review-locked">
+          <svg class="review-letter" viewBox="0 0 80 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="rotate(-9 36 34)">
+              <rect x="6" y="16" width="56" height="37" rx="4" fill="#e7e3ff"/>
+              <path d="M8 51 28 33M60 51 40 33M8 18l23 18q3 2 6 0l23-18"/>
+              <path d="M34 32c-8-8-18 3 0 12 18-9 8-20 0-12Z" fill="#ffda84"/>
+            </g>
+            <path d="M64 3v5M71 13l5-3M71 22l5 2"/>
+          </svg>
+          <h3>Gửi nhóm một lời nhắn</h3>
+          <p>Chọn từ 1 đến 5 sao và viết vài dòng. Nhận xét sẽ được đăng công khai, ẩn tên và email của bạn.</p>
+          <a href="#dang-nhap" class="review-action">Đăng nhập để góp ý <span aria-hidden="true">↗</span></a>
+        </div>`;
       return;
     }
     const selected = mine?.rating || 0;
@@ -58,7 +78,7 @@ export function initReviews(api) {
     catch {
       if (requestVersion !== expectedVersion) return;
       renderForm();
-      list.innerHTML = '<p class="review-empty">Chưa tải được đánh giá. Vui lòng thử lại sau.</p>';
+      list.innerHTML = '<p class="review-error">Chưa tải được đánh giá. Vui lòng thử lại sau.</p>';
     }
   }
 

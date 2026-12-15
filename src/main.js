@@ -30,47 +30,61 @@ const teamMembers = [
   { name: 'Nguyễn Thảo Trâm', photo: 'closeup' }
 ];
 
+const studentStories = [
+  { name: 'Linh', quote: 'Trước đây mỗi lần cần tổng hợp hoạt động, mình phải tìm lại ảnh trong điện thoại rồi dò xem giấy chứng nhận nằm ở thư mục nào. Nếu ghi ngay sau khi tham gia, đến cuối kỳ chỉ cần mở hồ sơ ra kiểm tra phần còn thiếu. Cảm giác chủ động hơn nhiều.' },
+  { name: 'Minh', quote: 'Mình hay nhầm hoạt động này thuộc A1 hay A2, nên nhìn bốn nhóm tiêu chí đặt cạnh nhau khá dễ hiểu. Phần tiến độ không thay mình quyết định hồ sơ đã đạt hay chưa, nhưng giúp mình biết tuần này nên bổ sung nhóm nào trước.' },
+  { name: 'An', quote: 'Thứ mình cần nhất là một chỗ để ghi lại tên hoạt động, ngày tham gia và hạn nộp. Có những việc rất nhỏ, để vài tuần là quên. Nhìn danh sách theo thứ tự khiến việc chuẩn bị hồ sơ bớt rối hơn hẳn.' },
+  { name: 'Hà', quote: 'Mình thích việc có thể thử ghi vài minh chứng trước khi tạo tài khoản. Khi thấy cách sắp xếp hợp với mình rồi mới đăng ký để lưu lại. Cách đó thoải mái hơn, nhất là với người mới nghe tới A1–A4 lần đầu.' },
+  { name: 'Phương', quote: 'Phần thực tập thường là điều mình để sát hạn mới nghĩ tới. Thấy A4 đứng cùng các nhóm còn lại như một mốc riêng giúp mình nhớ rằng phải chuẩn bị số ngày làm việc từ sớm, thay vì chỉ chăm chăm gom giấy chứng nhận.' }
+];
+
 const featureItems = [
   {
-    code: '01', label: 'LƯU TRỮ', title: 'Gắn tệp minh chứng',
-    description: 'Đăng nhập để gắn PDF hoặc ảnh vào hoạt động.',
-    previewTitle: 'Một hoạt động, đủ minh chứng.',
-    previewText: 'Ảnh và tài liệu nằm cạnh thông tin hoạt động.',
-    mock: `<div class="mock-files"><div><span class="mock-file-icon">PDF</span><span><strong>Chứng nhận hội thảo</strong><small>A1 · Kỹ năng bổ trợ</small></span><i>✓</i></div><div><span class="mock-file-icon mock-file-image">JPG</span><span><strong>Ảnh tham gia câu lạc bộ</strong><small>A2 · Hoạt động ngoại khóa</small></span><i>✓</i></div></div>`
+    code: '01', label: 'Gắn tệp', title: 'Gắn tệp minh chứng',
+    icon: 'M20 11 11 20a5.7 5.7 0 0 1-8-8l9-9a4 4 0 0 1 5.7 5.7l-9 9a2.2 2.2 0 0 1-3.1-3.1L14 6.2',
+    description: 'Lưu PDF hoặc ảnh cùng hoạt động sau khi đăng nhập.',
+    previewTitle: 'Mỗi hoạt động có tệp đi kèm.',
+    previewText: 'Mở lại giấy chứng nhận hay ảnh ngay trong tủ minh chứng.',
+    mock: `<div class="mock-files"><div><span class="mock-file-icon">PDF</span><span><strong>Chứng nhận hội thảo</strong><small>A1 · Kỹ năng bổ trợ</small></span><i>✓</i></div><div><img class="mock-file-icon" src="/assets/club-day.jpg" alt="" width="48" height="48" loading="lazy"><span><strong>Ảnh tham gia câu lạc bộ</strong><small>A2 · Hoạt động ngoại khóa</small></span><i>✓</i></div></div>`
   },
   {
-    code: '02', label: 'TIẾN ĐỘ', title: 'Theo dõi A1–A4',
-    description: 'Đánh dấu mục đã hoàn thành và xem mức tích lũy theo từng tiêu chí.',
-    previewTitle: 'Nhìn một lần, biết mình ở đâu.',
-    previewText: 'Bốn nhóm tiêu chí hiện rõ trong cùng một hồ sơ.',
-    mock: `<div class="mock-progress"><div><span>A1 <small>Kỹ năng</small></span><strong>03 / 04</strong><i><b style="width:75%"></b></i></div><div><span>A2 <small>Ngoại khóa</small></span><strong>02 / 04</strong><i><b style="width:50%"></b></i></div><div><span>A3 <small>Nghiên cứu</small></span><strong>01 / 02</strong><i><b style="width:50%"></b></i></div><div><span>A4 <small>Thực tập</small></span><strong>12 / 30</strong><i><b style="width:40%"></b></i></div></div>`
+    code: '02', label: 'Tiến độ', title: 'Theo dõi A1–A4',
+    icon: 'M4 20V10m8 10V4m8 16v-7',
+    description: 'Cập nhật tiến độ khi đánh dấu hoàn thành.',
+    previewTitle: 'Tiến độ của bốn nhóm.',
+    previewText: 'A1–A3 tính theo số minh chứng. A4 tính theo số ngày thực tập.',
+    mock: `<div class="mock-progress"><div data-criterion="A1"><span>A1 <small>Kỹ năng</small></span><strong>03 / 04</strong><i><b style="width:75%"></b></i></div><div data-criterion="A2"><span>A2 <small>Ngoại khóa</small></span><strong>02 / 04</strong><i><b style="width:50%"></b></i></div><div data-criterion="A3"><span>A3 <small>Nghiên cứu</small></span><strong>01 / 02</strong><i><b style="width:50%"></b></i></div><div data-criterion="A4"><span>A4 <small>Thực tập</small></span><strong>12 / 30</strong><i><b style="width:40%"></b></i></div></div>`
   },
   {
-    code: '03', label: 'THỜI HẠN', title: 'Nhìn thấy hạn gần',
-    description: 'Xem mục sắp đến hạn ngay trong hồ sơ.',
-    previewTitle: 'Việc gần hạn, đặt lên trước.',
-    previewText: 'Mốc thời gian giúp bạn biết việc nào cần xem lại.',
-    mock: `<div class="mock-deadlines"><div><time><strong>18</strong><small>THÁNG 9</small></time><span><strong>Bổ sung giấy chứng nhận</strong><small>A1 · Còn 5 ngày</small></span><em>GẦN HẠN</em></div><div><time><strong>24</strong><small>THÁNG 9</small></time><span><strong>Ảnh hoạt động câu lạc bộ</strong><small>A2 · Còn 11 ngày</small></span></div></div>`
+    code: '03', label: 'Thời hạn', title: 'Xem hạn sắp tới',
+    icon: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2-3v6m10-6v6M3 11h18m-14 5h3',
+    description: 'Ưu tiên những việc cần làm trong bảy ngày tới.',
+    previewTitle: 'Việc gần hạn lên trước.',
+    previewText: 'Những mục chưa hoàn thành được xếp theo hạn gần nhất.',
+    mock: `<div class="mock-deadlines"><div><time><strong>18</strong><small>THÁNG 9</small></time><span><strong>Bổ sung giấy chứng nhận</strong><small>A1 · Còn 5 ngày</small></span><em>GẦN HẠN</em></div><div><time><strong>20</strong><small>THÁNG 9</small></time><span><strong>Ảnh hoạt động câu lạc bộ</strong><small>A2 · Còn 7 ngày</small></span></div></div>`
   },
   {
-    code: '04', label: 'TRA CỨU', title: 'Tìm lại thật nhanh',
-    description: 'Tìm theo tên hoặc đơn vị, lọc theo tiêu chí và trạng thái.',
-    previewTitle: 'Không cần lục lại từ đầu.',
-    previewText: 'Tìm theo tên, đơn vị hoặc lọc đúng nhóm cần xem.',
-    mock: `<div class="mock-search"><div class="mock-search-field"><span aria-hidden="true">⌕</span> hội thảo</div><div class="mock-search-filter">A1 <span>⌄</span></div></div><div class="mock-results"><div><span>01</span><strong>Hội thảo kỹ năng học thuật</strong><small>A1</small></div><div><span>02</span><strong>Hội thảo phương pháp nghiên cứu</strong><small>A1</small></div></div>`
+    code: '04', label: 'Tra cứu', title: 'Tìm và lọc minh chứng',
+    icon: 'M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0Zm-2.2 5.3L21 21',
+    description: 'Tra theo tên hoạt động, đơn vị, tiêu chí hoặc trạng thái.',
+    previewTitle: 'Tìm lại một hoạt động.',
+    previewText: 'Ví dụ, tìm “hội thảo” và lọc riêng nhóm A1.',
+    mock: `<div class="mock-search"><div class="mock-search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0Zm-2.2 5.3L21 21"/></svg> hội thảo</div><div class="mock-search-filter">A1 <span>⌄</span></div></div><div class="mock-results"><div><span>01</span><strong>Hội thảo kỹ năng học thuật</strong><small>A1</small></div><div><span>02</span><strong>Hội thảo phương pháp nghiên cứu</strong><small>A1</small></div></div>`
   },
   {
-    code: '05', label: 'BỔ SUNG', title: 'Biết mình còn thiếu gì',
-    description: 'Đối chiếu số mục còn cần thêm ở A1–A3 và số ngày thực tập A4.',
-    previewTitle: 'Phần còn thiếu, không phải đoán.',
-    previewText: 'Mỗi nhóm có một mốc để bạn tự đối chiếu.',
-    mock: `<div class="mock-gaps"><div><span>A1</span><strong>Còn 1 minh chứng</strong><i>↗</i></div><div><span>A2</span><strong>Còn 2 minh chứng</strong><i>↗</i></div><div><span>A3</span><strong>Còn 1 minh chứng</strong><i>↗</i></div><div><span>A4</span><strong>Còn 18 ngày làm việc</strong><i>↗</i></div></div>`
+    code: '05', label: 'Còn thiếu', title: 'Xem phần cần bổ sung',
+    icon: 'M3 6l1.7 1.7L8 4.3M3 13l1.7 1.7L8 11.3M4 20h3M12 6h9m-9 7h9m-9 7h9',
+    description: 'Biết còn thiếu bao nhiêu mục hoặc ngày thực tập.',
+    previewTitle: 'Bước tiếp theo của bạn.',
+    previewText: 'Chọn một nhóm trong hồ sơ để thêm minh chứng cho nhóm đó.',
+    mock: `<div class="mock-gaps"><div data-criterion="A1"><span class="group-code">A1</span><strong>Còn 1 minh chứng</strong><i aria-hidden="true">+</i></div><div data-criterion="A2"><span class="group-code">A2</span><strong>Còn 2 minh chứng</strong><i aria-hidden="true">+</i></div><div data-criterion="A3"><span class="group-code">A3</span><strong>Còn 1 minh chứng</strong><i aria-hidden="true">+</i></div><div data-criterion="A4"><span class="group-code">A4</span><strong>Còn 18 ngày làm việc</strong><i aria-hidden="true">+</i></div></div>`
   },
   {
-    code: '06', label: 'MANG THEO', title: 'Xuất danh sách CSV',
-    description: 'Tải danh sách để rà soát và đối chiếu trước khi nộp chính thức.',
-    previewTitle: 'Một danh sách để rà soát.',
-    previewText: 'Xuất CSV và đối chiếu với yêu cầu nộp chính thức.',
+    code: '06', label: 'Xuất CSV', title: 'Xuất danh sách CSV',
+    icon: 'M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4',
+    description: 'Tải bảng hoạt động từ tài khoản để rà soát trước khi nộp.',
+    previewTitle: 'Danh sách để đối chiếu.',
+    previewText: 'Mở tệp CSV trong Excel hoặc Google Sheets để rà soát từng mục.',
     mock: `<div class="mock-export"><div class="mock-export-head"><span>TIÊU CHÍ</span><span>HOẠT ĐỘNG</span><span>TRẠNG THÁI</span></div><div><span>A1</span><strong>Hội thảo kỹ năng học thuật</strong><small>Đã ghi</small></div><div><span>A2</span><strong>Hoạt động câu lạc bộ</strong><small>Đã ghi</small></div><div><span>A4</span><strong>Thực tập tại đơn vị</strong><small>Đang theo dõi</small></div></div>`
   }
 ];
@@ -180,7 +194,7 @@ document.querySelector('#app').innerHTML = `
     <section class="framework section-pad" id="tieu-chi" aria-labelledby="criteria-heading">
       <div class="shell">
         <div class="section-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> Khung hồ sơ</p><h2 id="criteria-heading">Bốn nhóm <em>tiêu chí.</em></h2></div><p>Xem hoạt động của bạn thuộc nhóm nào và mỗi nhóm cần tối thiểu bao nhiêu minh chứng hoặc ngày thực tập.</p></div>
-        <div class="criteria-list">${criteria.map(c => `<article class="criterion"><div class="criterion-code">${c.id}</div><div class="criterion-main"><h3>${c.title}</h3><p>${c.detail}</p></div><div class="criterion-target"><strong>${c.number}</strong><span>${c.unit}</span></div></article>`).join('')}</div>
+        <div class="criteria-list">${criteria.map(c => `<article class="criterion" data-criterion="${c.id}"><div class="criterion-code">${c.id}</div><div class="criterion-main"><h3>${c.title}</h3><p>${c.detail}</p></div><div class="criterion-target"><strong>${c.number}</strong><span>${c.unit}</span></div></article>`).join('')}</div>
         <div class="criteria-note"><span class="note-symbol">!</span><p><strong>A4 là điều kiện tiên quyết.</strong> Theo tài liệu khảo sát của dự án, nếu A4 bằng 0, điểm tích lũy A1–A3 không được tính. Hãy đối chiếu quy định chính thức khi chuẩn bị nộp hồ sơ.</p></div>
         <div class="bonus"><div><p class="eyebrow"><span class="eyebrow-line"></span> Điểm B</p><h3>Đi xa hơn<br>mức yêu cầu.</h3><p>Nhóm điểm thưởng B1–B4 có tổng tối đa 30 điểm theo tài liệu dự án.</p></div><div class="bonus-list">${bonuses.map(([id,score,detail]) => `<div><span>${id}</span><p>${detail}</p><strong>${score}</strong></div>`).join('')}</div></div>
       </div>
@@ -194,18 +208,32 @@ document.querySelector('#app').innerHTML = `
         </div>
         <div class="feature-showcase">
           <div class="features-list" role="tablist" aria-label="Chọn tính năng xem trước">
-            ${featureItems.map((item, index) => `<button class="feature-tab" type="button" id="feature-tab-${item.code}" role="tab" aria-controls="feature-panel-${item.code}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}"><span class="feature-tab-code">${item.code}</span><span class="feature-tab-copy"><small>${item.label}</small><strong>${item.title}</strong><span>${item.description}</span></span><span class="feature-tab-arrow" aria-hidden="true">↗</span></button>`).join('')}
+            ${featureItems.map((item, index) => `
+              <button class="feature-tab" type="button" id="feature-tab-${item.code}" role="tab"
+                aria-controls="feature-panel-${item.code}" aria-selected="${index === 0}" tabindex="${index === 0 ? '0' : '-1'}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${item.icon}"/></svg>
+                <span class="feature-tab-copy">
+                  <strong>${item.title}</strong><small>${item.label}</small>
+                  <span>${item.description}</span>
+                </span>
+                <span class="feature-tab-arrow" aria-hidden="true">→</span>
+              </button>`).join('')}
           </div>
           <div class="feature-stage">
-            <div class="feature-stage-top"><span>UFOLIGO / XEM TRƯỚC</span><span class="feature-stage-count">01 — 06</span></div>
-            <div class="feature-window">
-              <div class="feature-window-bar"><span class="feature-window-mark" aria-hidden="true">U</span><span>HỒ SƠ CỦA TÔI</span><small>DỮ LIỆU MẪU</small></div>
-              ${featureItems.map((item, index) => `<div class="feature-scene" id="feature-panel-${item.code}" role="tabpanel" aria-labelledby="feature-tab-${item.code}" ${index === 0 ? '' : 'hidden'}><div class="feature-scene-kicker"><span>${item.label}</span><span>${item.code} / 06</span></div><h3>${item.previewTitle}</h3><p>${item.previewText}</p>${item.mock}</div>`).join('')}
+            <div class="feature-stage-top">
+              <span>Dữ liệu mẫu</span>
+              <span class="feature-stage-count" aria-hidden="true">01 / ${String(featureItems.length).padStart(2, '0')}</span>
             </div>
-            <div class="feature-stage-foot"><span>Chọn một tính năng để xem chi tiết</span><span aria-hidden="true">✦</span></div>
+            ${featureItems.map((item, index) => `
+              <div class="feature-scene" id="feature-panel-${item.code}" role="tabpanel"
+                aria-labelledby="feature-tab-${item.code}" tabindex="0" ${index === 0 ? '' : 'hidden'}>
+                <h3>${item.previewTitle}</h3>
+                <p>${item.previewText}</p>
+                ${item.mock}
+              </div>`).join('')}
+            <a class="features-link" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="features-link" href="#trai-nghiem">Dùng thử hồ sơ <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -225,11 +253,23 @@ document.querySelector('#app').innerHTML = `
             </div>
           </div>
           <div class="voice-grid" id="voice-track" role="region" tabindex="0" aria-label="Năm lời chia sẻ của sinh viên">
-            <article class="voice-card"><span class="voice-mark" aria-hidden="true">“</span><blockquote>Trước đây mỗi lần cần tổng hợp hoạt động, mình phải tìm lại ảnh trong điện thoại rồi dò xem giấy chứng nhận nằm ở thư mục nào. Nếu ghi ngay sau khi tham gia, đến cuối kỳ chỉ cần mở hồ sơ ra kiểm tra phần còn thiếu. Cảm giác chủ động hơn nhiều.</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">L</span><div><strong>Linh · sinh viên ULIS</strong></div></div></article>
-            <article class="voice-card"><span class="voice-mark" aria-hidden="true">“</span><blockquote>Mình hay nhầm hoạt động này thuộc A1 hay A2, nên nhìn bốn nhóm tiêu chí đặt cạnh nhau khá dễ hiểu. Phần tiến độ không thay mình quyết định hồ sơ đã đạt hay chưa, nhưng giúp mình biết tuần này nên bổ sung nhóm nào trước.</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">M</span><div><strong>Minh · sinh viên ULIS</strong></div></div></article>
-            <article class="voice-card"><span class="voice-mark" aria-hidden="true">“</span><blockquote>Thứ mình cần nhất là một chỗ để ghi lại tên hoạt động, ngày tham gia và hạn nộp. Có những việc rất nhỏ, để vài tuần là quên. Nhìn danh sách theo thứ tự khiến việc chuẩn bị hồ sơ bớt rối hơn hẳn.</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">A</span><div><strong>An · sinh viên ULIS</strong></div></div></article>
-            <article class="voice-card"><span class="voice-mark" aria-hidden="true">“</span><blockquote>Mình thích việc có thể thử ghi vài minh chứng trước khi tạo tài khoản. Khi thấy cách sắp xếp hợp với mình rồi mới đăng ký để lưu lại. Cách đó thoải mái hơn, nhất là với người mới nghe tới A1–A4 lần đầu.</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">H</span><div><strong>Hà · sinh viên ULIS</strong></div></div></article>
-            <article class="voice-card"><span class="voice-mark" aria-hidden="true">“</span><blockquote>Phần thực tập thường là điều mình để sát hạn mới nghĩ tới. Thấy A4 đứng cùng các nhóm còn lại như một mốc riêng giúp mình nhớ rằng phải chuẩn bị số ngày làm việc từ sớm, thay vì chỉ chăm chăm gom giấy chứng nhận.</blockquote><div class="voice-person"><span class="voice-avatar" aria-hidden="true">P</span><div><strong>Phương · sinh viên ULIS</strong></div></div></article>
+            ${studentStories.map(({ name, quote }) => `
+              <article class="voice-card">
+                <span class="voice-mark" aria-hidden="true">“</span>
+                <blockquote>${quote}</blockquote>
+                <div class="voice-stamp" aria-hidden="true">
+                  <img src="/assets/campus-evening.jpg" alt="" width="1774" height="887" loading="lazy">
+                  <svg viewBox="0 0 100 58" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="72" cy="29" r="25"/><circle cx="72" cy="29" r="20"/>
+                    <path d="M72 17q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12Z" fill="currentColor"/>
+                    <path d="M1 21c16-13 27 13 47 0M1 29c16-13 27 13 46 0M1 37c16-13 27 13 47 0"/>
+                  </svg>
+                </div>
+                <div class="voice-person">
+                  <span class="voice-avatar" aria-hidden="true">${name[0]}</span>
+                  <strong>${name} <span>Sinh viên ULIS</span></strong>
+                </div>
+              </article>`).join('')}
           </div>
         </div>
       </div>
@@ -358,6 +398,12 @@ if ('IntersectionObserver' in window) {
 }
 
 const featureTabs = [...document.querySelectorAll('.feature-tab')];
+const stackedFeatures = matchMedia('(max-width: 960px)');
+function setTabOrientation() {
+  document.querySelector('.features-list').setAttribute('aria-orientation', stackedFeatures.matches ? 'horizontal' : 'vertical');
+}
+setTabOrientation();
+stackedFeatures.addEventListener('change', setTabOrientation);
 const featureScenes = [...document.querySelectorAll('.feature-scene')];
 const featureCount = document.querySelector('.feature-stage-count');
 function selectFeature(index, moveFocus = false) {
@@ -367,13 +413,15 @@ function selectFeature(index, moveFocus = false) {
     tab.tabIndex = selected ? 0 : -1;
     featureScenes[tabIndex].hidden = !selected;
   });
-  featureCount.textContent = `${featureItems[index].code} — 06`;
+  featureCount.textContent = `${featureItems[index].code} / ${String(featureItems.length).padStart(2, '0')}`;
   if (moveFocus) featureTabs[index].focus();
 }
 featureTabs.forEach((tab, index) => {
   tab.addEventListener('click', () => selectFeature(index));
   tab.addEventListener('keydown', event => {
-    const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    // The index wraps to two rows of three on narrow screens.
+    const rowStep = stackedFeatures.matches ? 3 : 1;
+    const keys = { ArrowDown: rowStep, ArrowRight: 1, ArrowUp: -rowStep, ArrowLeft: -1 };
     let next = index;
     if (event.key in keys) next = (index + keys[event.key] + featureTabs.length) % featureTabs.length;
     else if (event.key === 'Home') next = 0;

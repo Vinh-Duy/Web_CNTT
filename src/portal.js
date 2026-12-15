@@ -201,7 +201,9 @@ export async function initPortal(criteria) {
     const register = authMode === 'register';
     const account = $('#account-form');
     const email = account.querySelector('[name="email"]')?.value || '';
-    account.innerHTML = `
+    // Keep the tab controls mounted so keyboard focus stays on the active tab.
+    if (!account.querySelector('#auth-panel')) {
+      account.innerHTML = `
       <div class="auth-layout">
         <div class="auth-story">
           <span class="workspace-kicker">HỒ SƠ CÁ NHÂN</span>
@@ -213,10 +215,22 @@ export async function initPortal(criteria) {
         </div>
         <div class="auth-form-wrap">
           <div class="auth-tabs" role="tablist" aria-label="Tài khoản">
-            <button type="button" id="auth-register" data-auth="register" role="tab" aria-controls="auth-panel" aria-selected="${register}" tabindex="${register ? 0 : -1}">Tạo tài khoản</button>
-            <button type="button" id="auth-login" data-auth="login" role="tab" aria-controls="auth-panel" aria-selected="${!register}" tabindex="${register ? -1 : 0}">Đăng nhập</button>
+            <button type="button" id="auth-register" data-auth="register" role="tab" aria-controls="auth-panel">Tạo tài khoản</button>
+            <button type="button" id="auth-login" data-auth="login" role="tab" aria-controls="auth-panel">Đăng nhập</button>
           </div>
-          <div id="auth-panel" role="tabpanel" aria-labelledby="auth-${authMode}">
+          <div id="auth-panel" role="tabpanel"></div>
+        </div>
+      </div>`;
+      account.prepend(...authAnchors);
+    }
+    for (const tab of account.querySelectorAll('[data-auth]')) {
+      const active = tab.dataset.auth === authMode;
+      tab.setAttribute('aria-selected', active);
+      tab.tabIndex = active ? 0 : -1;
+    }
+    const panel = account.querySelector('#auth-panel');
+    panel.setAttribute('aria-labelledby', `auth-${authMode}`);
+    panel.innerHTML = `
             <form id="auth-form" class="auth-form">
               <h3>${register ? 'Bắt đầu hồ sơ' : 'Chào mừng trở lại'}</h3>
               <p>${register ? 'Sau khi đăng ký, bạn có thể chuyển các mục dùng thử vào tài khoản.' : 'Đăng nhập bằng email và mật khẩu đã đăng ký.'}</p>
@@ -232,11 +246,7 @@ export async function initPortal(criteria) {
               </div>
               <p id="auth-notice" class="portal-notice" data-kind="error" role="alert" hidden></p>
               <button class="button button-dark auth-submit" type="submit">${register ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
-            </form>
-          </div>
-        </div>
-      </div>`;
-    account.prepend(...authAnchors);
+            </form>`;
   }
 
   portal.addEventListener('keydown', event => {
@@ -251,8 +261,11 @@ export async function initPortal(criteria) {
 
   function progressMarkup() {
     return criteria.map(c => `
-      <div class="progress-item" id="progress-${c.id}">
-        <div class="progress-meta"><span>${c.id} <small>${c.short}</small></span><strong><b></b><span> / ${c.target}${c.id === 'A4' ? ' ngày' : ''}</span></strong></div>
+      <div class="progress-item" id="progress-${c.id}" data-criterion="${c.id}">
+        <div class="progress-meta">
+          <span class="progress-label"><span class="group-code">${c.id}</span><small>${c.short}</small></span>
+          <strong><b></b><span> / ${c.target}${c.id === 'A4' ? ' ngày' : ''}</span></strong>
+        </div>
         <div class="progress-track" role="progressbar" aria-label="Tiến độ ${c.id}, ${c.short}" aria-valuemin="0" aria-valuemax="${c.target}"><span></span></div>
       </div>`).join('');
   }
@@ -293,10 +306,21 @@ export async function initPortal(criteria) {
         <div class="records-area">
           <div class="records-title">
             <h3>Tủ minh chứng <small aria-live="polite"></small></h3>
-            ${user ? '<a href="/api/evidence/export.csv" class="export-link">Xuất danh sách CSV</a>' : '<a href="#dang-nhap" class="export-link">Đăng nhập để xuất CSV</a>'}
+            <a href="${user ? '/api/evidence/export.csv' : '#dang-nhap'}" class="export-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+              </svg>
+              ${user ? 'Xuất CSV' : 'Đăng nhập để xuất CSV'}
+            </a>
           </div>
           <div class="record-controls">
-            <label class="search-label"><span class="sr-only">Tìm minh chứng</span><input id="record-search" type="search" placeholder="Tìm theo tên hoặc đơn vị"></label>
+            <label class="search-label">
+              <span class="sr-only">Tìm minh chứng</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+              </svg>
+              <input id="record-search" type="search" placeholder="Tên hoặc đơn vị">
+            </label>
             <label><span class="sr-only">Lọc tiêu chí</span><select id="criterion-filter"><option value="all">Tất cả A1–A4</option>${criteria.map(c => `<option value="${c.id}">${c.id} · ${c.short}</option>`).join('')}</select></label>
             <label><span class="sr-only">Lọc trạng thái</span><select id="status-filter">
               <option value="all">Mọi trạng thái</option>
@@ -309,11 +333,27 @@ export async function initPortal(criteria) {
           <div id="records-list" class="records-list"></div>
         </div>
         <aside class="portal-aside">
-          <div class="aside-block"><h3>Bước tiếp theo</h3><div class="missing-list"></div></div>
-          <div class="aside-block"><h3>Hạn gần nhất</h3><div class="reminder-list"></div></div>
+          <div class="aside-block">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6l1.7 1.7L8 4.3M3 13l1.7 1.7L8 11.3M4 20h3M12 6h9m-9 7h9m-9 7h9"/>
+              </svg>
+              Bước tiếp theo
+            </h3>
+            <div class="missing-list"></div>
+          </div>
+          <div class="aside-block">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2-3v6m10-6v6M3 11h18m-14 5h3"/>
+              </svg>
+              Hạn gần nhất
+            </h3>
+            <div class="reminder-list"></div>
+          </div>
         </aside>
       </div>
-      <p class="portal-footnote">Tiến độ dựa trên các mục bạn tự đánh dấu hoàn thành. Kết quả xét duyệt chính thức do trường xác nhận. OCR và gợi ý cơ hội bằng AI vẫn thuộc kế hoạch dự án.</p>`;
+      <p class="portal-footnote">Tiến độ tính theo các mục bạn đánh dấu hoàn thành. Nhà trường xác nhận kết quả xét duyệt chính thức.</p>`;
     updateDashboard();
   }
 
@@ -337,7 +377,7 @@ export async function initPortal(criteria) {
     $('.missing-list').innerHTML = missing.length ? missing.map(c => `
       <button type="button" class="missing-row" data-action="add" data-criterion="${c.id}" aria-haspopup="dialog">
         <span class="sr-only">Thêm minh chứng </span>
-        <strong>${c.id}</strong><span>Còn ${c.target - counts[c.id]} ${c.id === 'A4' ? 'ngày thực tập' : 'minh chứng'}</span><i aria-hidden="true">+</i>
+        <strong class="group-code">${c.id}</strong><span>Còn ${c.target - counts[c.id]} ${c.id === 'A4' ? 'ngày thực tập' : 'minh chứng'}</span><i aria-hidden="true">+</i>
       </button>`).join('') : '<p class="aside-empty">Đối chiếu hồ sơ với quy định của trường trước khi nộp.</p>';
     $('.reminder-list').innerHTML = reminderMarkup();
     renderRecords();
@@ -384,15 +424,24 @@ export async function initPortal(criteria) {
     );
     $('.records-title small').textContent = visible.length === items.length ? items.length : `${visible.length}/${items.length}`;
     target.innerHTML = visible.length ? visible.map(item => `
-      <article class="record-row"><label class="record-check"><input type="checkbox" data-action="toggle" data-id="${item.id}" ${item.completed ? 'checked' : ''} aria-label="Đánh dấu hoàn thành: ${escapeHtml(item.title)}"><span></span></label><div class="record-main"><div class="record-title-line"><span class="record-code">${item.criterion}</span><h4>${escapeHtml(item.title)}</h4>${recordStatus(item)}</div><p>${item.organization ? `${escapeHtml(item.organization)} · ` : ''}${item.occurredOn ? `Tham gia ${displayDate(item.occurredOn)}` : 'Chưa ghi ngày tham gia'}${item.criterion === 'A4' ? ` · ${item.days} ngày` : ''}${item.dueOn ? ` · Hạn ${displayDate(item.dueOn)}` : ''}</p><div class="record-actions">${user && item.fileName ? `<a href="/api/evidence/${item.id}/file">${escapeHtml(item.fileName)}</a>` : ''}${user ? `<button type="button" data-action="attach" data-id="${item.id}">${item.fileName ? 'Thay tệp' : 'Gắn tệp'}</button>` : ''}<button type="button" data-action="edit" data-id="${item.id}">Sửa</button><button type="button" data-action="delete" data-id="${item.id}">Xóa</button></div></div></article>`).join('') : items.length ? `
+      <article class="record-row"><label class="record-check"><input type="checkbox" data-action="toggle" data-id="${item.id}" ${item.completed ? 'checked' : ''} aria-label="Đánh dấu hoàn thành: ${escapeHtml(item.title)}"><span></span></label><div class="record-main"><div class="record-title-line"><span class="group-code" data-criterion="${escapeHtml(item.criterion)}">${escapeHtml(item.criterion)}</span><h4>${escapeHtml(item.title)}</h4>${recordStatus(item)}</div><p>${item.organization ? `${escapeHtml(item.organization)} · ` : ''}${item.occurredOn ? `Tham gia ${displayDate(item.occurredOn)}` : 'Chưa ghi ngày tham gia'}${item.criterion === 'A4' ? ` · ${item.days} ngày` : ''}${item.dueOn ? ` · Hạn ${displayDate(item.dueOn)}` : ''}</p><div class="record-actions">${user && item.fileName ? `<a href="/api/evidence/${item.id}/file">${escapeHtml(item.fileName)}</a>` : ''}${user ? `<button type="button" data-action="attach" data-id="${item.id}">${item.fileName ? 'Thay tệp' : 'Gắn tệp'}</button>` : ''}<button type="button" data-action="edit" data-id="${item.id}">Sửa</button><button type="button" data-action="delete" data-id="${item.id}">Xóa</button></div></div></article>`).join('') : items.length ? `
         <div class="records-empty"><p>Không có minh chứng khớp bộ lọc.</p><button type="button" data-action="clear-filters">Xóa bộ lọc</button></div>` : `
         <div class="records-empty">
-          <svg viewBox="0 0 64 52" width="64" height="52" fill="none" aria-hidden="true">
-            <path d="M5 9Q5 5 9 5H25L32 12H55Q59 12 59 16V44H5Z" fill="#5d65bc"/>
-            <rect x="13" y="10" width="39" height="32" rx="3" transform="rotate(-7 13 10)" fill="#bcebed"/>
-            <rect x="16" y="11" width="37" height="32" rx="3" transform="rotate(7 16 11)" fill="#fff"/>
-            <path d="M3 23Q2 19 7 19H57Q62 19 61 23L57 45Q56 48 53 48H11Q8 48 7 45Z" fill="#949ae0"/>
-            <path d="M27 33H37M32 28V38" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <svg viewBox="0 0 140 98" width="140" height="98" fill="none" aria-hidden="true">
+            <ellipse cx="69" cy="88" rx="44" ry="5" fill="#e5e1fa"/>
+            <path d="M22 80 17 30Q16 24 22 24H51L61 33H107Q113 33 113 39L110 82Z" fill="#5652ac"/>
+            <g transform="rotate(-11 53 46)">
+              <rect x="33" y="13" width="54" height="59" rx="4" fill="#afe4de"/>
+              <path d="M42 22h29m-29 6h21" stroke="#418384" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="rotate(8 82 44)">
+              <rect x="52" y="15" width="54" height="61" rx="4" fill="#fffdf5" stroke="#d3d2eb" stroke-width="1.5"/>
+              <path d="M62 26h18m-18 7h33m-33 7h24" stroke="#a09dd8" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="94" cy="26" r="5" fill="#ffd473"/>
+            </g>
+            <path d="M22 80 28 49Q29 44 34 44H117Q123 44 121 50L113 80Q112 85 106 85H28Q21 85 22 80Z" fill="#948ce3"/>
+            <path d="m70 54 3 7 8 1-6 6 1 8-7-4-8 3 2-8-5-6 8-1Z" fill="#fff1be"/>
+            <path d="m12 12 4 6m-13 2 7 3m111 6h12m-6-6v12" stroke="#766cbe" stroke-width="3" stroke-linecap="round"/>
           </svg>
           <p>Chưa có hoạt động nào trong tủ.</p>
           <button type="button" data-action="add" aria-haspopup="dialog">Thêm minh chứng đầu tiên</button>
@@ -401,17 +450,51 @@ export async function initPortal(criteria) {
 
   function openEvidence(item = null, criterion = item?.criterion || filter.criterion) {
     const internship = criterion === 'A4';
-    dialog.innerHTML = `<form id="evidence-form" class="evidence-form"><div class="dialog-head"><div><span class="workspace-kicker">TỦ MINH CHỨNG</span><h2 id="dialog-heading">${item ? 'Chỉnh sửa minh chứng' : 'Thêm minh chứng'}</h2></div><button type="button" class="close-button" data-action="close-dialog" aria-label="Đóng">×</button></div>
-      <label>Tên hoạt động hoặc minh chứng<input name="title" autofocus type="text" maxlength="120" required value="${escapeHtml(item?.title || '')}" placeholder="Ví dụ: Hội thảo kỹ năng giao tiếp"></label>
-      <div class="form-row"><label>Nhóm tiêu chí<select name="criterion" required>${criteria.map(c => `<option value="${c.id}" ${criterion === c.id ? 'selected' : ''}>${c.id} · ${c.short}</option>`).join('')}</select></label><label>Đơn vị tổ chức<input name="organization" type="text" maxlength="120" value="${escapeHtml(item?.organization || '')}" placeholder="Không bắt buộc"></label></div>
-      <div class="form-row"><label>Ngày tham gia<input name="occurredOn" type="date" value="${item?.occurredOn || ''}"></label><label>Hạn cần hoàn thành<input name="dueOn" type="date" value="${item?.dueOn || ''}"></label></div>
-      <label class="days-field" ${internship ? '' : 'hidden'}>Số ngày làm việc thực tập<input name="days" type="number" min="1" max="365" value="${item?.days || 1}" ${internship ? 'required' : 'disabled'}></label>
-      ${user ? '<label>Tệp minh chứng <span class="field-hint">PDF, JPG, PNG hoặc WebP · tối đa 10 MB</span><input name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></label>' : '<p class="form-note">Đăng nhập để gắn tệp minh chứng và lưu trên máy chủ.</p>'}
-      <label class="completion-label"><input name="completed" type="checkbox" ${item?.completed ? 'checked' : ''}><span>Đã hoàn thành và có thể tính vào tiến độ</span></label>
-      <p class="form-note">Chỉ đánh dấu hoàn thành khi minh chứng đã sẵn sàng. Việc phân loại và xét duyệt cuối cùng vẫn theo quy định của trường.</p><button class="button button-dark submit-button" type="submit">${item ? 'Lưu thay đổi' : 'Lưu minh chứng'}</button><p id="dialog-notice" class="portal-notice" role="status" hidden></p></form>`;
+    dialog.innerHTML = `
+      <form id="evidence-form" class="evidence-form">
+        <div class="dialog-content">
+          <div class="dialog-head">
+            <div>
+              <span class="workspace-kicker">TỦ MINH CHỨNG</span>
+              <h2 id="dialog-heading">${item ? 'Chỉnh sửa minh chứng' : 'Thêm minh chứng'}</h2>
+            </div>
+            <button type="button" class="close-button" data-action="close-dialog" aria-label="Đóng">×</button>
+          </div>
+          <label>Tên hoạt động hoặc minh chứng
+            <input name="title" autofocus type="text" maxlength="120" required value="${escapeHtml(item?.title || '')}" placeholder="Ví dụ: Hội thảo kỹ năng giao tiếp">
+          </label>
+          <div class="form-row">
+            <label>Nhóm tiêu chí<select name="criterion" required>${criteria.map(c => `<option value="${c.id}" ${criterion === c.id ? 'selected' : ''}>${c.id} · ${c.short}</option>`).join('')}</select></label>
+            <label>Đơn vị tổ chức<input name="organization" type="text" maxlength="120" value="${escapeHtml(item?.organization || '')}" placeholder="Không bắt buộc"></label>
+          </div>
+          <div class="form-row">
+            <label>Ngày tham gia<input name="occurredOn" type="date" value="${item?.occurredOn || ''}"></label>
+            <label>Hạn cần hoàn thành<input name="dueOn" type="date" value="${item?.dueOn || ''}"></label>
+          </div>
+          <label class="days-field" ${internship ? '' : 'hidden'}>Số ngày làm việc thực tập<input name="days" type="number" min="1" max="365" value="${item?.days || 1}" ${internship ? 'required' : 'disabled'}></label>
+          ${user ? `<label>Tệp minh chứng
+            <span class="field-hint">PDF, JPG, PNG hoặc WebP · tối đa 10 MB</span>
+            <input name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+            ${item?.fileName ? `<span class="field-hint">Nếu không chọn tệp mới, bạn sẽ giữ lại ${escapeHtml(item.fileName)}.</span>` : ''}
+          </label>` : '<p class="form-note">Bạn đang dùng thử. Đăng nhập để lưu hồ sơ và gắn tệp.</p>'}
+          <label class="completion-label">
+            <input name="completed" type="checkbox" ${item?.completed ? 'checked' : ''}>
+            <span>Đã hoàn thành và tính vào tiến độ
+              <small>Chỉ đánh dấu khi minh chứng đã sẵn sàng. Trường sẽ xét duyệt theo quy định.</small>
+            </span>
+          </label>
+        </div>
+        <div class="dialog-footer">
+          <p id="dialog-notice" class="portal-notice" role="alert" tabindex="-1" hidden></p>
+          <div class="dialog-actions">
+            <button type="button" class="cancel-button" data-action="close-dialog">Hủy</button>
+            <button class="button button-dark submit-button" type="submit" aria-live="polite">${item ? 'Lưu thay đổi' : 'Lưu minh chứng'}</button>
+          </div>
+        </div>
+      </form>`;
     dialog.dataset.editId = item?.id || '';
     dialog.showModal();
-    dialog.scrollTop = 0;
+    dialog.querySelector('.dialog-content').scrollTop = 0;
   }
 
   async function uploadFile(id, file) {
@@ -558,7 +641,11 @@ export async function initPortal(criteria) {
     finally { busy=false; }
   });
 
-  dialog.addEventListener('click', event => { if (event.target === dialog || event.target.closest('[data-action="close-dialog"]')) dialog.close(); });
+  dialog.addEventListener('click', event => {
+    if (!busy && (event.target === dialog || event.target.closest('[data-action="close-dialog"]'))) dialog.close();
+  });
+  dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
+  dialog.addEventListener('input', () => { dialog.querySelector('#dialog-notice').hidden = true; });
   dialog.addEventListener('change', event => {
     if (event.target.name === 'criterion') { const days = dialog.querySelector('.days-field'); const active = event.target.value === 'A4'; days.hidden = !active; days.querySelector('input').required = active; days.querySelector('input').disabled = !active; }
   });
@@ -572,19 +659,44 @@ export async function initPortal(criteria) {
     const payload = { title, criterion:data.get('criterion'), organization:data.get('organization'), occurredOn:data.get('occurredOn'), dueOn:data.get('dueOn'), days:Number(data.get('days') || 1), completed:data.has('completed') };
     const file = data.get('file');
     const warning = dialog.querySelector('#dialog-notice');
+    const submit = form.querySelector('[type="submit"]');
+    const label = submit.textContent;
+    const content = form.querySelector('.dialog-content');
+    const cancel = form.querySelector('.cancel-button');
     try {
       busy = true;
-      form.querySelector('[type="submit"]').disabled = true;
+      warning.hidden = true;
+      content.inert = true;
+      cancel.disabled = submit.disabled = true;
+      submit.textContent = 'Đang lưu…';
       const result = user ? await api(id ? `/api/evidence/${id}` : '/api/evidence', { method:id ? 'PATCH' : 'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) }) : { item: { ...payload, id: id || crypto.randomUUID(), createdAt: new Date().toISOString() } };
       let item = result.item;
       let uploadError = '';
-      if (user && file?.size) { try { item = await uploadFile(item.id, file); } catch(error) { uploadError = error.message; } }
+      if (user && file?.size) {
+        submit.textContent = 'Đang tải tệp…';
+        try { item = await uploadFile(item.id, file); }
+        catch (error) { uploadError = error.message; }
+      }
       replaceItems(user ? (await api('/api/evidence')).items : id ? items.map(x => x.id === id ? item : x) : [item, ...items]);
       dialog.close();
       if (!id) resetFilters();
       updateDashboard();
+      // Rendering the list may have replaced the button that opened this dialog.
+      if (document.activeElement === document.body) {
+        const edit = [...portal.querySelectorAll('[data-action="edit"]')].find(button => button.dataset.id === item.id);
+        (edit || portal.querySelector('[data-action="add"]'))?.focus({ preventScroll: true });
+      }
       notice(uploadError ? `Thông tin đã lưu, nhưng tệp chưa tải lên: ${uploadError}` : user ? 'Minh chứng đã được lưu vào tài khoản.' : 'Đã lưu minh chứng vào bản dùng thử.', uploadError ? 'error' : 'success');
-    } catch(error) { warning.textContent=error.message; warning.dataset.kind='error'; warning.hidden=false; form.querySelector('[type="submit"]').disabled=false; }
-    finally { busy=false; }
+    } catch (error) {
+      warning.textContent = error.message;
+      warning.dataset.kind = 'error';
+      warning.hidden = false;
+      warning.focus();
+    } finally {
+      busy = false;
+      content.inert = false;
+      cancel.disabled = submit.disabled = false;
+      submit.textContent = label;
+    }
   });
 }
