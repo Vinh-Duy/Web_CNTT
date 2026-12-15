@@ -34,25 +34,28 @@ Render Free dùng hệ tệp tạm; SQLite và tệp tải lên sẽ mất khi s
 
 ## Tính năng hiện có
 
+- Album đầu trang cho phép chọn A1–A4 bằng nút, phím mũi tên hoặc vuốt ảnh. Số liệu ở đây là ví dụ. Nút **Dùng thử ngay** mở phần hồ sơ để bạn ghi hoạt động của mình.
 - Trang giới thiệu có các mục riêng cho vấn đề, kết quả khảo sát 81 sinh viên, tiêu chí A1–A4, tính năng, lợi ích, cách dùng, hỏi đáp, 5 phản hồi minh họa, thành viên và liên hệ. Số liệu khảo sát trên trang lấy từ tài liệu dự án, không dùng các tỷ lệ minh họa trong HTML tham khảo.
 - Có thể dùng thử thêm, sửa, xóa và theo dõi tiến độ ngay trên trình duyệt. Dữ liệu dùng thử nằm ở trình duyệt này; sau khi đăng nhập có thể nhập các mục vào tài khoản. Gắn tệp và xuất CSV cần tài khoản.
 - Đăng ký bằng họ tên, mã số sinh viên 8 chữ số, khoa, email và mật khẩu; đăng nhập bằng email và mật khẩu.
 - Chỉ tài khoản đã đăng nhập mới gửi được đánh giá 1–5 sao và nhận xét. Mỗi tài khoản có một đánh giá, có thể cập nhật; nhận xét công khai không kèm tên hoặc email.
 - Mật khẩu được băm bằng scrypt. Phiên đăng nhập lưu ở cookie `HttpOnly`, dữ liệu minh chứng và tệp tách theo tài khoản.
 - Thêm, sửa, xóa, đánh dấu hoàn thành và gắn PDF/JPG/PNG/WebP (tối đa 10 MB) cho minh chứng.
-- Theo dõi tiến độ A1–A4, tính A4 theo ngày thực tập; tìm kiếm, lọc, nhắc hạn và chỉ ra tiêu chí còn thiếu.
+- Vòng tiến độ cho biết bao nhiêu nhóm đã đủ số lượng. Riêng A4 cộng số ngày thực tập đã hoàn thành. Phần **Bước tiếp theo** mở biểu mẫu với tiêu chí đã chọn. Có thể lọc riêng các mục sắp đến hạn và đã quá hạn.
 - Tải danh sách hồ sơ dạng CSV. Tệp minh chứng chỉ tải xuống được bởi tài khoản sở hữu.
 
 ## Cấu trúc
 
 - `src/main.js`: nội dung học thuật và các mục giới thiệu.
+- `src/album.js` và `src/landing.css` điều khiển album mẫu và định dạng phần đầu trang.
 - `src/portal.js`: biểu mẫu tài khoản và giao diện hồ sơ.
 - `src/reviews.js`: biểu mẫu đánh giá và danh sách nhận xét thật.
 - `src/style.css`, `src/refine.css`, `src/portal.css`, `src/visual.css`: hệ thiết kế và responsive.
 - `assets/ufoligo-logo.png`: logo người dùng cung cấp.
-- `assets/hero-*.jpg`, `assets/ufoligo-hero-ribbons.png`: ảnh minh họa và họa tiết ở đầu trang.
+- Album dùng lại các ảnh `assets/hero-*.jpg` và `assets/about-study-tools.jpg`.
 - `server/server.mjs`, `server/auth.mjs`, `server/db.mjs`: API, phiên đăng nhập và SQLite.
 - `tests/server.test.mjs`: kiểm tra xác thực, lưu tiến trình, tải tệp, đánh giá và cách ly tài khoản.
+- `tests/progress.test.mjs` kiểm tra cách đếm minh chứng và cộng ngày thực tập của các bản ghi cũ và mới.
 - `scripts/build.mjs`: sao chép tài nguyên giao diện sang `dist/`.
 
 ## Nội dung và giới hạn

@@ -6,6 +6,16 @@ const displayDate = value => value ? String(value).split('-').reverse().join('/'
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const daysUntil = date => Math.round((Date.parse(`${date}T00:00:00`) - Date.parse(`${today()}T00:00:00`)) / 86400000);
 
+export function progressCounts(criteria, items) {
+  const counts = Object.fromEntries(criteria.map(({ id }) => [id, 0]));
+  for (const item of items) {
+    if (!item.completed || !Object.hasOwn(counts, item.criterion)) continue;
+    // Earlier guest profiles may contain the internship duration as a string.
+    counts[item.criterion] += item.criterion === 'A4' ? Number(item.days) || 0 : 1;
+  }
+  return counts;
+}
+
 async function api(url, options = {}) {
   const response = await fetch(url, { credentials: 'same-origin', ...options });
   const body = await response.json().catch(() => ({}));
@@ -20,41 +30,84 @@ export async function initPortal(criteria) {
   const signedOutHeader = headerAccount.innerHTML;
   const heroActions = $('.hero-actions');
   const signedOutHero = heroActions.innerHTML;
+  const authAnchors = [$('#dang-ky'), $('#dang-nhap')];
+  const sessionCopy = [
+    [$('.features-link').firstChild, 'Mở hồ sơ của tôi '],
+    [$('.closing-primary').firstChild, 'Mở hồ sơ của tôi '],
+    [$('.features .section-intro > p'), 'Chọn một tính năng để xem cách sử dụng trong hồ sơ của bạn.'],
+    [$('.experience-intro > p'), 'Cập nhật hoạt động, gắn tệp minh chứng và theo dõi từng mốc A1–A4.']
+  ].map(([node, signedIn]) => ({ node, signedIn, signedOut: node.textContent }));
   const reviewUi = initReviews(api);
-  let config, user = null, items = [], authMode = location.hash === '#dang-nhap' ? 'login' : 'register';
-  let filter = { query: '', criterion: 'all', status: 'all' };
-  let busy = false;
+  let config, user = null, items = [], authMode, filter;
+  let busy = false, noticeTimer;
   const legacyKey = 'ufoligo-evidence-v1';
   const guestKey = 'ufoligo-guest-v2';
-  const guestItems = () => { try { return JSON.parse(localStorage.getItem(guestKey) || '[]'); } catch { return []; } };
-  const saveGuest = () => localStorage.setItem(guestKey, JSON.stringify(items));
+  function guestItems() {
+    try {
+      const data = JSON.parse(localStorage.getItem(guestKey) || '[]');
+      return Array.isArray(data) ? data : [];
+    } catch { return []; }
+  }
+
+  function replaceItems(next) {
+    if (!user) localStorage.setItem(guestKey, JSON.stringify(next));
+    items = next;
+  }
+
   const legacyEntries = () => { try { const list = JSON.parse(localStorage.getItem(legacyKey) || '[]'); return Array.isArray(list) ? list.filter(x => x && ['A1','A2','A3','A4'].includes(x.group) && String(x.title || '').trim()) : []; } catch { return []; } };
 
   portal.innerHTML = '<p class="portal-loading">Đang mở không gian hồ sơ…</p>';
   try {
     const [settings, session] = await Promise.all([api('/api/config'), api('/api/me')]);
     config = settings;
+    authMode = location.hash === '#dang-nhap' ? 'login' : 'register';
     user = session.user;
     items = user ? (await api('/api/evidence')).items : guestItems();
-    render();
-    void reviewUi.setUser(user);
+    portal.innerHTML = `
+      <div id="dashboard"></div>
+      <div class="guest-auth" id="account-form" hidden></div>
+      <div id="portal-notice" class="portal-notice" hidden>
+        <span role="status"></span>
+        <button type="button" data-action="dismiss" aria-label="Đóng thông báo">×</button>
+      </div>`;
+    renderSession();
+    if (isAuthHash()) {
+      if (user) history.replaceState(null, '', '#trai-nghiem');
+      requestAnimationFrame(() => (user ? $('#trai-nghiem') : $('#account-form')).scrollIntoView());
+    }
   } catch {
-    portal.innerHTML = '<div class="portal-unavailable"><h3>Chưa kết nối được máy chủ hồ sơ.</h3><p>Vui lòng chạy ứng dụng bằng <code>npm run dev</code> để đăng ký và lưu tiến trình.</p></div>';
+    portal.innerHTML = '<div class="portal-unavailable"><h3>Chưa kết nối được máy chủ hồ sơ.</h3><p>Hãy kiểm tra kết nối và tải lại trang để mở hồ sơ.</p></div>';
     void reviewUi.setUser(null);
     return;
   }
 
   function notice(message, kind = 'info') {
-    const el = portal.querySelector(user ? '#portal-notice' : '.guest-auth #portal-notice') || portal.querySelector('#portal-notice');
-    if (!el) return;
-    el.textContent = message;
+    const el = $('#portal-notice');
+    clearTimeout(noticeTimer);
+    el.querySelector('span').textContent = message;
     el.dataset.kind = kind;
     el.hidden = !message;
+    if (message && kind !== 'error') noticeTimer = setTimeout(() => { el.hidden = true; }, 4500);
   }
 
-  function render() { user ? renderDashboard() : renderAuth(); }
+  function renderSession() {
+    filter = { query: '', criterion: 'all', status: 'all' };
+    notice('');
+    syncHeader();
+    renderDashboard();
+    const account = $('#account-form');
+    account.hidden = !!user;
+    if (user) account.replaceChildren();
+    else renderAuth();
+    void reviewUi.setUser(user);
+  }
 
   function syncHeader() {
+    if (document.body.classList.contains('signed-in') === !!user) return;
+    document.body.classList.toggle('signed-in', !!user);
+    document.querySelectorAll('#mobile-nav a[href="#dang-ky"], #mobile-nav a[href="#dang-nhap"], .closing-secondary')
+      .forEach(link => { link.hidden = !!user; });
+    sessionCopy.forEach(({ node, signedIn, signedOut }) => { node.textContent = user ? signedIn : signedOut; });
     if (!user) {
       headerAccount.innerHTML = signedOutHeader;
       heroActions.innerHTML = signedOutHero;
@@ -80,10 +133,8 @@ export async function initPortal(criteria) {
       await api('/api/auth/logout', { method: 'POST' });
       user = null;
       items = guestItems();
-      filter = { query: '', criterion: 'all', status: 'all' };
       authMode = 'login';
-      renderAuth();
-      void reviewUi.setUser(null);
+      renderSession();
       location.hash = '#dang-nhap';
     } catch (error) {
       notice(error.message, 'error');
@@ -105,46 +156,105 @@ export async function initPortal(criteria) {
     }
   });
   document.addEventListener('click', event => { if (!headerAccount.contains(event.target)) closeProfile(); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeProfile(); });
-
-  window.addEventListener('hashchange', () => {
-    if (!user && (location.hash === '#dang-ky' || location.hash === '#dang-nhap')) {
-      authMode = location.hash === '#dang-nhap' ? 'login' : 'register';
-      renderAuth();
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && headerAccount.querySelector('[aria-expanded="true"]')) {
+      closeProfile();
+      headerAccount.querySelector('[data-profile-toggle]').focus();
     }
   });
 
-  function renderAuth() {
-    syncHeader();
+  function isAuthHash() {
+    return location.hash === '#dang-ky' || location.hash === '#dang-nhap';
+  }
+
+  window.addEventListener('hashchange', () => {
+    if (!user && isAuthHash()) selectAuth(location.hash === '#dang-nhap' ? 'login' : 'register');
+  });
+
+  function selectAuth(mode, fromTabs = false) {
+    if (mode !== authMode) {
+      authMode = mode;
+      renderAuth();
+    }
+    if (fromTabs) {
+      history.replaceState(null, '', mode === 'login' ? '#dang-nhap' : '#dang-ky');
+      portal.querySelector('[data-auth][aria-selected="true"]').focus({ preventScroll: true });
+    }
+  }
+
+  function passwordField(name, label, placeholder) {
     const register = authMode === 'register';
-    portal.innerHTML = `
+    return `<div class="password-field">
+      <label for="auth-${name}">${label}</label>
+      <div>
+        <input id="auth-${name}" name="${name}" type="password" autocomplete="${register ? 'new-password' : 'current-password'}" ${register ? 'minlength="10" maxlength="128"' : ''} required placeholder="${placeholder}">
+        <button type="button" data-action="password" aria-label="${name === 'password' ? 'Hiện mật khẩu' : 'Hiện mật khẩu xác nhận'}" aria-pressed="false" aria-controls="auth-${name}">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3L21 21"/>
+          </svg>
+        </button>
+      </div>
+    </div>`;
+  }
+
+  function renderAuth() {
+    const register = authMode === 'register';
+    const account = $('#account-form');
+    const email = account.querySelector('[name="email"]')?.value || '';
+    account.innerHTML = `
       <div class="auth-layout">
-        <div class="auth-story"><span class="workspace-kicker">HỒ SƠ BẮT ĐẦU TỪ ĐÂY</span><h3>Một nơi cho mọi dấu ấn của bạn.</h3><p>Ghi lại hoạt động, lưu tệp minh chứng, theo dõi A1–A4 và quay lại tiếp tục trên chính tài khoản của mình.</p><div class="auth-story-foot"><span>A1</span><span>A2</span><span>A3</span><span>A4</span></div></div>
-        <div class="auth-form-wrap"><div class="auth-tabs" role="tablist" aria-label="Tài khoản"><button type="button" data-auth="register" role="tab" aria-selected="${register}">Tạo tài khoản</button><button type="button" data-auth="login" role="tab" aria-selected="${!register}">Đăng nhập</button></div>
-          <form id="auth-form" class="auth-form"><h3>${register ? 'Bắt đầu hồ sơ' : 'Chào mừng trở lại'}</h3><p>${register ? 'Thông tin này chỉ dùng cho hồ sơ cá nhân của bạn.' : 'Đăng nhập bằng email và mật khẩu đã đăng ký.'}</p>
-            ${register ? `<div class="auth-field-row"><label>Họ và tên<input name="name" autocomplete="name" maxlength="100" required placeholder="Nguyễn Văn A"></label><label>Mã số sinh viên<input name="studentId" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required placeholder="8 chữ số"></label></div><label>Khoa<select name="faculty" required><option value="">Chọn khoa của bạn</option>${config.faculties.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('')}</select></label>` : ''}
-            <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="tenban@email.com"></label><label>Mật khẩu<input name="password" type="password" autocomplete="${register ? 'new-password' : 'current-password'}" ${register ? 'minlength="10"' : ''} required placeholder="${register ? 'Ít nhất 10 ký tự' : 'Nhập mật khẩu'}"></label>
-            ${register ? '<label>Nhập lại mật khẩu<input name="confirmPassword" type="password" autocomplete="new-password" required placeholder="Nhập lại mật khẩu"></label>' : ''}
-            <button class="button button-dark auth-submit" type="submit">${register ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
-          </form><p id="portal-notice" class="portal-notice" role="status" hidden></p>
+        <div class="auth-story">
+          <span class="workspace-kicker">HỒ SƠ CÁ NHÂN</span>
+          <h3>Mỗi hoạt động,<br><em>một dấu ấn.</em></h3>
+          <p>Giữ ảnh, giấy chứng nhận và tiến độ A1–A4 cùng một chỗ. Bạn có thể mở lại hồ sơ từ bất kỳ thiết bị nào.</p>
+          <div class="auth-files" aria-hidden="true">
+            ${criteria.map(c => `<div><strong>${c.id}</strong><span>${c.title}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="auth-form-wrap">
+          <div class="auth-tabs" role="tablist" aria-label="Tài khoản">
+            <button type="button" id="auth-register" data-auth="register" role="tab" aria-controls="auth-panel" aria-selected="${register}" tabindex="${register ? 0 : -1}">Tạo tài khoản</button>
+            <button type="button" id="auth-login" data-auth="login" role="tab" aria-controls="auth-panel" aria-selected="${!register}" tabindex="${register ? -1 : 0}">Đăng nhập</button>
+          </div>
+          <div id="auth-panel" role="tabpanel" aria-labelledby="auth-${authMode}">
+            <form id="auth-form" class="auth-form">
+              <h3>${register ? 'Bắt đầu hồ sơ' : 'Chào mừng trở lại'}</h3>
+              <p>${register ? 'Sau khi đăng ký, bạn có thể chuyển các mục dùng thử vào tài khoản.' : 'Đăng nhập bằng email và mật khẩu đã đăng ký.'}</p>
+              ${register ? `<div class="auth-field-row">
+                <label>Họ và tên<input name="name" autocomplete="name" maxlength="100" required placeholder="Nguyễn Văn A"></label>
+                <label>Mã số sinh viên<input name="studentId" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required placeholder="8 chữ số" title="Mã số sinh viên gồm 8 chữ số"></label>
+              </div>
+              <label>Khoa<select name="faculty" required><option value="">Chọn khoa của bạn</option>${config.faculties.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('')}</select></label>` : ''}
+              <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required value="${escapeHtml(email)}" placeholder="tenban@email.com"></label>
+              <div class="${register ? 'auth-field-row auth-passwords' : ''}">
+                ${passwordField('password', 'Mật khẩu', register ? 'Ít nhất 10 ký tự' : 'Nhập mật khẩu')}
+                ${register ? passwordField('confirmPassword', 'Xác nhận mật khẩu', 'Nhập lại mật khẩu') : ''}
+              </div>
+              <p id="auth-notice" class="portal-notice" data-kind="error" role="alert" hidden></p>
+              <button class="button button-dark auth-submit" type="submit">${register ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
+            </form>
+          </div>
         </div>
       </div>`;
-    const authHtml = portal.innerHTML;
-    renderDashboard();
-    portal.insertAdjacentHTML('beforeend', `<div class="guest-auth" id="account-form"><div class="guest-auth-heading"><span class="workspace-kicker">LƯU LẠI ĐỂ TIẾP TỤC</span><h3>Hồ sơ này đi cùng bạn.</h3><p>Tạo tài khoản hoặc đăng nhập, rồi chuyển các mục dùng thử vào hồ sơ của bạn.</p></div>${authHtml}</div>`);
-    if (location.hash === '#dang-ky' || location.hash === '#dang-nhap') requestAnimationFrame(() => portal.querySelector('#account-form')?.scrollIntoView({ block: 'start' }));
+    account.prepend(...authAnchors);
   }
 
-  function progressCounts() {
-    return Object.fromEntries(criteria.map(c => [c.id, items.filter(item => item.criterion === c.id && item.completed).reduce((sum, item) => sum + (c.id === 'A4' ? item.days : 1), 0)]));
-  }
+  portal.addEventListener('keydown', event => {
+    if (!event.target.matches('[data-auth]') || busy) return;
+    const otherTab = authMode === 'register' ? 'login' : 'register';
+    const mode = { ArrowLeft: otherTab, ArrowRight: otherTab, Home: 'register', End: 'login' }[event.key];
+    if (mode) {
+      event.preventDefault();
+      selectAuth(mode, true);
+    }
+  });
 
-  function progressMarkup(counts) {
-    return criteria.map(c => {
-      const value = counts[c.id];
-      const pct = Math.min(100, Math.round(value / c.target * 100));
-      return `<div class="progress-item"><div class="progress-meta"><span>${c.id} <small>${c.short}</small></span><strong>${value}<span> / ${c.target}${c.id === 'A4' ? ' ngày' : ''}</span></strong></div><div class="progress-track" role="progressbar" aria-label="Tiến độ ${c.id}" aria-valuenow="${Math.min(value, c.target)}" aria-valuemin="0" aria-valuemax="${c.target}"><span style="width:${pct}%"></span></div></div>`;
-    }).join('');
+  function progressMarkup() {
+    return criteria.map(c => `
+      <div class="progress-item" id="progress-${c.id}">
+        <div class="progress-meta"><span>${c.id} <small>${c.short}</small></span><strong><b></b><span> / ${c.target}${c.id === 'A4' ? ' ngày' : ''}</span></strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Tiến độ ${c.id}, ${c.short}" aria-valuemin="0" aria-valuemax="${c.target}"><span></span></div>
+      </div>`).join('');
   }
 
   function reminderMarkup() {
@@ -154,50 +264,154 @@ export async function initPortal(criteria) {
   }
 
   function renderDashboard() {
-    syncHeader();
-    const counts = progressCounts();
-    const missing = criteria.filter(c => counts[c.id] < c.target);
     const oldCount = user ? legacyEntries().length + guestItems().length : 0;
-    portal.innerHTML = `
-      <div class="account-bar"><div><span class="workspace-kicker">${user ? 'HỒ SƠ CÁ NHÂN' : 'DÙNG THỬ KHÔNG CẦN ĐĂNG NHẬP'}</span><strong>${user ? escapeHtml(user.name) : 'Hồ sơ của bạn, bắt đầu từ đây'}</strong><small>${user ? `${escapeHtml(user.studentId)} · ${escapeHtml(user.faculty)}` : 'Các mục dùng thử chỉ nằm trong trình duyệt này. Đăng nhập để lưu vào tài khoản.'}</small></div></div>
+    $('#dashboard').innerHTML = `
       ${oldCount ? `<div class="legacy-banner"><p>Có ${oldCount} mục dùng thử trên trình duyệt này.</p><button type="button" data-action="import-legacy">Nhập vào tài khoản</button></div>` : ''}
-      <div class="workspace"><div class="workspace-head"><div><span class="workspace-kicker">TIẾN ĐỘ A1–A4</span><h3>Hồ sơ của bạn</h3></div><span class="account-badge">${user ? 'Đã lưu theo tài khoản' : 'Bản dùng thử'}</span></div><div class="progress-grid">${progressMarkup(counts)}</div><div class="workspace-bottom"><p>${counts.A4 === 0 ? 'A4 là điều kiện tiên quyết. Hãy lên kế hoạch thực tập từ sớm.' : missing.length ? `Còn cần bổ sung ${missing.map(c => c.id).join(', ')}.` : 'Đã đạt số lượng cơ bản A1–A4 theo tài liệu dự án.'}</p><button class="small-button" type="button" data-action="add">Thêm minh chứng</button></div></div>
-      <div class="portal-content"><div class="records-area"><div class="records-title"><div><span class="workspace-kicker">TỦ MINH CHỨNG</span><h3>Những gì bạn đã tích lũy <small>${items.length}</small></h3></div>${user ? '<a href="/api/evidence/export.csv" class="export-link">Xuất danh sách CSV</a>' : '<span class="export-link">Đăng nhập để xuất CSV</span>'}</div><div class="record-controls"><label class="search-label"><span class="sr-only">Tìm minh chứng</span><input id="record-search" type="search" placeholder="Tìm theo tên hoặc đơn vị" value="${escapeHtml(filter.query)}"></label><label><span class="sr-only">Lọc tiêu chí</span><select id="criterion-filter"><option value="all">Tất cả A1–A4</option>${criteria.map(c => `<option value="${c.id}" ${filter.criterion === c.id ? 'selected' : ''}>${c.id} · ${c.short}</option>`).join('')}</select></label><label><span class="sr-only">Lọc trạng thái</span><select id="status-filter"><option value="all">Mọi trạng thái</option><option value="todo" ${filter.status === 'todo' ? 'selected' : ''}>Cần hoàn thành</option><option value="done" ${filter.status === 'done' ? 'selected' : ''}>Đã hoàn thành</option><option value="soon" ${filter.status === 'soon' ? 'selected' : ''}>Sắp đến hạn</option></select></label></div><div id="records-list" class="records-list"></div></div>
-        <aside class="portal-aside"><div class="aside-block"><span class="workspace-kicker">NHẮC VIỆC</span><h3>Hạn gần nhất</h3>${reminderMarkup()}</div><div class="aside-block"><span class="workspace-kicker">BỨC TRANH CÒN THIẾU</span><h3>Bước tiếp theo</h3>${missing.length ? missing.map(c => `<p class="missing-row"><strong>${c.id}</strong><span>Cần thêm ${c.target - counts[c.id]} ${c.id === 'A4' ? 'ngày thực tập' : 'minh chứng'}</span></p>`).join('') : '<p class="aside-empty">Bạn đã đạt mức cơ bản của cả bốn nhóm.</p>'}</div></aside></div>
-      <p class="portal-footnote">Tiến độ tính từ các mục bạn tự đánh dấu đã hoàn thành; đây không phải kết quả xét duyệt chính thức. OCR và gợi ý cơ hội bằng AI vẫn thuộc kế hoạch dự án.</p><p id="portal-notice" class="portal-notice" role="status" hidden></p>`;
+      <div class="workspace">
+        <div class="workspace-head">
+          <div>
+            <span class="workspace-kicker">${user ? 'TIẾN ĐỘ A1–A4' : 'HỒ SƠ DÙNG THỬ'}</span>
+            <h3>${user ? escapeHtml(user.name) : 'Tiến độ A1–A4'}</h3>
+            <p>${user ? `${escapeHtml(user.studentId)} · ${escapeHtml(user.faculty)}` : 'Bản dùng thử chỉ lưu trên trình duyệt này. <a href="#dang-nhap">Đăng nhập để lưu vào tài khoản</a>'}</p>
+          </div>
+          <div class="progress-summary" role="status">
+            <svg viewBox="0 0 76 76" aria-hidden="true" fill="none" stroke-width="6">
+              <circle cx="38" cy="38" r="34" stroke="#e8e9f4"/>
+              <circle cx="38" cy="38" r="34" pathLength="${criteria.length}" stroke="currentColor" stroke-dasharray="${criteria.length}" stroke-dashoffset="${criteria.length}" transform="rotate(-90 38 38)"/>
+            </svg>
+            <span class="sr-only">Đủ số lượng ở </span>
+            <strong></strong><small>nhóm</small>
+          </div>
+        </div>
+        <div class="progress-grid">${progressMarkup()}</div>
+        <div class="workspace-bottom">
+          <p></p>
+          <button class="small-button" type="button" data-action="add" aria-haspopup="dialog"><span aria-hidden="true">+</span>Thêm minh chứng</button>
+        </div>
+      </div>
+      <div class="portal-content">
+        <div class="records-area">
+          <div class="records-title">
+            <h3>Tủ minh chứng <small aria-live="polite"></small></h3>
+            ${user ? '<a href="/api/evidence/export.csv" class="export-link">Xuất danh sách CSV</a>' : '<a href="#dang-nhap" class="export-link">Đăng nhập để xuất CSV</a>'}
+          </div>
+          <div class="record-controls">
+            <label class="search-label"><span class="sr-only">Tìm minh chứng</span><input id="record-search" type="search" placeholder="Tìm theo tên hoặc đơn vị"></label>
+            <label><span class="sr-only">Lọc tiêu chí</span><select id="criterion-filter"><option value="all">Tất cả A1–A4</option>${criteria.map(c => `<option value="${c.id}">${c.id} · ${c.short}</option>`).join('')}</select></label>
+            <label><span class="sr-only">Lọc trạng thái</span><select id="status-filter">
+              <option value="all">Mọi trạng thái</option>
+              <option value="todo">Cần hoàn thành</option>
+              <option value="done">Đã hoàn thành</option>
+              <option value="soon">Sắp đến hạn</option>
+              <option value="late">Đã quá hạn</option>
+            </select></label>
+          </div>
+          <div id="records-list" class="records-list"></div>
+        </div>
+        <aside class="portal-aside">
+          <div class="aside-block"><h3>Bước tiếp theo</h3><div class="missing-list"></div></div>
+          <div class="aside-block"><h3>Hạn gần nhất</h3><div class="reminder-list"></div></div>
+        </aside>
+      </div>
+      <p class="portal-footnote">Tiến độ dựa trên các mục bạn tự đánh dấu hoàn thành. Kết quả xét duyệt chính thức do trường xác nhận. OCR và gợi ý cơ hội bằng AI vẫn thuộc kế hoạch dự án.</p>`;
+    updateDashboard();
+  }
+
+  function updateDashboard() {
+    const counts = progressCounts(criteria, items);
+    const missing = criteria.filter(c => counts[c.id] < c.target);
+    for (const c of criteria) {
+      const value = counts[c.id];
+      const row = $(`#progress-${c.id}`);
+      row.classList.toggle('complete', value >= c.target);
+      row.querySelector('b').textContent = value;
+      const track = row.querySelector('.progress-track');
+      track.setAttribute('aria-valuenow', Math.min(value, c.target));
+      track.setAttribute('aria-valuetext', `${value} trên ${c.target} ${c.unit}`);
+      track.style.setProperty('--fill', Math.min(1, value / c.target));
+    }
+    $('.progress-summary strong').textContent = `${criteria.length - missing.length}/${criteria.length}`;
+    $('.progress-summary circle:last-child').setAttribute('stroke-dashoffset', missing.length);
+    $('.workspace-bottom p').textContent = !counts.A4 ? 'A4 là điều kiện tiên quyết. Hãy lên kế hoạch thực tập từ sớm.' :
+      missing.length ? `Còn cần bổ sung ${missing.map(c => c.id).join(', ')}.` : 'Bạn đã đủ số lượng cơ bản của cả bốn nhóm.';
+    $('.missing-list').innerHTML = missing.length ? missing.map(c => `
+      <button type="button" class="missing-row" data-action="add" data-criterion="${c.id}" aria-haspopup="dialog">
+        <span class="sr-only">Thêm minh chứng </span>
+        <strong>${c.id}</strong><span>Còn ${c.target - counts[c.id]} ${c.id === 'A4' ? 'ngày thực tập' : 'minh chứng'}</span><i aria-hidden="true">+</i>
+      </button>`).join('') : '<p class="aside-empty">Đối chiếu hồ sơ với quy định của trường trước khi nộp.</p>';
+    $('.reminder-list').innerHTML = reminderMarkup();
     renderRecords();
   }
 
   function recordStatus(item) {
     if (item.completed) return '<span class="record-state done">Đã hoàn thành</span>';
-    if (item.dueOn) { const n = daysUntil(item.dueOn); if (n < 0) return `<span class="record-state overdue">Quá hạn ${-n} ngày</span>`; if (n <= 7) return `<span class="record-state soon">Còn ${n} ngày</span>`; }
+    if (item.dueOn) {
+      const n = daysUntil(item.dueOn);
+      if (n < 0) return `<span class="record-state overdue">Quá hạn ${-n} ngày</span>`;
+      if (n === 0) return '<span class="record-state soon">Đến hạn hôm nay</span>';
+      if (n <= 7) return `<span class="record-state soon">Còn ${n} ngày</span>`;
+    }
     return '<span class="record-state">Đang tích lũy</span>';
+  }
+
+  function matchesStatus(item) {
+    if (filter.status === 'all') return true;
+    if (filter.status === 'done') return item.completed;
+    if (item.completed) return false;
+    if (filter.status === 'todo') return true;
+    if (!item.dueOn) return false;
+    const remaining = daysUntil(item.dueOn);
+    return filter.status === 'late' ? remaining < 0 : remaining >= 0 && remaining <= 7;
+  }
+
+  function resetFilters() {
+    filter = { query: '', criterion: 'all', status: 'all' };
+    $('#record-search').value = '';
+    $('#criterion-filter').value = 'all';
+    $('#status-filter').value = 'all';
   }
 
   function renderRecords() {
     const target = portal.querySelector('#records-list');
     if (!target) return;
+    if (!items.length) resetFilters();
+    $('.record-controls').hidden = !items.length;
     const query = filter.query.trim().toLocaleLowerCase('vi');
     const visible = items.filter(item =>
       (filter.criterion === 'all' || item.criterion === filter.criterion) &&
-      (filter.status === 'all' || (filter.status === 'done' && item.completed) || (filter.status === 'todo' && !item.completed) || (filter.status === 'soon' && !item.completed && item.dueOn && daysUntil(item.dueOn) <= 7)) &&
+      matchesStatus(item) &&
       (!query || `${item.title} ${item.organization}`.toLocaleLowerCase('vi').includes(query))
     );
+    $('.records-title small').textContent = visible.length === items.length ? items.length : `${visible.length}/${items.length}`;
     target.innerHTML = visible.length ? visible.map(item => `
-      <article class="record-row"><label class="record-check"><input type="checkbox" data-action="toggle" data-id="${item.id}" ${item.completed ? 'checked' : ''} aria-label="Đánh dấu hoàn thành: ${escapeHtml(item.title)}"><span></span></label><div class="record-main"><div class="record-title-line"><span class="record-code">${item.criterion}</span><h4>${escapeHtml(item.title)}</h4>${recordStatus(item)}</div><p>${item.organization ? `${escapeHtml(item.organization)} · ` : ''}${item.occurredOn ? `Tham gia ${displayDate(item.occurredOn)}` : 'Chưa ghi ngày tham gia'}${item.criterion === 'A4' ? ` · ${item.days} ngày` : ''}${item.dueOn ? ` · Hạn ${displayDate(item.dueOn)}` : ''}</p><div class="record-actions">${user && item.fileName ? `<a href="/api/evidence/${item.id}/file">${escapeHtml(item.fileName)}</a>` : ''}${user ? `<button type="button" data-action="attach" data-id="${item.id}">${item.fileName ? 'Thay tệp' : 'Gắn tệp'}</button>` : ''}<button type="button" data-action="edit" data-id="${item.id}">Sửa</button><button type="button" data-action="delete" data-id="${item.id}">Xóa</button></div></div></article>`).join('') : `<p class="records-empty">${items.length ? 'Không có minh chứng nào khớp bộ lọc.' : 'Hồ sơ còn trống. Hãy thêm hoạt động đầu tiên của bạn.'}</p>`;
+      <article class="record-row"><label class="record-check"><input type="checkbox" data-action="toggle" data-id="${item.id}" ${item.completed ? 'checked' : ''} aria-label="Đánh dấu hoàn thành: ${escapeHtml(item.title)}"><span></span></label><div class="record-main"><div class="record-title-line"><span class="record-code">${item.criterion}</span><h4>${escapeHtml(item.title)}</h4>${recordStatus(item)}</div><p>${item.organization ? `${escapeHtml(item.organization)} · ` : ''}${item.occurredOn ? `Tham gia ${displayDate(item.occurredOn)}` : 'Chưa ghi ngày tham gia'}${item.criterion === 'A4' ? ` · ${item.days} ngày` : ''}${item.dueOn ? ` · Hạn ${displayDate(item.dueOn)}` : ''}</p><div class="record-actions">${user && item.fileName ? `<a href="/api/evidence/${item.id}/file">${escapeHtml(item.fileName)}</a>` : ''}${user ? `<button type="button" data-action="attach" data-id="${item.id}">${item.fileName ? 'Thay tệp' : 'Gắn tệp'}</button>` : ''}<button type="button" data-action="edit" data-id="${item.id}">Sửa</button><button type="button" data-action="delete" data-id="${item.id}">Xóa</button></div></div></article>`).join('') : items.length ? `
+        <div class="records-empty"><p>Không có minh chứng khớp bộ lọc.</p><button type="button" data-action="clear-filters">Xóa bộ lọc</button></div>` : `
+        <div class="records-empty">
+          <svg viewBox="0 0 64 52" width="64" height="52" fill="none" aria-hidden="true">
+            <path d="M5 9Q5 5 9 5H25L32 12H55Q59 12 59 16V44H5Z" fill="#5d65bc"/>
+            <rect x="13" y="10" width="39" height="32" rx="3" transform="rotate(-7 13 10)" fill="#bcebed"/>
+            <rect x="16" y="11" width="37" height="32" rx="3" transform="rotate(7 16 11)" fill="#fff"/>
+            <path d="M3 23Q2 19 7 19H57Q62 19 61 23L57 45Q56 48 53 48H11Q8 48 7 45Z" fill="#949ae0"/>
+            <path d="M27 33H37M32 28V38" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <p>Chưa có hoạt động nào trong tủ.</p>
+          <button type="button" data-action="add" aria-haspopup="dialog">Thêm minh chứng đầu tiên</button>
+        </div>`;
   }
 
-  function openEvidence(item = null) {
-    dialog.innerHTML = `<form id="evidence-form" class="evidence-form"><div class="dialog-head"><div><span class="workspace-kicker">TỦ MINH CHỨNG</span><h2 id="dialog-heading">${item ? 'Chỉnh sửa minh chứng' : 'Thêm một dấu ấn'}</h2></div><button type="button" class="close-button" data-action="close-dialog" aria-label="Đóng">×</button></div>
-      <label>Tên hoạt động hoặc minh chứng<input name="title" type="text" maxlength="120" required value="${escapeHtml(item?.title || '')}" placeholder="Ví dụ: Hội thảo kỹ năng giao tiếp"></label>
-      <div class="form-row"><label>Nhóm tiêu chí<select name="criterion" required>${criteria.map(c => `<option value="${c.id}" ${item?.criterion === c.id ? 'selected' : ''}>${c.id} · ${c.short}</option>`).join('')}</select></label><label>Đơn vị tổ chức<input name="organization" type="text" maxlength="120" value="${escapeHtml(item?.organization || '')}" placeholder="Không bắt buộc"></label></div>
+  function openEvidence(item = null, criterion = item?.criterion || filter.criterion) {
+    const internship = criterion === 'A4';
+    dialog.innerHTML = `<form id="evidence-form" class="evidence-form"><div class="dialog-head"><div><span class="workspace-kicker">TỦ MINH CHỨNG</span><h2 id="dialog-heading">${item ? 'Chỉnh sửa minh chứng' : 'Thêm minh chứng'}</h2></div><button type="button" class="close-button" data-action="close-dialog" aria-label="Đóng">×</button></div>
+      <label>Tên hoạt động hoặc minh chứng<input name="title" autofocus type="text" maxlength="120" required value="${escapeHtml(item?.title || '')}" placeholder="Ví dụ: Hội thảo kỹ năng giao tiếp"></label>
+      <div class="form-row"><label>Nhóm tiêu chí<select name="criterion" required>${criteria.map(c => `<option value="${c.id}" ${criterion === c.id ? 'selected' : ''}>${c.id} · ${c.short}</option>`).join('')}</select></label><label>Đơn vị tổ chức<input name="organization" type="text" maxlength="120" value="${escapeHtml(item?.organization || '')}" placeholder="Không bắt buộc"></label></div>
       <div class="form-row"><label>Ngày tham gia<input name="occurredOn" type="date" value="${item?.occurredOn || ''}"></label><label>Hạn cần hoàn thành<input name="dueOn" type="date" value="${item?.dueOn || ''}"></label></div>
-      <label class="days-field" ${item?.criterion === 'A4' ? '' : 'hidden'}>Số ngày làm việc thực tập<input name="days" type="number" min="1" max="365" value="${item?.days || 1}" ${item?.criterion === 'A4' ? 'required' : ''}></label>
+      <label class="days-field" ${internship ? '' : 'hidden'}>Số ngày làm việc thực tập<input name="days" type="number" min="1" max="365" value="${item?.days || 1}" ${internship ? 'required' : 'disabled'}></label>
       ${user ? '<label>Tệp minh chứng <span class="field-hint">PDF, JPG, PNG hoặc WebP · tối đa 10 MB</span><input name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"></label>' : '<p class="form-note">Đăng nhập để gắn tệp minh chứng và lưu trên máy chủ.</p>'}
       <label class="completion-label"><input name="completed" type="checkbox" ${item?.completed ? 'checked' : ''}><span>Đã hoàn thành và có thể tính vào tiến độ</span></label>
       <p class="form-note">Chỉ đánh dấu hoàn thành khi minh chứng đã sẵn sàng. Việc phân loại và xét duyệt cuối cùng vẫn theo quy định của trường.</p><button class="button button-dark submit-button" type="submit">${item ? 'Lưu thay đổi' : 'Lưu minh chứng'}</button><p id="dialog-notice" class="portal-notice" role="status" hidden></p></form>`;
     dialog.dataset.editId = item?.id || '';
     dialog.showModal();
+    dialog.scrollTop = 0;
   }
 
   async function uploadFile(id, file) {
@@ -211,10 +425,23 @@ export async function initPortal(criteria) {
   portal.addEventListener('click', async event => {
     const button = event.target.closest('[data-auth], [data-action]');
     if (!button || busy) return;
-    if (button.dataset.auth) { authMode = button.dataset.auth; renderAuth(); return; }
+    if (button.dataset.auth) { selectAuth(button.dataset.auth, true); return; }
     const action = button.dataset.action;
     const item = items.find(x => x.id === button.dataset.id);
-    if (action === 'add') { openEvidence(); return; }
+    if (action === 'dismiss') { notice(''); return; }
+    if (action === 'password') {
+      const field = document.getElementById(button.getAttribute('aria-controls'));
+      field.type = field.type === 'password' ? 'text' : 'password';
+      button.setAttribute('aria-pressed', String(field.type === 'text'));
+      return;
+    }
+    if (action === 'clear-filters') {
+      resetFilters();
+      renderRecords();
+      $('#record-search').focus();
+      return;
+    }
+    if (action === 'add') { openEvidence(null, button.dataset.criterion); return; }
     if (action === 'edit' && item) { openEvidence(item); return; }
     if (action === 'import-legacy') {
       try {
@@ -240,7 +467,8 @@ export async function initPortal(criteria) {
           localStorage.setItem(guestKey, JSON.stringify(remaining.filter(x => x.criterion).map(({group,date,...x}) => x)));
         }
         items = (await api('/api/evidence')).items;
-        renderDashboard();
+        button.closest('.legacy-banner').remove();
+        updateDashboard();
         notice('Đã chuyển các mục cũ vào tài khoản.', 'success');
       } catch (error) {
         notice(`Chưa nhập hết dữ liệu cũ: ${error.message}`, 'error');
@@ -249,9 +477,9 @@ export async function initPortal(criteria) {
       }
       return;
     }
-    if (action === 'attach' && item) { const input = document.createElement('input'); input.type='file'; input.accept='.pdf,.jpg,.jpeg,.png,.webp'; input.addEventListener('change', async () => { if (!input.files[0]) return; try { busy=true; await uploadFile(item.id, input.files[0]); items=(await api('/api/evidence')).items; renderDashboard(); notice('Tệp minh chứng đã được lưu.','success'); } catch(error) { notice(error.message,'error'); } finally { busy=false; } }); input.click(); return; }
+    if (action === 'attach' && item) { const input = document.createElement('input'); input.type='file'; input.accept='.pdf,.jpg,.jpeg,.png,.webp'; input.addEventListener('change', async () => { if (!input.files[0]) return; try { busy=true; await uploadFile(item.id, input.files[0]); items=(await api('/api/evidence')).items; updateDashboard(); notice('Tệp minh chứng đã được lưu.','success'); } catch(error) { notice(error.message,'error'); } finally { busy=false; } }); input.click(); return; }
     if (action === 'logout') { await logout(); return; }
-    if (action === 'delete' && item) { if (!confirm(`Xóa “${item.title}” khỏi hồ sơ?`)) return; try { busy=true; if (user) await api(`/api/evidence/${item.id}`,{method:'DELETE'}); items=items.filter(x => x.id !== item.id); if (!user) saveGuest(); user ? renderDashboard() : renderAuth(); notice('Đã xóa minh chứng.','success'); } catch(error) { notice(error.message,'error'); } finally { busy=false; } }
+    if (action === 'delete' && item) { if (!confirm(`Xóa “${item.title}” khỏi hồ sơ?`)) return; try { busy=true; if (user) await api(`/api/evidence/${item.id}`,{method:'DELETE'}); replaceItems(items.filter(x => x.id !== item.id)); updateDashboard(); notice('Đã xóa minh chứng.','success'); } catch(error) { notice(error.message,'error'); } finally { busy=false; } }
   });
 
   portal.addEventListener('submit', async event => {
@@ -259,38 +487,80 @@ export async function initPortal(criteria) {
     event.preventDefault();
     if (busy) return;
     const form = event.target, data = Object.fromEntries(new FormData(form));
-    if (authMode === 'register' && data.password !== data.confirmPassword) { notice('Hai mật khẩu chưa khớp.','error'); return; }
+    const warning = $('#auth-notice');
+    warning.hidden = true;
+    if (authMode === 'register' && data.password !== data.confirmPassword) {
+      warning.textContent = 'Hai mật khẩu chưa khớp.';
+      warning.hidden = false;
+      form.elements.confirmPassword.focus();
+      return;
+    }
     delete data.confirmPassword;
     try {
       busy = true;
       form.querySelector('[type="submit"]').disabled = true;
       const result = await api(`/api/auth/${authMode}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
       user = result.user;
-      items = (await api('/api/evidence')).items;
-      renderDashboard();
-      void reviewUi.setUser(user);
+      history.replaceState(null, '', '#trai-nghiem');
+      try {
+        items = (await api('/api/evidence')).items;
+      } catch {
+        // A session has been created. Keep the guest records separate and don't resubmit the form.
+        syncHeader();
+        void reviewUi.setUser(user);
+        $('#account-form').hidden = true;
+        $('#account-form').replaceChildren();
+        $('#dashboard').innerHTML = `<div class="portal-unavailable" role="alert">
+          <h3>Đã đăng nhập, nhưng chưa tải được hồ sơ.</h3>
+          <button type="button" class="small-button">Tải lại hồ sơ</button>
+        </div>`;
+        $('#dashboard button').addEventListener('click', () => location.reload());
+        $('#trai-nghiem').scrollIntoView();
+        return;
+      }
+      renderSession();
+      $('#trai-nghiem').scrollIntoView();
       notice(authMode === 'register' ? 'Tài khoản đã được tạo. Hồ sơ của bạn đã sẵn sàng.' : 'Đăng nhập thành công.','success');
-    } catch(error) { notice(error.message,'error'); form.querySelector('[type="submit"]').disabled = false; }
+    } catch(error) {
+      warning.textContent = error.message;
+      warning.hidden = false;
+      form.querySelector('[type="submit"]').disabled = false;
+    }
     finally { busy = false; }
   });
 
   portal.addEventListener('input', event => {
+    if (event.target.form?.id === 'auth-form') $('#auth-notice').hidden = true;
     if (event.target.id === 'record-search') { filter.query = event.target.value; renderRecords(); }
   });
   portal.addEventListener('change', async event => {
     if (event.target.id === 'criterion-filter') { filter.criterion = event.target.value; renderRecords(); return; }
     if (event.target.id === 'status-filter') { filter.status = event.target.value; renderRecords(); return; }
-    if (event.target.dataset.action !== 'toggle' || busy) return;
+    if (event.target.dataset.action !== 'toggle') return;
     const item = items.find(x => x.id === event.target.dataset.id);
     if (!item) return;
-    try { busy=true; if (user) { const result=await api(`/api/evidence/${item.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({completed:event.target.checked})}); items=items.map(x => x.id === item.id ? result.item : x); renderDashboard(); } else { items=items.map(x => x.id === item.id ? {...x, completed:event.target.checked} : x); saveGuest(); renderAuth(); } }
+    if (busy) { event.target.checked = item.completed; return; }
+    try {
+      busy = true;
+      const completed = event.target.checked;
+      const updated = user ? (await api(`/api/evidence/${item.id}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ completed })
+      })).item : { ...item, completed };
+      replaceItems(items.map(x => x.id === item.id ? updated : x));
+      const focused = document.activeElement === event.target;
+      updateDashboard();
+      if (focused) {
+        const check = [...portal.querySelectorAll('[data-action="toggle"]')].find(input => input.dataset.id === item.id);
+        (check || $('#status-filter')).focus({ preventScroll: true });
+      }
+    }
     catch(error) { event.target.checked = item.completed; notice(error.message,'error'); }
     finally { busy=false; }
   });
 
   dialog.addEventListener('click', event => { if (event.target === dialog || event.target.closest('[data-action="close-dialog"]')) dialog.close(); });
   dialog.addEventListener('change', event => {
-    if (event.target.name === 'criterion') { const days = dialog.querySelector('.days-field'); const active = event.target.value === 'A4'; days.hidden = !active; days.querySelector('input').required = active; }
+    if (event.target.name === 'criterion') { const days = dialog.querySelector('.days-field'); const active = event.target.value === 'A4'; days.hidden = !active; days.querySelector('input').required = active; days.querySelector('input').disabled = !active; }
   });
   dialog.addEventListener('submit', async event => {
     if (event.target.id !== 'evidence-form') return;
@@ -299,7 +569,7 @@ export async function initPortal(criteria) {
     const form = event.target, data = new FormData(form), id = dialog.dataset.editId;
     const title = String(data.get('title') || '').trim();
     if (!title) { form.elements.title.value=''; form.elements.title.reportValidity(); return; }
-    const payload = { title, criterion:data.get('criterion'), organization:data.get('organization'), occurredOn:data.get('occurredOn'), dueOn:data.get('dueOn'), days:data.get('days'), completed:data.has('completed') };
+    const payload = { title, criterion:data.get('criterion'), organization:data.get('organization'), occurredOn:data.get('occurredOn'), dueOn:data.get('dueOn'), days:Number(data.get('days') || 1), completed:data.has('completed') };
     const file = data.get('file');
     const warning = dialog.querySelector('#dialog-notice');
     try {
@@ -309,11 +579,11 @@ export async function initPortal(criteria) {
       let item = result.item;
       let uploadError = '';
       if (user && file?.size) { try { item = await uploadFile(item.id, file); } catch(error) { uploadError = error.message; } }
-      items = user ? (await api('/api/evidence')).items : id ? items.map(x => x.id === id ? item : x) : [item, ...items];
-      if (!user) saveGuest();
+      replaceItems(user ? (await api('/api/evidence')).items : id ? items.map(x => x.id === id ? item : x) : [item, ...items]);
       dialog.close();
-      user ? renderDashboard() : renderAuth();
-      notice(uploadError ? `Thông tin đã lưu, nhưng tệp chưa tải lên: ${uploadError}` : user ? 'Minh chứng đã được lưu vào tài khoản.' : 'Minh chứng đã được thêm vào bản dùng thử.', uploadError ? 'error' : 'success');
+      if (!id) resetFilters();
+      updateDashboard();
+      notice(uploadError ? `Thông tin đã lưu, nhưng tệp chưa tải lên: ${uploadError}` : user ? 'Minh chứng đã được lưu vào tài khoản.' : 'Đã lưu minh chứng vào bản dùng thử.', uploadError ? 'error' : 'success');
     } catch(error) { warning.textContent=error.message; warning.dataset.kind='error'; warning.hidden=false; form.querySelector('[type="submit"]').disabled=false; }
     finally { busy=false; }
   });
