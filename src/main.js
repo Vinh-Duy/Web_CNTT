@@ -21,8 +21,8 @@ const navLinks = [
   ['trai-nghiem', 'Hồ sơ'], ['tieu-chi', 'Tiêu chí'], ['tinh-nang', 'Tính năng'], ['hoi-dap', 'Hỏi đáp']
 ].map(([id, label]) => `<a href="#${id}">${label}</a>`).join('');
 
+const teamLeader = { name: 'Phạm Việt Trinh', photo: 'pink-bow', role: 'Leader' };
 const teamMembers = [
-  { name: 'Phạm Việt Trinh', photo: 'pink-bow' },
   { name: 'Trần Nguyễn Bảo Trâm', photo: 'blossom' },
   { name: 'Triệu Bảo Trâm', photo: 'mirror' },
   { name: 'Phạm Ngọc Trâm', photo: 'red-bow' },
@@ -177,7 +177,7 @@ document.querySelector('#app').innerHTML = `
           <article><span aria-hidden="true">02</span><div><h3>Mục tiêu</h3><p>Với mỗi tiêu chí A1–A4, bạn biết mình đã có minh chứng nào, còn thiếu gì và khi nào cần bổ sung.</p></div></article>
           <a class="about-team" href="#thanh-vien">
             <span class="about-faces" aria-hidden="true">
-              ${teamMembers.map(({ photo }) => `<span><img class="portrait-${photo}" src="/assets/team/${photo}.webp" alt="" loading="lazy" decoding="async"></span>`).join('')}
+              ${[teamLeader, ...teamMembers].map(({ photo }) => `<span><img class="portrait-${photo}" src="/assets/team/${photo}.webp" alt="" loading="lazy" decoding="async"></span>`).join('')}
             </span>
             Gặp gỡ Nhóm 127 <span aria-hidden="true">↓</span>
           </a>
@@ -327,10 +327,21 @@ document.querySelector('#app').innerHTML = `
           <h2 id="team-heading">Những người <em>đứng sau UfoliGo.</em></h2>
         </div>
         <ul class="team-album" role="list">
-          ${teamMembers.map(({ name, photo }, i) => `
-            <li class="team-card" style="--index:${i}">
-              <button type="button" class="team-print" aria-haspopup="dialog" aria-label="Xem ảnh ${name}">
+          ${[...teamMembers, teamLeader].map(({ name, photo, role }, i) => `
+            <li class="team-card${role ? ' team-leader' : ''}" style="--index:${i}">
+              <button type="button" class="team-print" aria-haspopup="dialog" aria-label="Xem ảnh ${name}${role ? ' · ' + role : ''}">
                 <span class="team-photo"><img class="portrait-${photo}" src="/assets/team/${photo}.webp" alt="" loading="lazy" decoding="async"></span>
+                ${role ? `
+                  <span class="leader-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                      <path d="m3 6 5 5 4-8 4 8 5-5-2 11H5L3 6Zm3 15h12" fill="#fff4b8"/>
+                    </svg>
+                    ${role}
+                  </span>
+                  <svg class="leader-stars" viewBox="0 0 74 80" aria-hidden="true">
+                    <path d="M31 15Q33 40 55 44Q33 47 31 73Q28 47 6 44Q28 40 31 15Z" fill="#ffdc72" stroke="#544092" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M59 1Q60 15 73 17Q60 19 59 34Q57 19 45 17Q57 15 59 1Z" fill="#7967c3"/>
+                  </svg>` : ''}
                 <span class="team-name">${name}</span>
               </button>
             </li>`).join('')}
@@ -495,7 +506,9 @@ document.querySelector('.about-expand').addEventListener('click', () => {
 function showPortrait(index) {
   const current = (index + portraits.length) % portraits.length;
   const portrait = portraits[current];
-  showPhoto(portrait.querySelector('img'), portrait.querySelector('.team-name').textContent, current);
+  const name = portrait.querySelector('.team-name').textContent;
+  const role = portrait.querySelector('.leader-badge')?.textContent.trim();
+  showPhoto(portrait.querySelector('img'), role ? `${name} · ${role}` : name, current);
 }
 
 portraits.forEach((button, index) => {
