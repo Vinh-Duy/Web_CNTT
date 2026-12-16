@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 58 302 302" width="302" height="302">
+  <defs>
+    <linearGradient id="u" x2=".8" y2="1">
+      <stop stop-color="#98cff8"/>
+      <stop offset="1" stop-color="#554ab9"/>
+    </linearGradient>
+    <linearGradient id="orbit">
+      <stop stop-color="#8acaf5"/>
+      <stop offset="1" stop-color="#bc91de"/>
+    </linearGradient>
+  </defs>
+  <path fill="#7469c9" d="M187 314Q271 296 333 259C319 311 243 341 187 314Z"/>
+  <path fill="#c4bef9" d="M283 154Q312 154 333 171V227Q310 242 269 257Z"/>
+  <path fill="url(#u)" d="M140 156Q140 135 161 142L205 159Q214 162 214 175V231C214 264 247 264 247 231V175Q247 154 287 154V226Q287 248 269 257Q211 279 159 281Q140 260 140 224Z"/>
+  <path fill="url(#orbit)" d="M141 222C12 334 185 326 319 262C399 224 399 185 334 195C477 208 20 377 141 222Z"/>
+  <path fill="#fff" d="M176 184Q180 203 199 205Q180 210 179 229Q175 211 156 211Q174 205 176 184Z"/>
+  <path fill="#8193e4" d="M208 95Q212 116 233 122Q212 127 208 148Q203 127 182 122Q203 116 208 95Z"/>
+  <path fill="#655cc0" d="M255 113L323 96L389 131L357 142Q321 121 284 130ZM289 136Q318 130 354 149L347 173Q313 152 284 150ZM374 133H381V155C396 181 359 188 374 155Z"/>
+</svg>
