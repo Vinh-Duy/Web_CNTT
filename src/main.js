@@ -158,21 +158,19 @@ document.querySelector('#app').innerHTML = `
           <h2 id="about-heading">Về <em>chúng tôi.</em></h2>
           <p class="about-lead">Bảy thành viên Nhóm 127 cùng xây dựng UfoliGo trong học phần Công nghệ thông tin và truyền thông. Tụi mình muốn giúp sinh viên ULIS theo dõi hồ sơ năng lực ngay từ năm nhất.</p>
         </div>
-        <figure class="about-photo">
-          <img src="/assets/ulis-training.jpg" alt="Thầy cô và sinh viên ULIS chụp ảnh tập thể trước sân khấu hội trường" width="1024" height="768" loading="lazy" decoding="async">
-          <figcaption>
-            <svg class="about-camera" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 11Q3 8 6 8L11 8 14 3 23 3 26 8 31 8Q34 8 34 11L33 26Q33 29 30 29L6 29Q2 29 2 26Z" fill="#e5dffd"/>
-              <circle cx="18" cy="18" r="6.5" fill="#fff"/><path d="M28 12h1M15 18q0-2 2-3"/>
-            </svg>
-            <span>Chương trình tập huấn, trải nghiệm dành cho sinh viên tiêu biểu ULIS</span>
-            <button class="about-expand" type="button" aria-haspopup="dialog" aria-label="Xem ảnh tập thể ULIS kích thước đầy đủ">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
-                <path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/>
-              </svg>
-            </button>
-          </figcaption>
-        </figure>
+        <div class="about-video">
+          <video id="about-film" playsinline preload="none" width="1920" height="1080"
+                 aria-label="Giới thiệu dự án UfoliGo của Nhóm 127" poster="/assets/ufoligo-poster.jpg" src="/assets/ufoligo.mp4">
+            <a href="/assets/ufoligo.mp4">Xem video giới thiệu UfoliGo</a>
+          </video>
+          <button class="about-play" type="button" aria-controls="about-film" aria-label="Phát video giới thiệu UfoliGo, 30 giây">
+            <span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5a1 1 0 0 1 1.5-.87l13 7.5a1 1 0 0 1 0 1.74l-13 7.5A1 1 0 0 1 7 19.5Z"/></svg>
+              Phát video <small>0:30</small>
+            </span>
+          </button>
+          <a class="about-fallback" href="/assets/ufoligo.mp4" hidden>Mở video UfoliGo trực tiếp</a>
+        </div>
         <div class="about-points">
           <article><span aria-hidden="true">01</span><div><h3>Sứ mệnh</h3><p>Giúp bạn lưu giữ từng dấu mốc thời sinh viên, từ tấm ảnh đầu tiên ở câu lạc bộ đến giấy xác nhận thực tập.</p></div></article>
           <article><span aria-hidden="true">02</span><div><h3>Mục tiêu</h3><p>Với mỗi tiêu chí A1–A4, bạn biết mình đã có minh chứng nào, còn thiếu gì và khi nào cần bổ sung.</p></div></article>
@@ -333,7 +331,12 @@ document.querySelector('#app').innerHTML = `
               <button type="button" class="team-print" aria-haspopup="dialog" aria-label="Xem ảnh ${name}${role ? ' · ' + role : ''}">
                 <span class="team-photo"><img class="portrait-${photo}" src="/assets/team/${photo}.webp" alt="" loading="lazy" decoding="async"></span>
                 ${role ? `
-                  <span class="leader-badge">${role}</span>
+                  <span class="leader-badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                      <path d="m3 6 5 5 4-8 4 8 5-5-2 11H5L3 6Zm3 15h12"/>
+                    </svg>
+                    ${role}
+                  </span>
                   <svg class="leader-stars" viewBox="0 0 74 80" aria-hidden="true">
                     <path d="M31 15Q33 40 55 44Q33 47 31 73Q28 47 6 44Q28 40 31 15Z" fill="#ffdc72" stroke="#544092" stroke-width="3" stroke-linejoin="round"/>
                     <path d="M59 1Q60 15 73 17Q60 19 59 34Q57 19 45 17Q57 15 59 1Z" fill="#7967c3"/>
@@ -478,33 +481,29 @@ initPortal(criteria);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 initVoices(document.querySelector('.voice-carousel'), motionPreference);
 
-const photoViewer = document.querySelector('.photo-viewer');
-const portraits = [...document.querySelectorAll('.team-print')];
-let portraitIndex = null;
-
-function showPhoto(image, caption, index = null) {
-  portraitIndex = index;
-  const fullPhoto = photoViewer.querySelector('img');
-  fullPhoto.src = image.src;
-  fullPhoto.alt = image.alt;
-  photoViewer.querySelector('p').textContent = caption;
-  photoViewer.querySelectorAll('[data-step]').forEach(button => {
-    button.hidden = portraitIndex === null;
+const aboutFilm = document.querySelector('#about-film');
+const playFilm = document.querySelector('.about-play');
+playFilm.addEventListener('click', () => {
+  playFilm.hidden = true;
+  aboutFilm.controls = true;
+  aboutFilm.focus({ preventScroll: true });
+  aboutFilm.play().catch(error => {
+    if (error.name !== 'AbortError') document.querySelector('.about-fallback').hidden = false;
   });
-  if (!photoViewer.open) photoViewer.showModal();
-}
-
-document.querySelector('.about-expand').addEventListener('click', () => {
-  const figure = document.querySelector('.about-photo');
-  showPhoto(figure.querySelector('img'), figure.querySelector('figcaption span').textContent);
 });
 
+const photoViewer = document.querySelector('.photo-viewer');
+const portraits = [...document.querySelectorAll('.team-print')];
+let portraitIndex = 0;
+
 function showPortrait(index) {
-  const current = (index + portraits.length) % portraits.length;
-  const portrait = portraits[current];
+  portraitIndex = (index + portraits.length) % portraits.length;
+  const portrait = portraits[portraitIndex];
   const name = portrait.querySelector('.team-name').textContent;
   const role = portrait.querySelector('.leader-badge')?.textContent.trim();
-  showPhoto(portrait.querySelector('img'), role ? `${name} · ${role}` : name, current);
+  photoViewer.querySelector('img').src = portrait.querySelector('img').src;
+  photoViewer.querySelector('p').textContent = role ? `${name} · ${role}` : name;
+  if (!photoViewer.open) photoViewer.showModal();
 }
 
 portraits.forEach((button, index) => {
@@ -513,10 +512,10 @@ portraits.forEach((button, index) => {
 photoViewer.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (event.target === photoViewer || button?.hasAttribute('data-close')) photoViewer.close();
-  else if (portraitIndex !== null && button?.hasAttribute('data-step')) showPortrait(portraitIndex + Number(button.dataset.step));
+  else if (button?.hasAttribute('data-step')) showPortrait(portraitIndex + Number(button.dataset.step));
 });
 photoViewer.addEventListener('keydown', event => {
-  if (portraitIndex === null || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+  if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
   event.preventDefault();
   showPortrait(portraitIndex + (event.key === 'ArrowRight' ? 1 : -1));
 });
@@ -558,7 +557,7 @@ if (!motionPreference.matches && 'IntersectionObserver' in window) {
   }, { threshold: .08 });
   const revealTargets = [
     '.section-intro', '.criterion', '.survey-bars > div', '.benefits-list li',
-    '.about-points article', '.about-photo', '.team-card',
+    '.about-points article', '.about-video', '.team-card',
     '.faq-heading', '.review-intro', '.team-top', '.closing-copy',
   ];
   document.querySelectorAll(revealTargets.join(', ')).forEach(el => {

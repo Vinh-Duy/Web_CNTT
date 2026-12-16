@@ -1,9 +1,9 @@
 // These examples match the figures in the feature preview, independently of a user's portfolio.
 const examples = {
-  A1: { image: 'hero-study.jpg', count: 3, alt: 'Sinh viên ghi chép trong sổ' },
-  A2: { image: 'ulis-classroom.jpg', landscape: true, count: 2, alt: 'Sinh viên ULIS đang làm bài trong lớp' },
-  A3: { image: 'ulis-students.jpg', landscape: true, count: 1, alt: 'Bốn sinh viên mặc áo xanh ULIS chụp ảnh trước tường gạch đỏ' },
-  A4: { image: 'ulis-lg-display.jpg', landscape: true, count: 12, alt: 'Thầy cô và sinh viên ULIS trong chuyến tham quan LG Display tại Hải Phòng' }
+  A1: { image: 'ulis-classroom.jpg', count: 3, alt: 'Sinh viên ULIS đang làm bài trong lớp' },
+  A2: { image: 'ulis-training.jpg', count: 2, alt: 'Thầy cô và sinh viên ULIS tại chương trình tập huấn, trải nghiệm dành cho sinh viên tiêu biểu' },
+  A3: { image: 'ulis-students.jpg', count: 1, alt: 'Bốn sinh viên mặc áo xanh ULIS chụp ảnh trước tường gạch đỏ' },
+  A4: { image: 'ulis-lg-display.jpg', count: 12, alt: 'Thầy cô và sinh viên ULIS trong chuyến tham quan LG Display tại Hải Phòng' }
 };
 
 export function initAlbum(criteria) {
@@ -13,7 +13,7 @@ export function initAlbum(criteria) {
     <div class="prints">
       <div class="album-page" aria-hidden="true"></div>
       ${criteria.map(({ id }, index) => `
-        <div class="print${examples[id].landscape ? ' print-landscape' : ''}">
+        <div class="print">
           <img src="/assets/${examples[id].image}" alt="${examples[id].alt}" fetchpriority="${index === current ? 'high' : 'low'}" draggable="false">
         </div>
       `).join('')}

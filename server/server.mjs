@@ -1,7 +1,9 @@
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readFile, writeFile, unlink } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { readFile, writeFile, unlink, stat } from 'node:fs/promises';
+import { pipeline } from 'node:stream/promises';
 import { randomUUID } from 'node:crypto';
 import { openDatabase } from './db.mjs';
 import { hashPassword, verifyPassword, getUser, createSession, clearSession } from './auth.mjs';
@@ -240,10 +242,36 @@ async function routeApi(req, res, pathname, secure) {
   return fail(res, 405, 'Phương thức không được hỗ trợ.');
 }
 
+// Browsers request individual byte ranges to start playback and seek through the MP4.
+async function streamVideo(req, res, target) {
+  const { size } = await stat(target);
+  const range = req.method === 'GET' && req.headers.range?.match(/^bytes=(\d*)-(\d*)$/i);
+  const headers = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes' };
+  let start = 0;
+  let end = size - 1;
+  if (range) {
+    start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    if (range[1] && range[2]) end = Math.min(end, Number(range[2]));
+    if (start > end) {
+      res.writeHead(416, { 'Content-Range': `bytes */${size}` });
+      return res.end();
+    }
+    headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  }
+  res.writeHead(range ? 206 : 200, { ...headers, 'Content-Length': end - start + 1 });
+  if (req.method === 'HEAD') return res.end();
+  await pipeline(createReadStream(target, { start, end }), res);
+}
+
 const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.ico':'image/x-icon' };
 async function staticFile(req, res, pathname) {
   const target = path.resolve(publicDir, `.${pathname === '/' ? '/index.html' : pathname}`);
   if (!target.startsWith(`${publicDir}${path.sep}`)) return fail(res, 403, 'Đường dẫn không hợp lệ.');
+  if (pathname === '/assets/ufoligo.mp4') {
+    try { await streamVideo(req, res, target); }
+    catch { if (!res.headersSent) fail(res, 404, 'Không tìm thấy video.'); }
+    return;
+  }
   if (!mime[path.extname(target)]) return fail(res, 404, 'Không tìm thấy.');
   try {
     const bytes = await readFile(target);

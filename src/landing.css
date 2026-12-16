@@ -203,13 +203,13 @@ main { overflow: clip; }
 .prints { position: absolute; inset: 0; user-select: none; touch-action: pan-y pinch-zoom; }
 .album-page, .print {
   position: absolute;
+  border-radius: 5px;
+}
+.album-page {
   width: 65%;
   height: 88%;
   left: 24%;
   top: 6%;
-  border-radius: 5px;
-}
-.album-page {
   background-color: #d8d0fd;
   background-image: linear-gradient(#ffffff6e 1px, transparent 1px), linear-gradient(90deg, #ffffff6e 1px, transparent 1px);
   background-size: 4cqw 4cqw;
@@ -217,22 +217,18 @@ main { overflow: clip; }
   transform: translate(-6%, -1%) rotate(-4deg);
 }
 .print {
-  padding: 2.15% 2.15% 8.5%;
+  width: 81%;
+  height: 70%;
+  left: 12%;
+  top: 8%;
+  padding: 2.15% 2.15% 7.5%;
   box-shadow: 0 2px 4px #3832591c, 0 16px 40px #31305b26;
   background: #fff;
   opacity: 0;
   transform: scale(.88);
   transition: transform .55s cubic-bezier(.2,.75,.2,1), opacity .28s;
 }
-.print-landscape {
-  width: 81%;
-  height: 70%;
-  left: 12%;
-  top: 8%;
-  padding-bottom: 7.5%;
-}
-.print[data-position="1"] { transform: translate(-23%, 5%) rotate(-13deg) scale(.88); opacity: 1; }
-.print-landscape[data-position="1"] { transform: translate(-13%, 10%) rotate(-11deg) scale(.9); }
+.print[data-position="1"] { transform: translate(-13%, 10%) rotate(-11deg) scale(.9); opacity: 1; }
 .print[data-position="0"] { z-index: 1; opacity: 1; transform: translate(3%, 0) rotate(6deg); }
 .print img {
   display: block;
@@ -242,6 +238,8 @@ main { overflow: clip; }
   height: 100%;
   border-radius: 2px;
 }
+/* Crop the ceiling so the progress card clears the front row. */
+.print img[src$="/ulis-training.jpg"] { object-position: center bottom; }
 .print::after {
   content: '';
   position: absolute;

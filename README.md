@@ -60,7 +60,8 @@ Trên Render, máy chủ chấp nhận thêm đúng nguồn `https://ufoligo.ver
 - `src/reviews.js`: biểu mẫu đánh giá và danh sách nhận xét thật.
 - `src/style.css`, `src/refine.css`, `src/portal.css`, `src/visual.css`: hệ thiết kế và responsive.
 - `assets/ufoligo-logo.png`: logo người dùng cung cấp.
-- Album giới thiệu gồm ảnh ghi chép, lớp học, nhóm sinh viên và chuyến tham quan LG Display. [Tài liệu hình minh họa](docs/artwork.md) ghi lại ảnh tạo bằng AI và hai nền đầu, cuối trang.
+- Album giới thiệu gồm ảnh lớp học, buổi tập huấn, nhóm sinh viên và chuyến tham quan LG Display. [Tài liệu hình minh họa](docs/artwork.md) ghi lại ảnh tạo bằng AI và hai nền đầu, cuối trang.
+- Mục Về chúng tôi phát `assets/ufoligo.mp4` khi người xem nhấn phát. Ảnh bìa `assets/ufoligo-poster.jpg` lấy từ giây 4,4 của video.
 - `server/server.mjs`, `server/auth.mjs`, `server/db.mjs`: API, phiên đăng nhập và SQLite.
 - `tests/server.test.mjs`: kiểm tra xác thực, lưu tiến trình, tải tệp, đánh giá và cách ly tài khoản.
 - `tests/origin.test.mjs` kiểm tra đăng ký, đăng nhập và cookie qua máy chủ trung gian, cùng các trường hợp từ chối nguồn lạ.
@@ -69,7 +70,7 @@ Trên Render, máy chủ chấp nhận thêm đúng nguồn `https://ufoligo.ver
 
 ## Nội dung và giới hạn
 
-Ảnh A2–A4 do người dùng cung cấp. Ảnh [ghi chép](https://www.pexels.com/photo/student-doing-her-homework-6929275/) ở A1 và hai ảnh cũ [bàn học](https://www.pexels.com/photo/student-studying-on-a-wooden-table-5588404/), [học nhóm](https://www.pexels.com/photo/a-group-of-students-sitting-in-a-library-and-studying-16420457/) trong thư mục `assets/` lấy từ Pexels theo [giấy phép Pexels](https://www.pexels.com/license/). Tiến độ mẫu trong album chỉ dùng để minh họa.
+Ảnh A1–A4 và video giới thiệu do người dùng cung cấp. Ba ảnh cũ [ghi chép](https://www.pexels.com/photo/student-doing-her-homework-6929275/), [bàn học](https://www.pexels.com/photo/student-studying-on-a-wooden-table-5588404/), [học nhóm](https://www.pexels.com/photo/a-group-of-students-sitting-in-a-library-and-studying-16420457/) trong thư mục `assets/` lấy từ Pexels theo [giấy phép Pexels](https://www.pexels.com/license/). Tiến độ mẫu trong album chỉ dùng để minh họa.
 
 Các ngưỡng A1–A4, điểm thưởng B1–B4 và số liệu khảo sát lấy từ [khảo sát và nội dung dự án](https://docs.google.com/document/d/1c_dfugwYdInRedher2qWnOspKT758nPCRJIq0XkZUfA/edit) và [đề xuất dự án](https://docs.google.com/document/d/1YH4l4Dmdha00_ucZOybG9P81FWchsQh7ZB1uHnjY6y8/edit). Nội dung của file HTML tham khảo không được dùng làm nguồn quy định vì cách gán A1–A4 trong đó khác tài liệu dự án. Tiến độ chỉ là tự theo dõi; cần đối chiếu quy định và xét duyệt chính thức của ULIS.
 

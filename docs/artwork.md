@@ -2,7 +2,7 @@
 
 Bốn hình dưới đây được tạo bằng công cụ imagegen tích hợp và xuất thành JPEG cho web. Khuôn viên trường và nhân vật là hình minh họa giả định. Ảnh thành viên trong mục Về chúng tôi được lưu riêng.
 
-Mỗi mục ghi lại đường dẫn đến tệp ảnh và nguyên văn yêu cầu đã dùng để tạo ảnh. Album giới thiệu hiện dùng ảnh do người dùng cung cấp cho A2–A4.
+Mỗi mục ghi lại đường dẫn đến tệp ảnh và nguyên văn yêu cầu đã dùng để tạo ảnh. Album giới thiệu hiện dùng ảnh do người dùng cung cấp cho A1–A4.
 
 ## Nền giấy và bóng lá đầu trang
 
