@@ -60,8 +60,8 @@ Trên Render, máy chủ chấp nhận thêm đúng nguồn `https://ufoligo.ver
 - `src/reviews.js`: biểu mẫu đánh giá và danh sách nhận xét thật.
 - `src/style.css`, `src/refine.css`, `src/portal.css`, `src/visual.css`: hệ thiết kế và responsive.
 - `assets/ufoligo-logo.png`: logo người dùng cung cấp.
-- Album giới thiệu gồm ảnh lớp học, buổi tập huấn, nhóm sinh viên và chuyến tham quan LG Display. [Tài liệu hình minh họa](docs/artwork.md) ghi lại ảnh tạo bằng AI và hai nền đầu, cuối trang.
-- Mục Về chúng tôi phát `assets/ufoligo.mp4` khi người xem nhấn phát. Ảnh bìa `assets/ufoligo-poster.jpg` lấy từ giây 4,4 của video.
+- Album giới thiệu mở ở A4 với ảnh chuyến tham quan LG Display. A1–A3 lần lượt là ảnh lớp học, buổi tập huấn và nhóm sinh viên. [Tài liệu hình minh họa](docs/artwork.md) ghi lại ảnh tạo bằng AI và hai nền đầu, cuối trang.
+- Video trong mục Về chúng tôi tự phát không tiếng khi ít nhất một nửa khung hình hiện trên màn hình. Video tạm dừng khi cuộn qua hoặc chuyển sang thẻ khác và phát tiếp khi quay lại, trừ khi người xem đã bấm dừng. Nút phát vẫn hiện nếu trình duyệt chặn tự phát hoặc người xem bật chế độ giảm chuyển động. Ảnh bìa `assets/ufoligo-poster.jpg` lấy từ giây 4,4 của `assets/ufoligo.mp4`.
 - `server/server.mjs`, `server/auth.mjs`, `server/db.mjs`: API, phiên đăng nhập và SQLite.
 - `tests/server.test.mjs`: kiểm tra xác thực, lưu tiến trình, tải tệp, đánh giá và cách ly tài khoản.
 - `tests/origin.test.mjs` kiểm tra đăng ký, đăng nhập và cookie qua máy chủ trung gian, cùng các trường hợp từ chối nguồn lạ.

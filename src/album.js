@@ -8,7 +8,7 @@ const examples = {
 
 export function initAlbum(criteria) {
   const album = document.querySelector('.hero-album');
-  let current = 1;
+  let current = criteria.findIndex(({ id }) => id === 'A4');
   album.innerHTML = `
     <div class="prints">
       <div class="album-page" aria-hidden="true"></div>

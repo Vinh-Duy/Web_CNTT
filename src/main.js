@@ -159,7 +159,7 @@ document.querySelector('#app').innerHTML = `
           <p class="about-lead">Bảy thành viên Nhóm 127 cùng xây dựng UfoliGo trong học phần Công nghệ thông tin và truyền thông. Tụi mình muốn giúp sinh viên ULIS theo dõi hồ sơ năng lực ngay từ năm nhất.</p>
         </div>
         <div class="about-video">
-          <video id="about-film" playsinline preload="none" width="1920" height="1080"
+          <video id="about-film" muted playsinline preload="none" width="1920" height="1080"
                  aria-label="Giới thiệu dự án UfoliGo của Nhóm 127" poster="/assets/ufoligo-poster.jpg" src="/assets/ufoligo.mp4">
             <a href="/assets/ufoligo.mp4">Xem video giới thiệu UfoliGo</a>
           </video>
@@ -481,16 +481,58 @@ initPortal(criteria);
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 initVoices(document.querySelector('.voice-carousel'), motionPreference);
 
-const aboutFilm = document.querySelector('#about-film');
-const playFilm = document.querySelector('.about-play');
-playFilm.addEventListener('click', () => {
-  playFilm.hidden = true;
-  aboutFilm.controls = true;
-  aboutFilm.focus({ preventScroll: true });
-  aboutFilm.play().catch(error => {
-    if (error.name !== 'AbortError') document.querySelector('.about-fallback').hidden = false;
-  });
-});
+function initAboutFilm() {
+  const film = document.querySelector('#about-film');
+  const button = document.querySelector('.about-play');
+  let inView = false;
+  let shouldAutoplay = true;
+
+  function play(manual) {
+    shouldAutoplay = false;
+    button.hidden = true;
+    film.controls = true;
+    if (manual) {
+      film.muted = false;
+      film.focus({ preventScroll: true });
+    }
+    film.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      if (!manual && error.name === 'NotAllowedError') {
+        film.controls = false;
+        button.hidden = false;
+      } else {
+        document.querySelector('.about-fallback').hidden = false;
+      }
+    });
+  }
+
+  button.addEventListener('click', () => play(true));
+  if (!('IntersectionObserver' in window)) return;
+
+  function syncPlayback() {
+    if (!inView || document.hidden) {
+      // Resume only when we paused the film, never after a manual pause or the end.
+      if (!film.paused) {
+        film.pause();
+        shouldAutoplay = true;
+      }
+    } else if (shouldAutoplay && !motionPreference.matches) {
+      play(false);
+    }
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    for (const { intersectionRatio } of entries) {
+      if (intersectionRatio >= .5) inView = true;
+      else if (intersectionRatio < .1) inView = false;
+      else if (film.preload === 'none' && !motionPreference.matches) film.preload = 'metadata';
+    }
+    syncPlayback();
+  }, { threshold: [.1, .5] });
+  observer.observe(film);
+  document.addEventListener('visibilitychange', syncPlayback);
+}
+initAboutFilm();
 
 const photoViewer = document.querySelector('.photo-viewer');
 const portraits = [...document.querySelectorAll('.team-print')];
