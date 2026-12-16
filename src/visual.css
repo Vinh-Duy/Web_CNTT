@@ -1,5 +1,5 @@
 :root{--paper:#fefdf9;--ink:#272953;--muted:#5b6083;--line:#d9d7e9;--accent:#555db6;--dark:#333775;--shell:1340px;background:var(--paper);color:var(--ink)}
-body{background:var(--paper)}em{color:#6866c4}.brand img{display:block;width:184px;height:auto;mix-blend-mode:multiply}.desktop-nav{color:#4f557a}.header-account .header-cta{border-color:#6866c4;color:#464b9e}.header-account .header-login{color:var(--ink)}
+body{background:var(--paper)}em{color:#6866c4}.desktop-nav{color:#4f557a}.header-account .header-cta{border-color:#6866c4;color:#464b9e}.header-account .header-login{color:var(--ink)}
 .eyebrow{color:#5d6096}.eyebrow-line{background:#838bcc}
 .button-dark{background:#454b9e!important;color:#fff!important}.button-dark:hover,.small-button:hover{background:#333775!important}.text-link,.features-link{color:#444987}.signal{background:#333775!important}.signal h2 em{color:#c7f3f6!important}.signal-right>p{color:#dfdff5!important}.survey-facts strong{color:#333775}.survey-facts strong span,.survey-bars strong{color:#676cc4}.survey-bars i{background:#e6e7f4}.survey-bars i::after{background:#737ac3;transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.survey-bars>div.reveal:not(.is-visible) i::after{transform:scaleX(0)}
 .experience {
@@ -12,8 +12,7 @@ body{background:var(--paper)}em{color:#6866c4}.brand img{display:block;width:184
 .guest-auth{margin-top:110px;scroll-margin-top:30px}.guest-auth-heading{max-width:680px;margin-bottom:30px}.guest-auth-heading h3{font-size:clamp(2.3rem,4vw,4.4rem);letter-spacing:-.07em;line-height:1.13;margin:10px 0}.guest-auth-heading p{color:var(--muted);line-height:1.7}.portal-footnote{color:#6e7193}
 .footer-logo{display:block;width:230px;max-width:100%;background:#fff;padding:7px 10px}.footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.footer-contact span{font-size:11px;letter-spacing:.16em;color:#c7c9ed;margin-bottom:9px}.footer-contact a{font-size:clamp(1rem,1.7vw,1.5rem);letter-spacing:-.04em}.footer-contact a:hover{color:#c7f3f6}.footer-top p{color:#d5d6f1!important}.footer-bottom a{border:0}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.reveal.is-visible{opacity:1;transform:none}
-@media(max-width:980px){.brand img{width:155px}}
-@media(max-width:760px){.brand img{width:130px}.footer-top{flex-direction:column;align-items:flex-start;gap:40px}.footer-contact a{font-size:18px}.guest-auth{margin-top:75px}}
+@media(max-width:760px){.footer-top{flex-direction:column;align-items:flex-start;gap:40px}.footer-contact a{font-size:18px}.guest-auth{margin-top:75px}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.survey-bars i::after{transform:none!important}}
 /* Compact footer identity and longer, easier-to-read stories. */
 .footer-logo{width:138px;padding:4px 6px}.footer-top{align-items:start}.footer-top p{margin-top:12px}
@@ -438,11 +437,11 @@ img.mock-file-icon { display: block; object-fit: cover; }
   background: linear-gradient(115deg, rgb(249 248 255 / .75), rgb(239 237 254 / .66) 45%, rgb(241 250 255 / .52));
 }
 
-.survey :is(.survey-facts, .survey-facts > div, .survey-bars > div, .survey-source) {
+.survey :is(.survey-facts, .survey-facts > div, .survey-bars > div) {
   border-color: rgb(72 73 128 / .25);
 }
 
-.survey :is(.survey-facts p, .survey-demand p, .survey-demand .workspace-kicker, .survey-source, .section-intro > p) {
+.survey :is(.survey-facts p, .survey-demand p, .survey-demand .workspace-kicker, .section-intro > p) {
   color: #4c5171;
 }
 
@@ -1144,7 +1143,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .bonus { margin-top: clamp(50px, 5vw, 82px); }
 .survey-facts strong b { font-weight: inherit; }
 .survey-facts strong { font-variant-numeric: tabular-nums; letter-spacing: -.065em; }
-.survey-source { font-size: 13px; }
 .faq-list, .faq-list details { border-color: #c5c4db; }
 .faq-list details { padding: 0; }
 .faq-list summary { padding: 24px 49px 24px 0; line-height: 1.5; }
@@ -1183,7 +1181,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .experience-intro h2 { font-size: clamp(2rem, 9vw, 3.2rem); }
   .experience-intro > p { font-size: 14px; }
   .experience-intro { margin-bottom: 23px; }
-  .survey-source { font-size: 12px; }
   .closing-actions { gap: 19px; }
   .criterion { grid-template-columns: 38px minmax(0, 1fr); gap: 12px; }
   .criteria-list .criterion-code { font-size: 16px; padding: 5px; width: 38px; text-align: center; border-radius: 8px; }

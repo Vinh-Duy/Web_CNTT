@@ -49,7 +49,7 @@
 .survey-facts strong { display: block; font-size: clamp(3.7rem,6.1vw,6.6rem); font-weight: 600; letter-spacing: -.1em; line-height: 1; color: var(--dark); }
 .survey-facts strong span { color: var(--accent); font-size: .45em; letter-spacing: -.05em; margin-left: 5px; }
 .survey-facts p { max-width: 290px; margin: 17px 0 0; font-size: 14px; line-height: 1.65; color: #5d6d64; }
-.survey-demand { display: grid; grid-template-columns: .75fr 1.2fr; gap: 10vw; padding-block: 72px 38px; }
+.survey-demand { display: grid; grid-template-columns: .75fr 1.2fr; gap: 10vw; padding-top: 72px; }
 .survey-demand h3 { max-width: 450px; margin: 15px 0 17px; font-size: clamp(2rem,3vw,3.3rem); line-height: 1.2; letter-spacing: -.065em; }
 .survey-demand p { max-width: 380px; color: #697a70; font-size: 13px; line-height: 1.8; }
 .survey-bars > div { display: grid; grid-template-columns: 1fr auto; gap: 12px 18px; padding: 17px 0; border-bottom: 1px solid #c2cec4; }
@@ -57,8 +57,6 @@
 .survey-bars strong { color: var(--accent); font-size: 20px; letter-spacing: -.05em; }
 .survey-bars i { position: relative; grid-column: 1 / -1; display: block; height: 5px; background: #dae2d9; }
 .survey-bars i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--bar); background: var(--dark); }
-.survey-source { margin: 0; padding-top: 20px; border-top: 1px solid #d0d8d0; color: #718078; font-size: 11px; line-height: 1.7; }
-.survey-source a { color: var(--dark); text-decoration: underline; text-underline-offset: 3px; }
 .faq h2 { font-size: clamp(2.8rem,4.4vw,5.3rem); line-height: 1.2; letter-spacing: -.075em; margin: 24px 0; }
 .faq { display: grid; grid-template-columns: .8fr 1fr; gap: 10vw; }
 .faq-list { border-top: 1px solid #9ea9a2; }
@@ -86,7 +84,7 @@
   .survey-facts > div:last-child { border-bottom: 0; }
   .survey-facts strong { font-size: 4.2rem; }
   .survey-facts p { margin-top: 8px; }
-  .survey-demand { padding-block: 49px 30px; }
+  .survey-demand { padding-top: 49px; }
   .survey-bars { margin-top: 29px; }
   .header-account { margin-left: auto; margin-right: 5px; }
   .header-account .header-login { font-size: 12px; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
