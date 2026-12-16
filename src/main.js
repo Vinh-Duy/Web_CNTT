@@ -151,19 +151,36 @@ document.querySelector('#app').innerHTML = `
 
     <section class="about section-pad" id="ve-chung-toi" aria-labelledby="about-heading">
       <div class="shell about-grid">
-        <div class="about-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> Dự án của Nhóm 127 · ULIS</p>
+        <div class="about-intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Nhóm 127 · ULIS</p>
           <h2 id="about-heading">Về <em>chúng tôi.</em></h2>
-          <p class="about-lead">UfoliGo là dự án của Nhóm 127 trong học phần Công nghệ thông tin và truyền thông. Tụi mình muốn sinh viên ULIS có một nơi dễ dùng để ghi lại hoạt động và theo dõi hồ sơ năng lực ngay từ năm nhất.</p>
-          <div class="about-points">
-            <article><span aria-hidden="true">01</span><div><h3>Sứ mệnh</h3><p>Giữ những trải nghiệm và minh chứng của sinh viên ở đúng chỗ, để công sức trong suốt thời gian học không bị thất lạc.</p></div></article>
-            <article><span aria-hidden="true">02</span><div><h3>Mục tiêu</h3><p>Biến các tiêu chí A1–A4 thành một lộ trình dễ theo dõi: đã có gì, còn thiếu gì và khi nào cần bổ sung.</p></div></article>
-            <article><span aria-hidden="true">03</span><div><h3>Đội ngũ</h3><p>Bảy thành viên cùng nghiên cứu, thiết kế và xây dựng UfoliGo. <a href="#thanh-vien">Xem nhóm thực hiện ↗</a></p></div></article>
-          </div>
+          <p class="about-lead">Bảy thành viên Nhóm 127 cùng xây dựng UfoliGo trong học phần Công nghệ thông tin và truyền thông. Tụi mình muốn giúp sinh viên ULIS theo dõi hồ sơ năng lực ngay từ năm nhất.</p>
         </div>
         <figure class="about-photo">
-          <img src="/assets/about-study-tools.jpg" alt="Sổ tay, bút, thước và giấy ghi chú tông tím xanh trên bàn học" width="1122" height="1402" loading="lazy" decoding="async">
+          <img src="/assets/ulis-training.jpg" alt="Thầy cô và sinh viên ULIS chụp ảnh tập thể trước sân khấu hội trường" width="1024" height="768" loading="lazy" decoding="async">
+          <figcaption>
+            <svg class="about-camera" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 11Q3 8 6 8L11 8 14 3 23 3 26 8 31 8Q34 8 34 11L33 26Q33 29 30 29L6 29Q2 29 2 26Z" fill="#e5dffd"/>
+              <circle cx="18" cy="18" r="6.5" fill="#fff"/><path d="M28 12h1M15 18q0-2 2-3"/>
+            </svg>
+            <span>Chương trình tập huấn, trải nghiệm dành cho sinh viên tiêu biểu ULIS</span>
+            <button class="about-expand" type="button" aria-haspopup="dialog" aria-label="Xem ảnh tập thể ULIS kích thước đầy đủ">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+                <path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5"/>
+              </svg>
+            </button>
+          </figcaption>
         </figure>
+        <div class="about-points">
+          <article><span aria-hidden="true">01</span><div><h3>Sứ mệnh</h3><p>Giúp bạn lưu giữ từng dấu mốc thời sinh viên, từ tấm ảnh đầu tiên ở câu lạc bộ đến giấy xác nhận thực tập.</p></div></article>
+          <article><span aria-hidden="true">02</span><div><h3>Mục tiêu</h3><p>Với mỗi tiêu chí A1–A4, bạn biết mình đã có minh chứng nào, còn thiếu gì và khi nào cần bổ sung.</p></div></article>
+          <a class="about-team" href="#thanh-vien">
+            <span class="about-faces" aria-hidden="true">
+              ${teamMembers.map(({ photo }) => `<span><img class="portrait-${photo}" src="/assets/team/${photo}.webp" alt="" loading="lazy" decoding="async"></span>`).join('')}
+            </span>
+            Gặp gỡ Nhóm 127 <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -306,15 +323,6 @@ document.querySelector('#app').innerHTML = `
             </li>`).join('')}
         </ul>
       </div>
-      <dialog class="team-viewer" aria-labelledby="team-viewer-name">
-        <button type="button" data-close aria-label="Đóng ảnh" autofocus>×</button>
-        <img alt="">
-        <div class="viewer-controls">
-          <button type="button" data-step="-1" aria-label="Ảnh trước">←</button>
-          <p id="team-viewer-name" aria-live="polite"></p>
-          <button type="button" data-step="1" aria-label="Ảnh tiếp theo">→</button>
-        </div>
-      </dialog>
     </section>
     <section class="closing" aria-labelledby="closing-heading">
       <img class="campus-panorama" src="/assets/campus-evening.jpg" width="1774" height="887" alt="" loading="lazy" decoding="async">
@@ -348,6 +356,15 @@ document.querySelector('#app').innerHTML = `
     <a href="mailto:callmevtruynh@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>callmevtruynh@gmail.com</a>
     <a href="tel:+84335902966"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 16.7v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.3 4.7a2 2 0 0 1 2-2.2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.3 10a16 16 0 0 0 5.7 5.7l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.4 2Z"/></svg>0335 902 966</a>
     <a href="https://www.facebook.com/share/1EGnkZcdJr/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.4H16l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.3-.1-2.4 0-4 1.5-4 4.2v2H7.5v3h2.7V21z"/></svg>Facebook</a></div><div class="footer-nav"><span>KHÁM PHÁ</span><a href="#tieu-chi">Tiêu chí A1–A4</a><a href="#phan-hoi">Góc sinh viên</a><a href="#thanh-vien">Nhóm thực hiện</a></div></div><div class="shell footer-bottom"><span>© 2026 UfoliGo · Nhóm 127 · ULIS</span><a href="#top">Lên đầu trang ↑</a></div></footer>
+  <dialog class="photo-viewer" aria-labelledby="photo-viewer-name">
+    <button type="button" data-close aria-label="Đóng ảnh" autofocus>×</button>
+    <img alt="">
+    <div class="viewer-controls">
+      <button type="button" data-step="-1" aria-label="Ảnh trước">←</button>
+      <p id="photo-viewer-name" aria-live="polite"></p>
+      <button type="button" data-step="1" aria-label="Ảnh tiếp theo">→</button>
+    </div>
+  </dialog>
   <dialog id="evidence-dialog" class="evidence-dialog" aria-labelledby="dialog-heading"></dialog>
 `;
 
@@ -481,30 +498,43 @@ voiceTrack.addEventListener('scroll', () => {
   }, 120);
 }, { passive: true });
 
-const teamViewer = document.querySelector('.team-viewer');
+const photoViewer = document.querySelector('.photo-viewer');
 const portraits = [...document.querySelectorAll('.team-print')];
-let portraitIndex = 0;
+let portraitIndex = null;
+
+function showPhoto(image, caption, index = null) {
+  portraitIndex = index;
+  const fullPhoto = photoViewer.querySelector('img');
+  fullPhoto.src = image.src;
+  fullPhoto.alt = image.alt;
+  photoViewer.querySelector('p').textContent = caption;
+  photoViewer.querySelectorAll('[data-step]').forEach(button => {
+    button.hidden = portraitIndex === null;
+  });
+  if (!photoViewer.open) photoViewer.showModal();
+}
+
+document.querySelector('.about-expand').addEventListener('click', () => {
+  const figure = document.querySelector('.about-photo');
+  showPhoto(figure.querySelector('img'), figure.querySelector('figcaption span').textContent);
+});
 
 function showPortrait(index) {
-  portraitIndex = (index + portraits.length) % portraits.length;
-  const portrait = portraits[portraitIndex];
-  teamViewer.querySelector('img').src = portrait.querySelector('img').src;
-  teamViewer.querySelector('p').textContent = portrait.querySelector('.team-name').textContent;
+  const current = (index + portraits.length) % portraits.length;
+  const portrait = portraits[current];
+  showPhoto(portrait.querySelector('img'), portrait.querySelector('.team-name').textContent, current);
 }
 
 portraits.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    showPortrait(index);
-    teamViewer.showModal();
-  });
+  button.addEventListener('click', () => showPortrait(index));
 });
-teamViewer.addEventListener('click', event => {
+photoViewer.addEventListener('click', event => {
   const button = event.target.closest('button');
-  if (event.target === teamViewer || button?.hasAttribute('data-close')) teamViewer.close();
-  else if (button) showPortrait(portraitIndex + Number(button.dataset.step));
+  if (event.target === photoViewer || button?.hasAttribute('data-close')) photoViewer.close();
+  else if (portraitIndex !== null && button?.hasAttribute('data-step')) showPortrait(portraitIndex + Number(button.dataset.step));
 });
-teamViewer.addEventListener('keydown', event => {
-  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+photoViewer.addEventListener('keydown', event => {
+  if (portraitIndex === null || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
   event.preventDefault();
   showPortrait(portraitIndex + (event.key === 'ArrowRight' ? 1 : -1));
 });
