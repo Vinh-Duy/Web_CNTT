@@ -30,6 +30,7 @@ const teamMembers = [
   { name: 'Lành Phúc Trọng', photo: 'cafe' },
   { name: 'Nguyễn Thảo Trâm', photo: 'closeup' }
 ];
+const teamAlbum = [...teamMembers.slice(0, 3), teamLeader, ...teamMembers.slice(3)];
 
 const studentStories = [
   { name: 'Vũ Huy Long', photo: 'vu-huy-long', quote: 'Trước đây mỗi lần cần tổng hợp hoạt động, mình phải tìm lại ảnh trong điện thoại rồi dò xem giấy chứng nhận nằm ở thư mục nào. Nếu ghi ngay sau khi tham gia, đến cuối kỳ chỉ cần mở hồ sơ ra kiểm tra phần còn thiếu. Cảm giác chủ động hơn nhiều.' },
@@ -327,17 +328,12 @@ document.querySelector('#app').innerHTML = `
           <h2 id="team-heading">Những người <em>đứng sau UfoliGo.</em></h2>
         </div>
         <ul class="team-album" role="list">
-          ${[...teamMembers, teamLeader].map(({ name, photo, role }, i) => `
+          ${teamAlbum.map(({ name, photo, role }, i) => `
             <li class="team-card${role ? ' team-leader' : ''}" style="--index:${i}">
               <button type="button" class="team-print" aria-haspopup="dialog" aria-label="Xem ảnh ${name}${role ? ' · ' + role : ''}">
                 <span class="team-photo"><img class="portrait-${photo}" src="/assets/team/${photo}.webp" alt="" loading="lazy" decoding="async"></span>
                 ${role ? `
-                  <span class="leader-badge">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-                      <path d="m3 6 5 5 4-8 4 8 5-5-2 11H5L3 6Zm3 15h12" fill="#fff4b8"/>
-                    </svg>
-                    ${role}
-                  </span>
+                  <span class="leader-badge">${role}</span>
                   <svg class="leader-stars" viewBox="0 0 74 80" aria-hidden="true">
                     <path d="M31 15Q33 40 55 44Q33 47 31 73Q28 47 6 44Q28 40 31 15Z" fill="#ffdc72" stroke="#544092" stroke-width="3" stroke-linejoin="round"/>
                     <path d="M59 1Q60 15 73 17Q60 19 59 34Q57 19 45 17Q57 15 59 1Z" fill="#7967c3"/>
