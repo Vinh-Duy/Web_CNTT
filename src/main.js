@@ -1,5 +1,6 @@
 import { initAlbum } from './album.js';
 import { initPortal } from './portal.js';
+import { initVoices } from './voices.js';
 
 const criteria = [
   { id: 'A1', number: '04', unit: 'minh chứng', title: 'Kỹ năng bổ trợ', detail: 'Khóa học, hội thảo hoặc tọa đàm giúp mở rộng kỹ năng ngoài chương trình học.', short: 'Khóa học & hội thảo', target: 4 },
@@ -263,15 +264,27 @@ document.querySelector('#app').innerHTML = `
           <div><p class="eyebrow"><span class="eyebrow-line"></span> Góc sinh viên</p><h2 id="voices-heading">Nhẹ đầu hơn<br><em>mỗi kỳ nộp hồ sơ.</em></h2></div>
           <p>Cùng nghe năm sinh viên ULIS chia sẻ cách lưu minh chứng và theo dõi tiến độ. <a href="#danh-gia">Xem thêm đánh giá</a></p>
         </div>
-        <div class="voice-carousel">
+        <div class="voice-carousel" role="group" aria-label="Lời chia sẻ của sinh viên">
           <div class="voice-controls">
-            <span class="voice-position" aria-live="polite" aria-label="Lời chia sẻ 1 trên 5">01 <span>/ 05</span></span>
-            <div class="voice-actions">
-              <button class="voice-step" type="button" data-voice-step="-1" aria-controls="voice-track" aria-label="Lời chia sẻ trước" aria-disabled="true">←</button>
-              <button class="voice-step" type="button" data-voice-step="1" aria-controls="voice-track" aria-label="Lời chia sẻ tiếp theo">→</button>
+            <span class="voice-position" aria-hidden="true"><b>01</b> / ${String(studentStories.length).padStart(2, '0')}</span>
+            <div class="voice-progress" aria-hidden="true">
+              ${studentStories.map(() => '<span></span>').join('')}
             </div>
+            <button class="voice-toggle" type="button" aria-controls="voice-track" aria-label="Tạm dừng tự chuyển">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path class="voice-pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+                <path class="voice-play" d="M6 3l15 9-15 9z"/>
+              </svg>
+            </button>
+            <span class="sr-only" role="status"></span>
           </div>
-          <div class="voice-grid" id="voice-track" role="region" tabindex="0" aria-label="Năm lời chia sẻ của sinh viên">
+          <button class="voice-step" type="button" data-voice-step="-1" aria-controls="voice-track" aria-label="Lời chia sẻ trước">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <button class="voice-step" type="button" data-voice-step="1" aria-controls="voice-track" aria-label="Lời chia sẻ tiếp theo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <div class="voice-grid" id="voice-track" role="region" tabindex="0" aria-label="Dùng phím mũi tên trái hoặc phải để chuyển lời chia sẻ">
             ${studentStories.map(({ name, photo, quote }) => `
               <article class="voice-card">
                 <span class="voice-mark" aria-hidden="true">“</span>
@@ -456,47 +469,7 @@ featureTabs.forEach((tab, index) => {
 initPortal(criteria);
 
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-const voiceTrack = document.querySelector('#voice-track');
-const voiceCards = [...voiceTrack.querySelectorAll('.voice-card')];
-const voicePosition = document.querySelector('.voice-position');
-const voiceSteps = [...document.querySelectorAll('[data-voice-step]')];
-let voiceIndex = 0;
-let voiceSettleTimer;
-
-function renderVoicePosition(index) {
-  if (index === voiceIndex) return;
-  voiceIndex = index;
-  voicePosition.firstChild.textContent = `${String(index + 1).padStart(2, '0')} `;
-  voicePosition.setAttribute('aria-label', `Lời chia sẻ ${index + 1} trên ${voiceCards.length}`);
-  voiceSteps[0].setAttribute('aria-disabled', String(index === 0));
-  voiceSteps[1].setAttribute('aria-disabled', String(index === voiceCards.length - 1));
-}
-
-function stepVoice(direction) {
-  const next = Math.max(0, Math.min(voiceCards.length - 1, voiceIndex + direction));
-  if (next === voiceIndex) return;
-  clearTimeout(voiceSettleTimer);
-  voiceTrack.scrollTo({
-    left: voiceCards[next].offsetLeft - voiceCards[0].offsetLeft,
-    behavior: motionPreference.matches ? 'auto' : 'smooth',
-  });
-  renderVoicePosition(next);
-}
-
-voiceSteps.forEach(button => button.addEventListener('click', () => stepVoice(Number(button.dataset.voiceStep))));
-voiceTrack.addEventListener('keydown', event => {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-  event.preventDefault();
-  stepVoice(event.key === 'ArrowRight' ? 1 : -1);
-});
-voiceTrack.addEventListener('scroll', () => {
-  // Ignore intermediate positions when a smooth scroll crosses several cards.
-  clearTimeout(voiceSettleTimer);
-  voiceSettleTimer = setTimeout(() => {
-    const stepWidth = voiceCards[1].offsetLeft - voiceCards[0].offsetLeft;
-    if (stepWidth) renderVoicePosition(Math.min(voiceCards.length - 1, Math.max(0, Math.round(voiceTrack.scrollLeft / stepWidth))));
-  }, 120);
-}, { passive: true });
+initVoices(document.querySelector('.voice-carousel'), motionPreference);
 
 const photoViewer = document.querySelector('.photo-viewer');
 const portraits = [...document.querySelectorAll('.team-print')];

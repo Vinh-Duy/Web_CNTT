@@ -41,6 +41,7 @@ Trên Render, máy chủ chấp nhận thêm đúng nguồn `https://ufoligo.ver
 ## Tính năng hiện có
 
 - Album đầu trang cho phép chọn A1–A4 bằng nút, phím mũi tên hoặc vuốt ảnh. Số liệu ở đây là ví dụ. Nút **Dùng thử ngay** mở phần hồ sơ để bạn ghi hoạt động của mình.
+- Góc sinh viên tự chuyển lời chia sẻ sau 6 giây khi đang hiển thị. Bạn có thể tạm dừng, vuốt ngang hoặc dùng các nút mũi tên. Khi thiết bị bật chế độ giảm chuyển động, mục này chỉ tự chạy nếu bạn nhấn nút phát.
 - Trang giới thiệu có các mục riêng cho vấn đề, kết quả khảo sát 81 sinh viên, tiêu chí A1–A4, tính năng, lợi ích, cách dùng, hỏi đáp, 5 lời chia sẻ trong Góc sinh viên, thành viên và liên hệ. Số liệu khảo sát trên trang lấy từ tài liệu dự án, không dùng các tỷ lệ minh họa trong HTML tham khảo.
 - Có thể dùng thử thêm, sửa, xóa và theo dõi tiến độ ngay trên trình duyệt. Dữ liệu dùng thử nằm ở trình duyệt này; sau khi đăng nhập có thể nhập các mục vào tài khoản. Gắn tệp và xuất CSV cần tài khoản.
 - Đăng ký bằng họ tên, mã số sinh viên 8 chữ số, khoa, email và mật khẩu; đăng nhập bằng email và mật khẩu.
@@ -54,6 +55,7 @@ Trên Render, máy chủ chấp nhận thêm đúng nguồn `https://ufoligo.ver
 
 - `src/main.js`: nội dung học thuật và các mục giới thiệu.
 - `src/album.js` và `src/landing.css` điều khiển album mẫu và định dạng phần đầu trang.
+- `src/voices.js` điều khiển thứ tự và thời gian hiển thị lời chia sẻ trong Góc sinh viên.
 - `src/portal.js`: biểu mẫu tài khoản và giao diện hồ sơ.
 - `src/reviews.js`: biểu mẫu đánh giá và danh sách nhận xét thật.
 - `src/style.css`, `src/refine.css`, `src/portal.css`, `src/visual.css`: hệ thiết kế và responsive.
