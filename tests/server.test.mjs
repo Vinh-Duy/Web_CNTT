@@ -22,9 +22,13 @@ test('accounts persist evidence and isolate private files', async () => {
   });
   const post = (route, body, cookie = '') => request(route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, cookie);
   const alice = { name:'Sinh Viên Kiểm Thử', studentId:'25040001', faculty:'Ngôn ngữ và Văn hóa Anh', email:'alice@example.test', password:'correct-horse-2026' };
-  const bob = { name:'Sinh Viên Thứ Hai', studentId:'25040002', faculty:'Giáo dục và Quốc tế', email:'bob@example.test', password:'another-horse-2026' };
+  const newFaculty = 'Khoa Ngôn ngữ và Văn hóa Việt Nam và Đông Nam Á';
+  const oldFaculty = 'Ngôn ngữ và Văn hóa các nước Đông Nam Á';
+  const bob = { name:'Sinh Viên Thứ Hai', studentId:'25040002', faculty:newFaculty, email:'bob@example.test', password:'another-horse-2026' };
 
   try {
+    const { faculties } = await (await request('/api/config')).json();
+    assert.deepEqual(faculties.filter(name => name.includes('Đông Nam Á')), [newFaculty]);
     assert.deepEqual((await (await request('/api/reviews')).json()).items, []);
     assert.equal((await post('/api/reviews', { rating:5, comment:'Trang giúp mình theo dõi hồ sơ.' })).status, 401);
     const registered = await post('/api/auth/register', alice);
@@ -77,7 +81,15 @@ test('accounts persist evidence and isolate private files', async () => {
 
     const second = await post('/api/auth/register', bob);
     assert.equal(second.status, 201);
+    assert.equal((await second.json()).user.faculty, newFaculty);
     const bobCookie = second.headers.get('set-cookie').split(';')[0];
+    // Simulate a profile saved before the faculty was renamed.
+    const legacyDb = new DatabaseSync(path.join(dataDir, 'ufoligo.sqlite'));
+    legacyDb.prepare('UPDATE users SET faculty = ? WHERE email = ?').run(oldFaculty, bob.email);
+    legacyDb.close();
+    assert.equal((await (await request('/api/me', {}, bobCookie)).json()).user.faculty, newFaculty);
+    const login = await post('/api/auth/login', { email:bob.email, password:bob.password });
+    assert.equal((await login.json()).user.faculty, newFaculty);
     const bobReviews = await (await request('/api/reviews', {}, bobCookie)).json();
     assert.equal(bobReviews.mine, null);
     assert.equal(bobReviews.items[0].isMine, false);

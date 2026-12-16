@@ -41,7 +41,7 @@ Trên Render, máy chủ chấp nhận thêm đúng nguồn `https://ufoligo.ver
 ## Tính năng hiện có
 
 - Album đầu trang cho phép chọn A1–A4 bằng nút, phím mũi tên hoặc vuốt ảnh. Số liệu ở đây là ví dụ. Nút **Dùng thử ngay** mở phần hồ sơ để bạn ghi hoạt động của mình.
-- Trang giới thiệu có các mục riêng cho vấn đề, kết quả khảo sát 81 sinh viên, tiêu chí A1–A4, tính năng, lợi ích, cách dùng, hỏi đáp, 5 phản hồi minh họa, thành viên và liên hệ. Số liệu khảo sát trên trang lấy từ tài liệu dự án, không dùng các tỷ lệ minh họa trong HTML tham khảo.
+- Trang giới thiệu có các mục riêng cho vấn đề, kết quả khảo sát 81 sinh viên, tiêu chí A1–A4, tính năng, lợi ích, cách dùng, hỏi đáp, 5 lời chia sẻ trong Góc sinh viên, thành viên và liên hệ. Số liệu khảo sát trên trang lấy từ tài liệu dự án, không dùng các tỷ lệ minh họa trong HTML tham khảo.
 - Có thể dùng thử thêm, sửa, xóa và theo dõi tiến độ ngay trên trình duyệt. Dữ liệu dùng thử nằm ở trình duyệt này; sau khi đăng nhập có thể nhập các mục vào tài khoản. Gắn tệp và xuất CSV cần tài khoản.
 - Đăng ký bằng họ tên, mã số sinh viên 8 chữ số, khoa, email và mật khẩu; đăng nhập bằng email và mật khẩu.
 - Chỉ tài khoản đã đăng nhập mới gửi được đánh giá 1–5 sao và nhận xét. Mỗi tài khoản có một đánh giá, có thể cập nhật; nhận xét công khai không kèm tên hoặc email.

@@ -17,11 +17,14 @@ const publicOrigin = configuredOrigin(process.env.PUBLIC_ORIGIN || process.env.R
 // Vercel proxies /api to Render. The browser keeps the site's Origin, while
 // the server receives the backend Host. Only trust this specific frontend.
 const webOrigin = configuredOrigin(process.env.UFOLIGO_WEB_ORIGIN ?? (onRender ? 'https://ufoligo.vercel.app' : ''));
+const vietnamAndSoutheastAsia = 'Khoa Ngôn ngữ và Văn hóa Việt Nam và Đông Nam Á';
+// Older profiles and forms opened before the rename can still carry the old label.
+const facultyName = value => value === 'Ngôn ngữ và Văn hóa các nước Đông Nam Á' ? vietnamAndSoutheastAsia : value;
 const faculties = [
   'Ngôn ngữ và Văn hóa Anh', 'Ngôn ngữ và Văn hóa Pháp', 'Ngôn ngữ và Văn hóa Đức',
   'Ngôn ngữ và Văn hóa Trung Quốc', 'Ngôn ngữ và Văn hóa Nhật Bản',
   'Ngôn ngữ và Văn hóa Hàn Quốc', 'Ngôn ngữ và Văn hóa Nga',
-  'Ngôn ngữ và Văn hóa Ả Rập', 'Ngôn ngữ và Văn hóa các nước Đông Nam Á',
+  'Ngôn ngữ và Văn hóa Ả Rập', vietnamAndSoutheastAsia,
   'Giáo dục và Quốc tế'
 ];
 const attempts = new Map();
@@ -38,7 +41,7 @@ const validDate = value => {
   const parsed = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 };
-const publicUser = row => row && ({ id: row.id, name: row.name, studentId: row.studentId, faculty: row.faculty, email: row.email });
+const publicUser = row => row && ({ id: row.id, name: row.name, studentId: row.studentId, faculty: facultyName(row.faculty), email: row.email });
 const evidenceView = row => ({ id: row.id, title: row.title, criterion: row.criterion, organization: row.organization, occurredOn: row.occurred_on, dueOn: row.due_on, days: row.days, completed: !!row.completed, fileName: row.file_name, fileType: row.file_type, fileSize: row.file_size, createdAt: row.created_at });
 const reviewView = (row, userId) => ({ rating: row.rating, comment: row.comment, createdAt: row.created_at, updatedAt: row.updated_at, isMine: row.user_id === userId });
 
@@ -132,7 +135,7 @@ async function routeApi(req, res, pathname, secure) {
 
   if (pathname === '/api/auth/register' && method === 'POST') {
     const input = await bodyJson(req);
-    const name = text(input.name), studentId = text(input.studentId), faculty = text(input.faculty);
+    const name = text(input.name), studentId = text(input.studentId), faculty = facultyName(text(input.faculty));
     const email = text(input.email).toLowerCase(), password = String(input.password || '');
     if (rateLimited(`register:${req.socket.remoteAddress}:${email}`)) return fail(res, 429, 'Bạn đã thử quá nhiều lần. Vui lòng quay lại sau.');
     if (name.length < 2 || name.length > 100) return fail(res, 400, 'Họ tên cần từ 2 đến 100 ký tự.');

@@ -31,11 +31,11 @@ const teamMembers = [
 ];
 
 const studentStories = [
-  { name: 'Linh', quote: 'Trước đây mỗi lần cần tổng hợp hoạt động, mình phải tìm lại ảnh trong điện thoại rồi dò xem giấy chứng nhận nằm ở thư mục nào. Nếu ghi ngay sau khi tham gia, đến cuối kỳ chỉ cần mở hồ sơ ra kiểm tra phần còn thiếu. Cảm giác chủ động hơn nhiều.' },
-  { name: 'Minh', quote: 'Mình hay nhầm hoạt động này thuộc A1 hay A2, nên nhìn bốn nhóm tiêu chí đặt cạnh nhau khá dễ hiểu. Phần tiến độ không thay mình quyết định hồ sơ đã đạt hay chưa, nhưng giúp mình biết tuần này nên bổ sung nhóm nào trước.' },
-  { name: 'An', quote: 'Thứ mình cần nhất là một chỗ để ghi lại tên hoạt động, ngày tham gia và hạn nộp. Có những việc rất nhỏ, để vài tuần là quên. Nhìn danh sách theo thứ tự khiến việc chuẩn bị hồ sơ bớt rối hơn hẳn.' },
-  { name: 'Hà', quote: 'Mình thích việc có thể thử ghi vài minh chứng trước khi tạo tài khoản. Khi thấy cách sắp xếp hợp với mình rồi mới đăng ký để lưu lại. Cách đó thoải mái hơn, nhất là với người mới nghe tới A1–A4 lần đầu.' },
-  { name: 'Phương', quote: 'Phần thực tập thường là điều mình để sát hạn mới nghĩ tới. Thấy A4 đứng cùng các nhóm còn lại như một mốc riêng giúp mình nhớ rằng phải chuẩn bị số ngày làm việc từ sớm, thay vì chỉ chăm chăm gom giấy chứng nhận.' }
+  { name: 'Vũ Huy Long', photo: 'vu-huy-long', quote: 'Trước đây mỗi lần cần tổng hợp hoạt động, mình phải tìm lại ảnh trong điện thoại rồi dò xem giấy chứng nhận nằm ở thư mục nào. Nếu ghi ngay sau khi tham gia, đến cuối kỳ chỉ cần mở hồ sơ ra kiểm tra phần còn thiếu. Cảm giác chủ động hơn nhiều.' },
+  { name: 'Phạm Huyền Trang', photo: 'pham-huyen-trang', quote: 'Mình hay nhầm hoạt động này thuộc A1 hay A2, nên nhìn bốn nhóm tiêu chí đặt cạnh nhau khá dễ hiểu. Phần tiến độ không thay mình quyết định hồ sơ đã đạt hay chưa, nhưng giúp mình biết tuần này nên bổ sung nhóm nào trước.' },
+  { name: 'Nguyễn Khánh Hà', photo: 'nguyen-khanh-ha', quote: 'Thứ mình cần nhất là một chỗ để ghi lại tên hoạt động, ngày tham gia và hạn nộp. Có những việc rất nhỏ, để vài tuần là quên. Nhìn danh sách theo thứ tự khiến việc chuẩn bị hồ sơ bớt rối hơn hẳn.' },
+  { name: 'Khúc Phương Linh', photo: 'khuc-phuong-linh', quote: 'Mình thích việc có thể thử ghi vài minh chứng trước khi tạo tài khoản. Khi thấy cách sắp xếp hợp với mình rồi mới đăng ký để lưu lại. Cách đó thoải mái hơn, nhất là với người mới nghe tới A1–A4 lần đầu.' },
+  { name: 'Đỗ Thu An', photo: 'do-thu-an', quote: 'Phần thực tập thường là điều mình để sát hạn mới nghĩ tới. Thấy A4 đứng cùng các nhóm còn lại như một mốc riêng giúp mình nhớ rằng phải chuẩn bị số ngày làm việc từ sớm, thay vì chỉ chăm chăm gom giấy chứng nhận.' }
 ];
 
 const featureItems = [
@@ -243,7 +243,10 @@ document.querySelector('#app').innerHTML = `
 
     <section class="voices section-pad" id="phan-hoi" aria-labelledby="voices-heading">
       <div class="shell">
-        <div class="section-intro"><div><p class="eyebrow"><span class="eyebrow-line"></span> Góc sinh viên · Tình huống minh họa</p><h2 id="voices-heading">Nhẹ đầu hơn<br><em>mỗi kỳ nộp hồ sơ.</em></h2></div><p>Năm ví dụ dưới đây minh họa cách sinh viên có thể dùng UfoliGo. Xem <a href="#danh-gia">đánh giá thực tế</a> bên dưới.</p></div>
+        <div class="section-intro">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> Góc sinh viên</p><h2 id="voices-heading">Nhẹ đầu hơn<br><em>mỗi kỳ nộp hồ sơ.</em></h2></div>
+          <p>Cùng nghe năm sinh viên ULIS chia sẻ cách lưu minh chứng và theo dõi tiến độ. <a href="#danh-gia">Xem thêm đánh giá</a></p>
+        </div>
         <div class="voice-carousel">
           <div class="voice-controls">
             <span class="voice-position" aria-live="polite" aria-label="Lời chia sẻ 1 trên 5">01 <span>/ 05</span></span>
@@ -253,7 +256,7 @@ document.querySelector('#app').innerHTML = `
             </div>
           </div>
           <div class="voice-grid" id="voice-track" role="region" tabindex="0" aria-label="Năm lời chia sẻ của sinh viên">
-            ${studentStories.map(({ name, quote }) => `
+            ${studentStories.map(({ name, photo, quote }) => `
               <article class="voice-card">
                 <span class="voice-mark" aria-hidden="true">“</span>
                 <blockquote>${quote}</blockquote>
@@ -266,7 +269,9 @@ document.querySelector('#app').innerHTML = `
                   </svg>
                 </div>
                 <div class="voice-person">
-                  <span class="voice-avatar" aria-hidden="true">${name[0]}</span>
+                  <span class="voice-avatar">
+                    <img class="portrait-${photo}" src="/assets/students/${photo}.jpg" alt="" loading="lazy" decoding="async">
+                  </span>
                   <strong>${name} <span>Sinh viên ULIS</span></strong>
                 </div>
               </article>`).join('')}

@@ -563,7 +563,7 @@ img.mock-file-icon { display: block; object-fit: cover; }
   --card-pad: clamp(30px, 3.5vw, 54px);
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(185px, 25%, 270px);
+  grid-template-columns: minmax(0, 1fr) clamp(233px, 26%, 288px);
   grid-template-rows: auto 1fr;
   gap: 24px var(--card-pad);
   flex: 0 0 100%;
@@ -640,20 +640,26 @@ img.mock-file-icon { display: block; object-fit: cover; }
   gap: 13px;
   padding-bottom: 13px;
   border-bottom: 1px solid #49437745;
-  font-size: 19px;
+  font-size: 17px;
 }
+.voice-person strong { min-width: 0; text-wrap: balance; }
 .voice-person strong span { display: block; color: #555878; font-size: 14px; font-weight: 500; margin-top: 3px; }
 .voice-avatar {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
+  position: relative;
+  overflow: hidden;
+  width: 62px;
+  height: 62px;
   flex: none;
   border-radius: 50%;
-  background: #575da9;
-  color: #fff;
-  font-weight: 700;
+  background: #dddaf1;
+  box-shadow: 0 0 0 3px #fff, 0 3px 9px #34356825;
 }
+.voice-avatar img { position: absolute; top: 50%; left: 50%; height: auto; max-width: none; }
+.voice-avatar .portrait-vu-huy-long { width: 206%; transform: translate(-56%, -25%); }
+.voice-avatar .portrait-pham-huyen-trang { width: 146%; transform: translate(-51%, -45%); }
+.voice-avatar .portrait-nguyen-khanh-ha { width: 198%; transform: translate(-55%, -31%); }
+.voice-avatar .portrait-khuc-phuong-linh { width: 132%; transform: translate(-60%, -41%); }
+.voice-avatar .portrait-do-thu-an { width: 132%; transform: translate(-49%, -33%); }
 
 .criteria-list {
   position: relative;
@@ -723,7 +729,7 @@ img.mock-file-icon { display: block; object-fit: cover; }
   .voice-card blockquote { grid-area: 2 / 1 / 3 / -1; align-self: start; padding: 0; font-size: 16px; }
   .voice-person { grid-area: 3 / 1 / 4 / -1; padding: 13px 0 0; border-top: 1px solid #49437733; border-bottom: 0; font-size: 17px; }
   .voice-person strong span { font-size: 13px; }
-  .voice-avatar { width: 40px; height: 40px; }
+  .voice-avatar { width: 54px; height: 54px; }
 }
 
 .review-section {
